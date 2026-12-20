@@ -1,0 +1,21 @@
+{
+  "total": 2,
+  "p": 1,
+  "ps": 500,
+  "paging": { "pageIndex": 1, "pageSize": 500, "total": 2 },
+  "issues": [
+    {
+      "key": "AYx1",
+      "rule": "typescript:S5332",
+      "component": "Harsh-bugs4ever_juice-shop:routes/login.ts",
+      "line": 42,
+      "hash": "abc123",
+      "textRange": { "startLine": 42, "endLine": 42, "startOffset": 0, "endOffset": 10 },
+      "message": "Use HTTPS instead of HTTP",
+      "severity": "MAJOR",
+      "impacts": [{ "softwareQuality": "SECURITY", "severity": "HIGH" }],
+      "issueStatus": "OPEN",
+      "tags": ["cwe", "security"]
+    }
+  ]
+}

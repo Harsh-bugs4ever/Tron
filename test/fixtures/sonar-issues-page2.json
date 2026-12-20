@@ -1,0 +1,21 @@
+{
+  "total": 2,
+  "p": 2,
+  "ps": 500,
+  "paging": { "pageIndex": 2, "pageSize": 500, "total": 2 },
+  "issues": [
+    {
+      "key": "AYx2",
+      "rule": "githubactions:S6505",
+      "component": "Harsh-bugs4ever_juice-shop:.github/workflows/ci:deploy.yml",
+      "line": 7,
+      "hash": "def456",
+      "textRange": { "startLine": 7, "endLine": 7, "startOffset": 2, "endOffset": 20 },
+      "message": "Pin actions to a full commit SHA",
+      "severity": "MINOR",
+      "impacts": [{ "softwareQuality": "MAINTAINABILITY", "severity": "LOW" }],
+      "issueStatus": "CONFIRMED",
+      "tags": []
+    }
+  ]
+}

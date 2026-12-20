@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "task-3",
+      "analysisId": "analysis-3",
+      "status": "FAILED",
+      "branch": "main",
+      "pullRequest": "17",
+      "executedAt": "2026-12-21T22:10:00.000Z"
+    }
+  ],
+  "paging": { "pageIndex": 1, "pageSize": 1, "total": 1 }
+}

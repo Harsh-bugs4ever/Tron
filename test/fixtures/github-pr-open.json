@@ -1,0 +1,7 @@
+{
+  "number": 23,
+  "state": "open",
+  "merged": false,
+  "head": { "sha": "abc123" },
+  "mergeable": true
+}

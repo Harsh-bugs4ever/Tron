@@ -239,6 +239,7 @@ sonar.javascript.lcov.reportPaths=coverage/lcov.info
 
 ## 5. Open items (on the critical path)
 
-1. **PR gate on the forks** (UNVERIFIED): open one PR by hand on `Harsh-bugs4ever/ufo` and check that `project_status?pullRequest=<n>` returns `OK` or `ERROR`, not `NONE`. If it stays `NONE`, add a minimal Sonar CI workflow to each fork.
+1. ~~PR gate on the forks~~ **VERIFIED 2026-12-21** (ufo PR #1, now closed). Automatic Analysis analysed the PR without any CI, and `project_status?pullRequest=1` returned `OK`. It also posted a GitHub check run **"SonarCloud Code Analysis"** (pass), so `checkRuns` sees the gate too.
+   **Gotcha:** right after `ce/activity` showed `SUCCESS`, the gate read **`NONE` for ~30 s** before turning `OK`. `waitForGate` must keep polling while the gate is `NONE` after a SUCCESS task (until the deadline), not return `NONE` at once.
 2. ~~Tirion under `LocalSandbox inheritEnv:false` on Windows~~ **VERIFIED 2026-12-21:** `src/tools/tirion-worker.ts` ran real Tirion through Omega's `CommandSubagentRunner` with `minimalEnv({ DEEPSEEK_API_KEY })`. The task went on stdin with `--prompt -`. It fixed a scratch-repo bug, `ok: true`, path `omega` (no fallback needed), and no secrets appeared in the saved output.
 3. **Vortex** stays blocked unless the organizers enable it. The design doesn't depend on it.
