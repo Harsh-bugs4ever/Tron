@@ -24,15 +24,3 @@ export async function runHello(
     options.providers ? { providers: options.providers } : undefined,
   );
 }
-
-function isMain(): boolean {
-  return process.argv[1] !== undefined && import.meta.filename === process.argv[1];
-}
-
-if (isMain()) {
-  const result = await runHello();
-  const content = typeof result.content === "string"
-    ? result.content
-    : result.content.map((part) => (part.type === "text" ? part.text : "")).join("");
-  console.log(content);
-}
