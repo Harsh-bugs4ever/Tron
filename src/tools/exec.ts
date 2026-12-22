@@ -78,6 +78,38 @@ function killProcessTree(child: ReturnType<typeof spawn>): void {
   }
 }
 
+const PACKAGE_MANAGERS = new Set(["npm", "pnpm", "yarn"]);
+const SCRIPT_NAME_PATTERN = /^[\w:.-]+$/;
+
+export interface PackageScriptOptions {
+  cwd: string;
+  env?: StringEnv;
+  timeoutMs?: number;
+}
+
+export function runPackageScript(
+  pm: string,
+  script: string,
+  options: PackageScriptOptions,
+): Promise<RunResult> {
+  if (!PACKAGE_MANAGERS.has(pm)) {
+    throw new Error(`Unsupported package manager: ${pm}. Expected npm, pnpm or yarn.`);
+  }
+  if (!SCRIPT_NAME_PATTERN.test(script)) {
+    throw new Error(`Invalid package script name: ${script}`);
+  }
+  const runOptions: RunOptions = {
+    cwd: options.cwd,
+    ...(options.env !== undefined ? { env: options.env } : {}),
+    ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+  };
+  if (process.platform === "win32") {
+    const cmdExe = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "cmd.exe");
+    return run(cmdExe, ["/d", "/s", "/c", pm, "run", script], runOptions);
+  }
+  return run(pm, ["run", script], runOptions);
+}
+
 export function run(cmd: string, args: readonly string[], options: RunOptions): Promise<RunResult> {
   const startedAt = Date.now();
   const env = options.env ?? minimalEnv();

@@ -100,6 +100,7 @@ export function defaultPolicy(noGoFromAgentsMd: string[] = []): Policy {
     noGoPaths,
     autoFixPerCycle: 3,
     raiseIssuePerCycle: 10,
+    testTimeoutMs: 900_000,
   };
 }
 
@@ -184,6 +185,7 @@ const policySchema = z.object({
   noGoPaths: z.array(z.string()),
   autoFixPerCycle: z.number(),
   raiseIssuePerCycle: z.number().default(10),
+  testTimeoutMs: z.number().default(900_000),
 });
 
 export function writePolicy(ws: string, policyOrNoGo: Policy | string[] = defaultPolicy([])): Policy {

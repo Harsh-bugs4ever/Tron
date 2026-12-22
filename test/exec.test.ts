@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { minimalEnv, run } from "../src/tools/exec.js";
+import { minimalEnv, run, runPackageScript } from "../src/tools/exec.js";
 
 let dir: string | undefined;
 const originalTirionHome = process.env.TIRION_HOME;
@@ -87,5 +87,33 @@ describe("run", () => {
         timeoutMs: 1000,
       }),
     ).rejects.toThrow();
+  });
+});
+
+describe("runPackageScript", () => {
+  it("rejects unsupported package managers", () => {
+    expect(() => runPackageScript("bash", "test", { cwd: "." })).toThrow(/Unsupported package manager/);
+    expect(() => runPackageScript("sh", "test", { cwd: "." })).toThrow(/Unsupported package manager/);
+  });
+
+  it("rejects unsafe or malformed script names before spawning", () => {
+    for (const script of ["", "test; rm -rf /", "test && echo x", "test name", "test$(id)", "test|cat"]) {
+      expect(() => runPackageScript("npm", script, { cwd: "." })).toThrow(/Invalid package script/);
+    }
+  });
+
+  it("runs a valid package script with env and timeout options", async () => {
+    dir = mkdtempSync(join(tmpdir(), "tron-exec-"));
+    writeFileSync(
+      join(dir, "package.json"),
+      JSON.stringify({ scripts: { test: "node -e \"process.exit(0)\"" } }),
+      "utf8",
+    );
+    const result = await runPackageScript("npm", "test", {
+      cwd: dir,
+      env: minimalEnv(),
+      timeoutMs: 20_000,
+    });
+    expect(result.exitCode).toBe(0);
   });
 });

@@ -43,6 +43,7 @@ describe("defaultPolicy", () => {
     expect(policy.maxLinesPerFix).toBe(60);
     expect(policy.autoFixPerCycle).toBe(3);
     expect(policy.raiseIssuePerCycle).toBe(10);
+    expect(policy.testTimeoutMs).toBe(900_000);
     expect(policy.rules).toEqual([
       { match: { rulePrefix: "docker:" }, action: "RAISE_ISSUE" },
       { match: { rulePrefix: "terraform:" }, action: "RAISE_ISSUE" },
@@ -218,8 +219,10 @@ describe("policy files", () => {
 
     const oldPolicy: Record<string, unknown> = { ...defaultPolicy([]) };
     delete oldPolicy.raiseIssuePerCycle;
+    delete oldPolicy.testTimeoutMs;
     writeFileSync(join(tmp, "tron.policy.json"), JSON.stringify(oldPolicy), "utf8");
     expect(loadPolicy(tmp).raiseIssuePerCycle).toBe(10);
+    expect(loadPolicy(tmp).testTimeoutMs).toBe(900_000);
 
     writeFileSync(join(tmp, "tron.policy.json"), JSON.stringify({ version: 2 }), "utf8");
     expect(loadPolicy(tmp)).toEqual(defaultPolicy([]));

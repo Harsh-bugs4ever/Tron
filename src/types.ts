@@ -31,6 +31,7 @@ export interface Policy {
   noGoPaths: string[];
   autoFixPerCycle: number;
   raiseIssuePerCycle: number;
+  testTimeoutMs: number;
 }
 
 export type JobState =
