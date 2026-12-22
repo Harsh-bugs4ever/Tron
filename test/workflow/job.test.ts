@@ -99,6 +99,7 @@ async function setupWorkflowRepo(): Promise<WorkflowHarness> {
       tirionExit: 0,
       outcome: "completed",
       logPath: "runs/tirion/job.json",
+      permissions: [],
     };
   });
 
@@ -247,6 +248,13 @@ describe("job workflow", () => {
     const h = await setupWorkflowRepo();
     const job = makeJob();
     h.store.upsertJobs([job]);
+    let stateWhenIssueCreated: string | undefined;
+    h.github.createIssue.mockImplementation(async () => {
+      stateWhenIssueCreated = h.store
+        .load()
+        .jobs.find((candidate) => candidate.id === job.id)?.state;
+      return { number: 9, state: "open", url: "https://example.test/9" };
+    });
     const ctx = h.makeContext({ log: undefined });
     workerWaitForGate(ctx).mockResolvedValue({ status: "ERROR", failing: ["coverage"] });
 
@@ -275,9 +283,11 @@ describe("job workflow", () => {
     expect(issueRepo).toBe("Harsh-bugs4ever/ufo");
     expect(issueInput.body).toContain(`tron-job:${job.id}`);
     expect(issueInput.labels).toEqual(["tron", "tron-failed"]);
+    expect(stateWhenIssueCreated).not.toBe("FAILED");
     const saved = h.store.load().jobs.find((candidate) => candidate.id === job.id);
     expect(saved?.state).toBe("FAILED");
     expect(saved?.lastError).toContain("coverage");
+    expect(saved?.issueNumber).toBe(9);
     expect(h.store.loadCheckpoint(job.id)).toBeNull();
   });
 
@@ -293,6 +303,7 @@ describe("job workflow", () => {
       tirionExit: 1,
       outcome: "failed",
       logPath: "runs/tirion/job.json",
+      permissions: [],
       reason: "tirion failed",
     }));
     const ctx = h.makeContext({ tirion: failingTirion });
@@ -345,6 +356,7 @@ describe("job workflow", () => {
     expect(saved?.state).toBe("FAILED");
     expect(saved?.attempts).toBe(2);
     expect(saved?.lastError).toContain("coverage");
+    expect(saved?.issueNumber).toBe(9);
     expect(h.store.loadCheckpoint(job.id)).toBeNull();
   });
 

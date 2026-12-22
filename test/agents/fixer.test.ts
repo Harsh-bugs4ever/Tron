@@ -127,6 +127,7 @@ function tirionResult(overrides: Partial<TirionResult> = {}): TirionResult {
     tirionExit: 0,
     outcome: "completed",
     logPath: "runs/tirion/job.json",
+    permissions: [],
     ...overrides,
   };
 }
@@ -208,6 +209,13 @@ describe("fixer", () => {
     const repo = await setupRepo();
     const job = makeJob();
     repo.store.upsertJobs([job]);
+    let stateWhenIssueCreated: string | undefined;
+    repo.createIssue.mockImplementation(async () => {
+      stateWhenIssueCreated = repo.store
+        .load()
+        .jobs.find((candidate) => candidate.id === job.id)?.state;
+      return { number: 7, state: "open", url: "https://example.test/7" };
+    });
     const tirion = vi.fn(async () => tirionResult({ ok: false, reason: "still broken", summary: "" }));
 
     const result = await fix(job, repo.makeContext({ tirion }));
@@ -215,10 +223,12 @@ describe("fixer", () => {
     expect(result.ok).toBe(false);
     expect(result.reason).toBe("still broken");
     expect(result.attempts).toBe(2);
+    expect(stateWhenIssueCreated).not.toBe("FAILED");
     const saved = repo.store.load().jobs.find((candidate) => candidate.id === job.id);
     expect(saved?.state).toBe("FAILED");
     expect(saved?.lastError).toBe("still broken");
     expect(saved?.attempts).toBe(2);
+    expect(saved?.issueNumber).toBe(7);
     expect(repo.pushBranch).not.toHaveBeenCalled();
     expect(repo.createIssue).toHaveBeenCalledTimes(1);
     const [repoName, input] = repo.createIssue.mock.calls[0] as [
@@ -590,6 +600,28 @@ describe("fixer", () => {
     expect(repo.store.load().jobs.find((candidate) => candidate.id === job.id)?.state).toBe(
       "FIXING",
     );
+  });
+
+  it("logs Tirion permission records in tirion.finished", async () => {
+    const repo = await setupRepo();
+    const job = makeJob("666666666666");
+    repo.store.upsertJobs([job]);
+    const tirion = vi.fn(async (options: TirionOptions) => {
+      writeFileSync(join(options.workspace, "src", "app.ts"), "export const value = 9;\n", "utf8");
+      return tirionResult({
+        permissions: ["permission: denied network", "permission: recorded write"],
+      });
+    });
+
+    const result = await fix(job, repo.makeContext({ tirion }));
+
+    expect(result.ok).toBe(true);
+    const finished = repo.log.mock.calls.find((call) => call[2] === "tirion.finished");
+    expect(finished?.[3]).toMatchObject({
+      permissions: 2,
+      permissionCount: 2,
+      permissionText: ["permission: denied network", "permission: recorded write"],
+    });
   });
 
   it("writes AGENTS.md into the workspace and excludes it from diffStats", async () => {

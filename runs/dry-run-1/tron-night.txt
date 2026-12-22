@@ -1,0 +1,89 @@
+2026-12-22T20:16:17.721Z [NightShift] null run.started runId=9a562a44-d2cb-4900-9591-d1323cc0f9d4 until=2026-12-22T21:46:17.716Z
+2026-12-22T20:16:17.737Z [NightShift] null cycle.started cycle=1 runId=9a562a44-d2cb-4900-9591-d1323cc0f9d4 until=2026-12-22T21:46:17.716Z
+2026-12-22T20:17:05.213Z [Surveyor] null onboard.surveyed targetId=ufo language=typescript packageManager=pnpm install=true build=true lint=false test=false baselineFailures=["test"]
+2026-12-22T20:17:18.942Z [Cartographer] null onboard.pr targetId=ufo prNumber=2 prUrl=https://github.com/Harsh-bugs4ever/ufo/pull/2 reused=false truncated=false usedTemplate=false
+2026-12-22T20:17:18.946Z [Guardrails] null onboard.policy targetId=ufo noGoPaths=20 extraNoGoPaths=20
+2026-12-22T20:17:18.957Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-22T20:17:19.514Z [Scanner] null scan.done sonar=8 todo=0 new=8 existing=0
+2026-12-22T20:17:19.529Z [Triage] f759e268c4c8 triage.started rule=githubactions:S7637 path=.github/workflows/ci.yml severity=HIGH
+2026-12-22T20:17:19.533Z [Triage] f759e268c4c8 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:17:19.535Z [Store] f759e268c4c8 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:17:19.535Z [Triage] 49ba58e36654 triage.started rule=githubactions:S6505 path=.github/workflows/autofix.yml severity=MEDIUM
+2026-12-22T20:17:19.535Z [Triage] 49ba58e36654 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/autofix.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:17:19.544Z [Store] 49ba58e36654 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/autofix.yml matches NO-GO glob .github/**
+2026-12-22T20:17:19.544Z [Triage] cd3c9b02801b triage.started rule=githubactions:S8543 path=.github/workflows/autofix.yml severity=MEDIUM
+2026-12-22T20:17:19.545Z [Triage] cd3c9b02801b triage.decided action=NEEDS_HUMAN reason=path .github/workflows/autofix.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:17:19.556Z [Store] cd3c9b02801b job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/autofix.yml matches NO-GO glob .github/**
+2026-12-22T20:17:19.556Z [Triage] be0e7bef4fec triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-22T20:17:19.556Z [Triage] be0e7bef4fec triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:17:19.563Z [Store] be0e7bef4fec job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:17:19.563Z [Triage] f50644339049 triage.started rule=githubactions:S8543 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-22T20:17:19.564Z [Triage] f50644339049 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:17:19.573Z [Store] f50644339049 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:17:19.573Z [Triage] 107c6d014da6 triage.started rule=typescript:S5332 path=test/types.test-d.ts severity=LOW
+2026-12-22T20:17:20.169Z [Triage] 107c6d014da6 triage.decided action=AUTO_FIX reason=This is a type-only test; changing the placeholder URL to https:// is safe and does not affect behavior, as the scheme is irrelevant to the generic type assertions. by=model
+2026-12-22T20:17:20.170Z [Store] 107c6d014da6 job.state from=NEW to=TRIAGED note=This is a type-only test; changing the placeholder URL to https:// is safe and does not affect behavior, as the scheme is irrelevant to the generic type assertions.
+2026-12-22T20:17:20.170Z [Triage] 512d723e0018 triage.started rule=typescript:S5332 path=test/types.test-d.ts severity=LOW
+2026-12-22T20:17:20.642Z [Triage] 512d723e0018 triage.decided action=AUTO_FIX reason=The URL is only used as a test input for type inference; switching to https://foo.com/?foo=bar preserves identical parsing behaviour and test expectations. by=model
+2026-12-22T20:17:20.643Z [Store] 512d723e0018 job.state from=NEW to=TRIAGED note=The URL is only used as a test input for type inference; switching to https://foo.com/?foo=bar preserves identical parsing behaviour and test expectations.
+2026-12-22T20:17:20.643Z [Triage] 6fab09973739 triage.started rule=text:S6389 path=test/fixture/urltestdata.json severity=MEDIUM
+2026-12-22T20:17:21.339Z [Triage] 6fab09973739 triage.decided action=RAISE_ISSUE reason=This is a URL test fixture that intentionally contains bidirectional control characters (U+202E, U+202D) to test URL parsing/encoding behavior. Replacing or escaping them would change the test input and thus behavior; the finding is expected/deliberate in test data. by=model
+2026-12-22T20:17:22.749Z [NightShift] 6fab09973739 error targetId=ufo phase=triage message=HTTP 410 Gone: POST https://api.github.com/repos/Harsh-bugs4ever/ufo/issues
+2026-12-22T20:17:22.785Z [Store] 107c6d014da6 job.state from=TRIAGED to=FIXING
+2026-12-22T20:17:25.416Z [Store] 107c6d014da6 job.state from=FIXING to=FIXING
+2026-12-22T20:17:25.417Z [Fixer] 107c6d014da6 tirion.started attempt=1 branch=tron/fix-107c6d014da6
+2026-12-22T20:17:48.305Z [Fixer] 107c6d014da6 tirion.path path=omega
+2026-12-22T20:17:48.483Z [Fixer] 107c6d014da6 tirion.finished attempt=1 ok=false changedFiles=1 linesChanged=4 exit=1 outcome=failed reason=tirion exited with code 1: tirion: session sess_20ebb38f4ecb9e57
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
+2026-12-22T20:17:48.484Z [Fixer] 107c6d014da6 fix.rejected attempt=1 reason=tirion exited with code 1: tirion: session sess_20ebb38f4ecb9e57
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request changedFiles=["test/types.test-d.ts"] linesChanged=4
+2026-12-22T20:17:48.486Z [Store] 107c6d014da6 job.state from=FIXING to=FIXING
+2026-12-22T20:17:50.884Z [Fixer] 107c6d014da6 tirion.started attempt=2 branch=tron/fix-107c6d014da6
+2026-12-22T20:18:27.265Z [Fixer] 107c6d014da6 tirion.path path=omega
+2026-12-22T20:18:27.438Z [Fixer] 107c6d014da6 tirion.finished attempt=2 ok=false changedFiles=1 linesChanged=4 exit=1 outcome=failed reason=tirion exited with code 1: tirion: session sess_628db649c294fcb1
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
+2026-12-22T20:18:27.439Z [Fixer] 107c6d014da6 fix.rejected attempt=2 reason=tirion exited with code 1: tirion: session sess_628db649c294fcb1
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request changedFiles=["test/types.test-d.ts"] linesChanged=4
+2026-12-22T20:18:27.442Z [Store] 107c6d014da6 job.state from=FIXING to=FAILED note=tirion exited with code 1: tirion: session sess_628db649c294fcb1
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
+2026-12-22T20:18:27.442Z [Fixer] 107c6d014da6 fix.failed attempts=2 reason=tirion exited with code 1: tirion: session sess_628db649c294fcb1
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
+2026-12-22T20:18:29.137Z [Fixer] 107c6d014da6 issue.created repo=Harsh-bugs4ever/ufo issueNumber=3 rule=typescript:S5332
+2026-12-22T20:18:29.223Z [Store] 512d723e0018 job.state from=TRIAGED to=FIXING
+2026-12-22T20:18:31.750Z [Store] 512d723e0018 job.state from=FIXING to=FIXING
+2026-12-22T20:18:31.752Z [Fixer] 512d723e0018 tirion.started attempt=1 branch=tron/fix-512d723e0018
+2026-12-22T20:18:58.990Z [Fixer] 512d723e0018 tirion.path path=omega
+2026-12-22T20:18:59.137Z [Fixer] 512d723e0018 tirion.finished attempt=1 ok=false changedFiles=1 linesChanged=2 exit=1 outcome=failed reason=tirion exited with code 1: tirion: session sess_96131769d01a5dee
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
+2026-12-22T20:18:59.137Z [Fixer] 512d723e0018 fix.rejected attempt=1 reason=tirion exited with code 1: tirion: session sess_96131769d01a5dee
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request changedFiles=["test/types.test-d.ts"] linesChanged=2
+2026-12-22T20:18:59.138Z [Store] 512d723e0018 job.state from=FIXING to=FIXING
+2026-12-22T20:19:01.385Z [Fixer] 512d723e0018 tirion.started attempt=2 branch=tron/fix-512d723e0018
+2026-12-22T20:19:53.614Z [Fixer] 512d723e0018 tirion.path path=omega
+2026-12-22T20:19:53.779Z [Fixer] 512d723e0018 tirion.finished attempt=2 ok=false changedFiles=1 linesChanged=4 exit=1 outcome=failed reason=tirion exited with code 1: tirion: session sess_b428a1517366d81b
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; rerun with --prompt-permission-mode auto-approve-ask to answer every Ask in this run with Allow/Once, or settle this call durably by adding its rule to your User or Local settings: `[permissions]` `allow = ["Bash('C:\\nvm4w\\nodejs\\node.exe' node_modules/vitest/vitest.mjs *)"]`
+2026-12-22T20:19:53.779Z [Fixer] 512d723e0018 fix.rejected attempt=2 reason=tirion exited with code 1: tirion: session sess_b428a1517366d81b
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; rerun with --prompt-permission-mode auto-approve-ask to answer every Ask in this run with Allow/Once, or settle this call durably by adding its rule to your User or Local settings: `[permissions]` `allow = ["Bash('C:\\nvm4w\\nodejs\\node.exe' node_modules/vitest/vitest.mjs *)"]` changedFiles=["test/types.test-d.ts"] linesChanged=4
+2026-12-22T20:19:53.782Z [Store] 512d723e0018 job.state from=FIXING to=FAILED note=tirion exited with code 1: tirion: session sess_b428a1517366d81b
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; rerun with --prompt-permission-mode auto-approve-ask to answer every Ask in this run with Allow/Once, or settle this call durably by adding its rule to your User or Local settings: `[permissions]` `allow = ["Bash('C:\\nvm4w\\nodejs\\node.exe' node_modules/vitest/vitest.mjs *)"]`
+2026-12-22T20:19:53.782Z [Fixer] 512d723e0018 fix.failed attempts=2 reason=tirion exited with code 1: tirion: session sess_b428a1517366d81b
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; rerun with --prompt-permission-mode auto-approve-ask to answer every Ask in this run with Allow/Once, or settle this call durably by adding its rule to your User or Local settings: `[permissions]` `allow = ["Bash('C:\\nvm4w\\nodejs\\node.exe' node_modules/vitest/vitest.mjs *)"]`
+2026-12-22T20:19:55.720Z [Fixer] 512d723e0018 issue.created repo=Harsh-bugs4ever/ufo issueNumber=4 rule=typescript:S5332
+2026-12-22T20:19:56.261Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=0 issuesRaised=0 needsYou=5 failed=2
+2026-12-22T20:19:59.422Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true
+2026-12-22T20:20:01.082Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=0 issuesRaised=0 needsYou=5 failed=2
+2026-12-22T20:20:04.154Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=2 date=2026-12-23 updated=true
+2026-12-22T20:20:04.159Z [NightShift] null run.finished runId=9a562a44-d2cb-4900-9591-d1323cc0f9d4 until=2026-12-22T20:20:04.155Z
+2026-12-22T20:20:04.161Z [NightShift] null run.finished runId=9a562a44-d2cb-4900-9591-d1323cc0f9d4 until=2026-12-22T20:20:04.155Z cycles=1 restarts=0

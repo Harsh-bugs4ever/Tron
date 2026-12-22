@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ModelProvider } from "@future-agi/omega-core";
@@ -284,6 +284,7 @@ describe("reporter", () => {
   });
 
   it("posts a new morning-report issue with the marker and labels", async () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-reporter-"));
     const createIssue = vi.fn(async () => ({
       number: 12,
       state: "open",
@@ -297,6 +298,7 @@ describe("reporter", () => {
       { date: "2026-12-21", content: "# Report\n\nAll good." },
       {
         github: { createIssue, updateIssueBody, findByMarker },
+        root: tmp,
         log,
       },
     );
@@ -330,9 +332,13 @@ describe("reporter", () => {
       "report.posted",
       expect.objectContaining({ repo: "Harsh-bugs4ever/Tron", number: 12, updated: true }),
     );
+    const cacheFile = join(tmp, ".tron", "report-issue-2026-12-21.json");
+    const cached = JSON.parse(readFileSync(cacheFile, "utf8")) as { issueNumber: number };
+    expect(cached.issueNumber).toBe(12);
   });
 
   it("updates an existing morning-report issue in place instead of creating another", async () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-reporter-"));
     const createIssue = vi.fn(async () => ({
       number: 99,
       state: "open",
@@ -351,6 +357,7 @@ describe("reporter", () => {
       {
         github: { createIssue, updateIssueBody, findByMarker },
         reportRepo: "owner/repo",
+        root: tmp,
         log,
       },
     );
@@ -374,6 +381,9 @@ describe("reporter", () => {
       "report.posted",
       expect.objectContaining({ repo: "owner/repo", number: 12, updated: true }),
     );
+    expect(
+      JSON.parse(readFileSync(join(tmp, ".tron", "report-issue-2026-12-21.json"), "utf8")),
+    ).toMatchObject({ issueNumber: 12 });
 
     const createIssueWithoutFinder = vi.fn(async () => ({
       number: 13,
@@ -385,6 +395,7 @@ describe("reporter", () => {
       { date: "2026-12-22", content: "Body without marker" },
       {
         github: { createIssue: createIssueWithoutFinder, updateIssueBody },
+        root: tmp,
         logger: undefined,
       },
     );
@@ -400,6 +411,86 @@ describe("reporter", () => {
       "Harsh-bugs4ever/Tron",
       13,
       fallbackInput.body,
+    );
+    expect(
+      JSON.parse(readFileSync(join(tmp, ".tron", "report-issue-2026-12-22.json"), "utf8")),
+    ).toMatchObject({ issueNumber: 13 });
+  });
+
+  it("checks the cached report issue number before findByMarker and createIssue", async () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-reporter-"));
+    const createIssue = vi.fn(async () => ({
+      number: 12,
+      state: "open",
+      url: "https://github.com/Harsh-bugs4ever/Tron/issues/12",
+    }));
+    const updateIssueBody = vi.fn(async () => undefined);
+    const findByMarker = vi.fn(async () => null);
+    const log = vi.fn();
+
+    const first = await postReport(
+      { date: "2026-12-21", content: "first body" },
+      { github: { createIssue, updateIssueBody, findByMarker }, root: tmp, log },
+    );
+    expect(first.number).toBe(12);
+    expect(createIssue).toHaveBeenCalledTimes(1);
+    expect(findByMarker).toHaveBeenCalledTimes(1);
+
+    const second = await postReport(
+      { date: "2026-12-21", content: "second body" },
+      { github: { createIssue, updateIssueBody, findByMarker }, root: tmp, log },
+    );
+    expect(second).toEqual({
+      number: 12,
+      url: "https://github.com/Harsh-bugs4ever/Tron/issues/12",
+      created: false,
+      updated: true,
+    });
+    expect(createIssue).toHaveBeenCalledTimes(1);
+    expect(findByMarker).toHaveBeenCalledTimes(1);
+    expect(updateIssueBody).toHaveBeenLastCalledWith(
+      "Harsh-bugs4ever/Tron",
+      12,
+      expect.stringContaining("second body"),
+    );
+  });
+
+  it("ignores malformed cache files and accepts a bare number cache", async () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-reporter-"));
+    const cacheDir = join(tmp, ".tron");
+    mkdirSync(cacheDir, { recursive: true });
+    writeFileSync(join(cacheDir, "report-issue-2026-12-21.json"), "{bad", "utf8");
+    const createIssue = vi.fn(async () => ({
+      number: 21,
+      state: "open",
+      url: "https://example.test/21",
+    }));
+    const updateIssueBody = vi.fn(async () => undefined);
+    const findByMarker = vi.fn(async () => null);
+    const first = await postReport(
+      { date: "2026-12-21", content: "body" },
+      {
+        github: { createIssue, updateIssueBody, findByMarker },
+        root: tmp,
+      },
+    );
+    expect(first.number).toBe(21);
+    expect(createIssue).toHaveBeenCalledTimes(1);
+
+    writeFileSync(join(cacheDir, "report-issue-2026-12-22.json"), "42", "utf8");
+    const second = await postReport(
+      { date: "2026-12-22", content: "cached" },
+      {
+        github: { createIssue, updateIssueBody, findByMarker },
+        root: tmp,
+      },
+    );
+    expect(second).toEqual({ number: 42, url: "", created: false, updated: true });
+    expect(createIssue).toHaveBeenCalledTimes(1);
+    expect(updateIssueBody).toHaveBeenLastCalledWith(
+      "Harsh-bugs4ever/Tron",
+      42,
+      expect.stringContaining("cached"),
     );
   });
 });

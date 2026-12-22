@@ -161,23 +161,7 @@ async function failAfterGate(
   const log = resolveLog(ctx.log);
   const reasonText = outcome.reasons.join("; ");
   const prNumber = outcome.prNumber;
-  ctx.store.transition(job.id, "FAILED", reasonText, {
-    lastError: reasonText,
-    prNumber,
-  });
-  if (ctx.github.commentOnce !== undefined) {
-    const marker = `tron-gate:${job.id}`;
-    const body = [
-      "### Tron gate failed",
-      "",
-      ...outcome.reasons.map((reason) => `- ${reason}`),
-      "",
-      "The PR is left open and unmerged for human review.",
-      "",
-      `<!-- ${marker} -->`,
-    ].join("\n");
-    await ctx.github.commentOnce(ctx.target.repo, prNumber, body, marker);
-  }
+  let issueNumber: number | undefined;
   if (ctx.github.createIssue !== undefined) {
     const body = [
       `## Gate failed for ${job.finding.rule} in ${job.finding.path}`,
@@ -193,12 +177,31 @@ async function failAfterGate(
       body,
       labels: ["tron", "tron-failed"],
     });
+    issueNumber = issue.number;
     log("Gatekeeper", job.id, "issue.created", {
       repo: ctx.target.repo,
       issueNumber: issue.number,
       rule: job.finding.rule,
     });
   }
+  if (ctx.github.commentOnce !== undefined) {
+    const marker = `tron-gate:${job.id}`;
+    const body = [
+      "### Tron gate failed",
+      "",
+      ...outcome.reasons.map((reason) => `- ${reason}`),
+      "",
+      "The PR is left open and unmerged for human review.",
+      "",
+      `<!-- ${marker} -->`,
+    ].join("\n");
+    await ctx.github.commentOnce(ctx.target.repo, prNumber, body, marker);
+  }
+  ctx.store.transition(job.id, "FAILED", reasonText, {
+    lastError: reasonText,
+    prNumber,
+    ...(issueNumber !== undefined ? { issueNumber } : {}),
+  });
   log("Gatekeeper", job.id, "gate.failed", {
     prNumber,
     reasons: outcome.reasons,

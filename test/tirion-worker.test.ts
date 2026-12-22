@@ -304,6 +304,95 @@ describe("runTirion", () => {
     expect(result.summary).not.toContain(customSecret);
   });
 
+  it("uses allow-and-record without allowing network and parses permission lines", async () => {
+    await setup();
+    writeFileSync(join(workspace, "target.txt"), "fixed\n", "utf8");
+    let seenArgs: readonly string[] = [];
+    const result = await runTirion({
+      ...commonOptions("job-permissions", "MODE:success"),
+      runner: {
+        run: async (input) => {
+          seenArgs = input.profile.args ?? [];
+          return fakeRunnerResult(
+            JSON.stringify({ outcome: { status: "completed" }, final_text: "ok" }),
+            {
+              stderr:
+                "permission: denied network\nwarning: be careful\npermission: recorded tool\n",
+            },
+          );
+        },
+      },
+    });
+
+    const modeIndex = seenArgs.indexOf("--prompt-permission-mode");
+    expect(seenArgs[modeIndex + 1]).toBe("allow-and-record");
+    expect(seenArgs).not.toContain("fail-on-ask");
+    expect(seenArgs).not.toContain("--allow-network");
+    expect(result.ok).toBe(true);
+    expect(result.permissions).toEqual([
+      "permission: denied network",
+      "permission: recorded tool",
+    ]);
+  });
+
+  it("builds failure reasons from the last error line or first meaningful stderr line and caps at 300 chars", async () => {
+    await setup();
+    const lastError = await runTirion({
+      ...commonOptions("job-reason-error", "MODE:x"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult("not json", {
+            exitCode: 1,
+            stderr:
+              "tirion: session abc\nwarning: caution\nerror: first error\nerror: last error\npermission: p\n",
+          }),
+      },
+    });
+    expect(lastError.reason).toContain("tirion exited with code 1");
+    expect(lastError.reason).toContain("error: last error");
+    expect(lastError.reason).not.toContain("error: first error");
+    expect(lastError.permissions).toEqual(["permission: p"]);
+
+    const fallback = await runTirion({
+      ...commonOptions("job-reason-fallback", "MODE:x"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult("", {
+            exitCode: 1,
+            stderr:
+              "tirion: session abc\nwarning: caution\nactual failure\npermission: p\n",
+          }),
+      },
+    });
+    expect(fallback.reason).toContain("actual failure");
+
+    const fromOutcome = await runTirion({
+      ...commonOptions("job-reason-outcome", "MODE:x"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult(
+            JSON.stringify({ outcome: { status: "incomplete", reason: "step_limit" } }),
+            { exitCode: 1, stderr: "tirion: session abc\nwarning: caution\n" },
+          ),
+      },
+    });
+    expect(fromOutcome.reason).toContain("step_limit");
+
+    const capped = await runTirion({
+      ...commonOptions("job-reason-cap", "MODE:x"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult("", {
+            exitCode: 1,
+            stderr: `error: ${"x".repeat(400)}\n`,
+          }),
+      },
+    });
+    expect(capped.reason).toBeDefined();
+    expect(capped.reason!.length).toBeLessThanOrEqual(300);
+    expect(capped.reason).toContain("tirion exited with code 1");
+  });
+
   it("rejects an empty tirionBin array", async () => {
     await setup();
     await expect(

@@ -1,0 +1,3 @@
+tirion: session sess_b428a1517366d81b
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; rerun with --prompt-permission-mode auto-approve-ask to answer every Ask in this run with Allow/Once, or settle this call durably by adding its rule to your User or Local settings: `[permissions]` `allow = ["Bash('C:\\nvm4w\\nodejs\\node.exe' node_modules/vitest/vitest.mjs *)"]`

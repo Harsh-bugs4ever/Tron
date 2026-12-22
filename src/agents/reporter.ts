@@ -1,4 +1,4 @@
-import { mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { runAgent, type ModelProvider } from "@future-agi/omega-core";
 import type { LogFn, Logger } from "../log/index.js";
@@ -69,6 +69,9 @@ export interface PostReportOptions {
   reportRepo?: string;
   log?: ReporterLog;
   logger?: ReporterLog;
+  root?: string;
+  cwd?: string;
+  dir?: string;
 }
 
 export interface PostedReport {
@@ -391,6 +394,75 @@ export async function writeReport(
   return { date, path: file, content, counts };
 }
 
+function reportCachePath(date: string, opts: PostReportOptions): string {
+  const root = opts.root ?? opts.cwd ?? opts.dir ?? process.cwd();
+  return join(root, ".tron", `report-issue-${date}.json`);
+}
+
+interface CachedReportIssue {
+  number: number;
+  url?: string;
+}
+
+function readCachedReportIssue(file: string, repo: string): CachedReportIssue | null {
+  let raw: string;
+  try {
+    raw = readFileSync(file, "utf8");
+  } catch {
+    return null;
+  }
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    let number: number | undefined;
+    let url: string | undefined;
+    let cachedRepo: string | undefined;
+    if (typeof parsed === "number") {
+      number = parsed;
+    } else if (parsed !== null && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const record = parsed as Record<string, unknown>;
+      const candidate = record.issueNumber ?? record.number;
+      if (typeof candidate === "number") {
+        number = candidate;
+      }
+      if (typeof record.url === "string") {
+        url = record.url;
+      }
+      if (typeof record.repo === "string") {
+        cachedRepo = record.repo;
+      }
+    }
+    if (number === undefined || !Number.isInteger(number) || number <= 0) {
+      return null;
+    }
+    if (cachedRepo !== undefined && cachedRepo !== repo) {
+      return null;
+    }
+    return { number, ...(url !== undefined ? { url } : {}) };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedReportIssue(
+  file: string,
+  repo: string,
+  number: number,
+  url: string,
+): void {
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    const tmp = `${file}.tmp`;
+    writeFileSync(
+      tmp,
+      `${JSON.stringify({ issueNumber: number, url, repo }, null, 2)}\n`,
+      "utf8",
+    );
+    renameSync(tmp, file);
+  } catch {
+    // A cache write failure must not prevent the report from being posted.
+  }
+}
+
 export async function postReport(
   report: { date: string; content: string },
   opts: PostReportOptions,
@@ -402,12 +474,26 @@ export async function postReport(
     ? report.content
     : `${report.content.replace(/\s+$/, "")}\n\n<!-- ${marker} -->\n`;
   const title = `Tron morning report — ${report.date}`;
+  const cacheFile = reportCachePath(report.date, opts);
+  const cached = readCachedReportIssue(cacheFile, repo);
+  if (cached !== null) {
+    await opts.github.updateIssueBody(repo, cached.number, body);
+    log("Reporter", null, "report.posted", {
+      repo,
+      number: cached.number,
+      date: report.date,
+      updated: true,
+      cached: true,
+    });
+    return { number: cached.number, url: cached.url ?? "", created: false, updated: true };
+  }
   const existing =
     opts.github.findByMarker !== undefined
       ? await opts.github.findByMarker(repo, "issue", marker)
       : null;
   if (existing !== null) {
     await opts.github.updateIssueBody(repo, existing.number, body);
+    writeCachedReportIssue(cacheFile, repo, existing.number, existing.url);
     log("Reporter", null, "report.posted", {
       repo,
       number: existing.number,
@@ -422,6 +508,7 @@ export async function postReport(
     labels: ["tron", "morning-report"],
   });
   await opts.github.updateIssueBody(repo, created.number, body);
+  writeCachedReportIssue(cacheFile, repo, created.number, created.url);
   log("Reporter", null, "report.posted", {
     repo,
     number: created.number,

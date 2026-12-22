@@ -275,19 +275,22 @@ async function failTerminal(
   log: LogFn,
   lastResult: TirionResult | undefined,
 ): Promise<FixOutcome> {
-  const updated = ctx.store.transition(job.id, "FAILED", reason, {
-    attempts,
-    lastError: reason,
-  });
-  log("Fixer", job.id, "fix.failed", { attempts, reason });
+  let issueNumber: number | undefined;
   if (ctx.github.createIssue !== undefined) {
     const issue = await ctx.github.createIssue(ctx.target.repo, buildFailureIssue(job, reason));
+    issueNumber = issue.number;
     log("Fixer", job.id, "issue.created", {
       repo: ctx.target.repo,
       issueNumber: issue.number,
       rule: job.finding.rule,
     });
   }
+  const updated = ctx.store.transition(job.id, "FAILED", reason, {
+    attempts,
+    lastError: reason,
+    ...(issueNumber !== undefined ? { issueNumber } : {}),
+  });
+  log("Fixer", job.id, "fix.failed", { attempts, reason });
   return {
     ok: false,
     summary: lastResult?.summary ?? "fix failed",
@@ -381,10 +384,12 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
         tirionExit: -1,
         outcome: "error",
         logPath: "",
+        permissions: [],
         reason: `tirion failed to run: ${(error as Error).message}`,
       };
     }
     lastResult = result;
+    const permissions = result.permissions ?? [];
     const finishedDetail: LogDetail = {
       attempt: attempts,
       ok: result.ok,
@@ -392,6 +397,10 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
       linesChanged: result.linesChanged,
       exit: result.tirionExit,
       outcome: result.outcome,
+      permissions: permissions.length,
+      permissionCount: permissions.length,
+      permissionText: permissions,
+      permissionLines: permissions,
     };
     if (result.reason !== undefined) {
       finishedDetail.reason = result.reason;

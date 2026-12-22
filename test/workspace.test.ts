@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Target } from "../src/types.js";
 import { minimalEnv, run } from "../src/tools/exec.js";
 import {
@@ -98,6 +98,47 @@ describe("ensureWorkspace", () => {
 
     await ensureWorkspace(target, { root, remoteUrl: bare });
     expect(await git(ws, ["rev-parse", "origin/main"])).toBe(await git(bare, ["rev-parse", "main"]));
+  });
+
+  it("clones with core.autocrlf false and core.eol lf in local config", async () => {
+    await setup();
+    const root = join(tmp!, "workspaces");
+    const ws = await ensureWorkspace(target, { root, remoteUrl: bare });
+    expect(await git(ws, ["config", "--local", "--get", "core.autocrlf"])).toBe("false");
+    expect(await git(ws, ["config", "--local", "--get", "core.eol"])).toBe("lf");
+  });
+
+  it("deletes and re-clones an existing workspace whose local core.autocrlf is not false", async () => {
+    await setup();
+    const root = join(tmp!, "workspaces");
+    const ws = await ensureWorkspace(target, { root, remoteUrl: bare });
+    writeFileSync(join(ws, "marker.txt"), "keep me\n");
+    await git(ws, ["config", "core.autocrlf", "true"]);
+    const log = vi.fn();
+
+    await ensureWorkspace(target, { root, remoteUrl: bare, log });
+
+    expect(existsSync(join(ws, "marker.txt"))).toBe(false);
+    expect(await git(ws, ["config", "--local", "--get", "core.autocrlf"])).toBe("false");
+    expect(await git(ws, ["config", "--local", "--get", "core.eol"])).toBe("lf");
+    expect(log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "workspace.recloned",
+      expect.objectContaining({ targetId: "ufo", previousAutocrlf: "true" }),
+    );
+
+    writeFileSync(join(ws, "marker2.txt"), "keep me too\n");
+    await git(ws, ["config", "--local", "--unset", "core.autocrlf"]);
+    const unsetLog = vi.fn();
+    await ensureWorkspace(target, { root, remoteUrl: bare, log: unsetLog });
+    expect(existsSync(join(ws, "marker2.txt"))).toBe(false);
+    expect(unsetLog).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "workspace.recloned",
+      expect.objectContaining({ targetId: "ufo", previousAutocrlf: null }),
+    );
   });
 
   it("resolves a relative root into an absolute workspace path without nesting", async () => {

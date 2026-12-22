@@ -31,6 +31,7 @@ export interface TirionResult {
   tirionExit: number;
   outcome: string;
   logPath: string;
+  permissions: string[];
   reason?: string;
 }
 
@@ -82,6 +83,28 @@ function redactSecrets(value: string, secrets: readonly string[]): string {
   return result;
 }
 
+function stderrLines(stderr: string): string[] {
+  return stderr
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+
+function parsePermissions(stderr: string): string[] {
+  return stderrLines(stderr).filter((line) => line.startsWith("permission:"));
+}
+
+function pickFailureDetail(stderr: string): string | undefined {
+  const lines = stderrLines(stderr);
+  const errorLines = lines.filter((line) => line.startsWith("error:"));
+  if (errorLines.length > 0) {
+    return errorLines[errorLines.length - 1];
+  }
+  return lines.find(
+    (line) => !line.startsWith("tirion: session") && !line.startsWith("warning:"),
+  );
+}
+
 function parseResult(stdout: string): { parsed?: TirionJson; error?: string } {
   const text = stdout.trim();
   if (text.length === 0) {
@@ -121,7 +144,7 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
     "--access",
     "workspace",
     "--prompt-permission-mode",
-    "fail-on-ask",
+    "allow-and-record",
     "--timeout",
     String(timeoutSec),
     "--max-model-requests",
@@ -217,6 +240,7 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
   const outcome = typeof parsedStatus === "string" ? parsedStatus : "";
   const summary = typeof parsed.parsed?.final_text === "string" ? parsed.parsed.final_text : "";
   const outcomeReason = parsed.parsed?.outcome?.reason;
+  const permissions = parsePermissions(stderr);
 
   let reason: string | undefined;
   if (runnerError !== undefined) {
@@ -224,7 +248,7 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
   } else if (timedOut) {
     reason = `tirion timed out after ${timeoutSec}s`;
   } else if (exitCode !== 0) {
-    const detail = stderr.trim() || outcomeReason || "";
+    const detail = pickFailureDetail(stderr) ?? outcomeReason ?? "";
     reason = `tirion exited with code ${exitCode}${detail.length > 0 ? `: ${detail}` : ""}`;
   } else if (parsed.error !== undefined) {
     reason = parsed.error;
@@ -242,9 +266,10 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
     tirionExit: exitCode,
     outcome,
     logPath: jsonPath,
+    permissions,
   };
   if (reason !== undefined) {
-    result.reason = reason;
+    result.reason = reason.length > 300 ? reason.slice(0, 300) : reason;
   }
   return result;
 }

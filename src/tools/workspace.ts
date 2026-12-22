@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import type { LogFn, Logger } from "../log/index.js";
 import type { Target } from "../types.js";
 import { minimalEnv, run, type StringEnv } from "./exec.js";
 
@@ -7,6 +8,7 @@ export interface WorkspaceOptions {
   env?: StringEnv;
   root?: string;
   remoteUrl?: string;
+  log?: LogFn | Logger;
 }
 
 export interface DiffStats {
@@ -33,16 +35,67 @@ async function git(
   return { stdout: result.stdout, stderr: result.stderr };
 }
 
+function resolveLog(sink: LogFn | Logger | undefined): LogFn {
+  if (sink === undefined) {
+    return () => undefined;
+  }
+  return typeof sink === "function" ? sink : sink.log;
+}
+
+async function cloneWorkspace(
+  root: string,
+  ws: string,
+  remoteUrl: string,
+  env: StringEnv | undefined,
+): Promise<void> {
+  await git(
+    root,
+    ["-c", "core.autocrlf=false", "-c", "core.eol=lf", "clone", remoteUrl, ws],
+    env,
+  );
+  await git(ws, ["config", "core.autocrlf", "false"], env);
+  await git(ws, ["config", "core.eol", "lf"], env);
+}
+
+async function localAutocrlf(ws: string, env: StringEnv | undefined): Promise<string | null> {
+  try {
+    const result = await run("git", ["config", "--local", "--get", "core.autocrlf"], {
+      cwd: ws,
+      env: env ?? minimalEnv(),
+      timeoutMs: GIT_TIMEOUT_MS,
+    });
+    if (result.exitCode !== 0) {
+      return null;
+    }
+    const value = result.stdout.trim();
+    return value.length > 0 ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function ensureWorkspace(target: Target, options: WorkspaceOptions = {}): Promise<string> {
   const root = resolve(options.root ?? "workspaces");
   const ws = join(root, target.id);
+  const remoteUrl = options.remoteUrl ?? `https://github.com/${target.repo}.git`;
+  const log = resolveLog(options.log);
   mkdirSync(root, { recursive: true });
 
   if (existsSync(join(ws, ".git"))) {
-    await git(ws, ["fetch", "origin", "--prune"], options.env);
+    const autocrlf = await localAutocrlf(ws, options.env);
+    if (autocrlf === null || autocrlf.toLowerCase() !== "false") {
+      rmSync(ws, { recursive: true, force: true });
+      await cloneWorkspace(root, ws, remoteUrl, options.env);
+      log("NightShift", null, "workspace.recloned", {
+        targetId: target.id,
+        path: ws,
+        previousAutocrlf: autocrlf,
+      });
+    } else {
+      await git(ws, ["fetch", "origin", "--prune"], options.env);
+    }
   } else {
-    const remoteUrl = options.remoteUrl ?? `https://github.com/${target.repo}.git`;
-    await git(root, ["clone", remoteUrl, ws], options.env);
+    await cloneWorkspace(root, ws, remoteUrl, options.env);
   }
   return ws;
 }

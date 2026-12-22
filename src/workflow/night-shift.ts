@@ -272,6 +272,7 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
         try {
           const ws = await ensureWorkspaceFn(target, {
             root: opts.workspaceRoot ?? "workspaces",
+            ...(opts.ensureWorkspace === undefined ? { log } : {}),
           });
           store.setCurrent(target.id, "onboard");
           const initialProfile = loadProfileFor(target.id);

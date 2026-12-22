@@ -1,0 +1,3 @@
+tirion: session sess_628db649c294fcb1
+warning: Vortex unavailable: Vortex is not enabled for organization ‘harsh-bugs4ever’. Ask an administrator to enable it, or choose another organization · continuing without Vortex · check again with `tirion vortex status`
+error: non-interactive prompt requested permission; this permission needs an explicit non-interactive choice; --prompt-permission-mode allow-and-record allows this request once and records it, --prompt-permission-mode auto-approve-ask allows each request once without saving rules, and a matching PermissionRequest hook can answer the request
