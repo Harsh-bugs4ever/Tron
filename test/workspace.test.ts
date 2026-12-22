@@ -7,6 +7,7 @@ import { minimalEnv, run } from "../src/tools/exec.js";
 import {
   checkoutJobBranch,
   commitAll,
+  commitFiles,
   diffStats,
   ensureWorkspace,
   resetToDefault,
@@ -193,5 +194,43 @@ describe("diffStats and commitAll", () => {
     const ws = await cloneWs();
     await git(ws, ["checkout", "--detach"]);
     await expect(commitAll(ws, "detached")).rejects.toThrow("detached HEAD");
+  });
+
+  it("commitFiles commits only the named files and leaves a dirty README.md uncommitted", async () => {
+    await setup();
+    const ws = await cloneWs();
+    await checkoutJobBranch(ws, "tron/fix-1", "main");
+    writeFileSync(join(ws, "README.md"), "base\n");
+    await commitAll(ws, "add readme");
+    writeFileSync(join(ws, "README.md"), "dirty readme from build\n");
+    writeFileSync(join(ws, "AGENTS.md"), "# AGENTS\n");
+    writeFileSync(join(ws, "tron.policy.json"), "{}\n");
+    writeFileSync(join(ws, "notes.txt"), "untracked\n");
+
+    await commitFiles(ws, ["AGENTS.md", "tron.policy.json"], "docs: onboard");
+
+    expect(await git(ws, ["log", "-1", "--format=%an <%ae>"])).toBe(
+      "Tron <tron@users.noreply.github.com>",
+    );
+    expect(await git(ws, ["log", "-1", "--format=%s"])).toBe("docs: onboard");
+    const committed = await git(ws, ["show", "--name-only", "--format=", "HEAD"]);
+    expect(committed.split(/\r?\n/).filter((line) => line.length > 0).sort()).toEqual([
+      "AGENTS.md",
+      "tron.policy.json",
+    ]);
+    expect(readText(join(ws, "README.md"))).toBe("dirty readme from build\n");
+    const status = await git(ws, ["status", "--porcelain"]);
+    expect(status).toContain("M README.md");
+    expect(status).toContain("?? notes.txt");
+  });
+
+  it("commitFiles enforces the default branch and detached HEAD guards", async () => {
+    await setup();
+    const ws = await cloneWs();
+    writeFileSync(join(ws, "AGENTS.md"), "# AGENTS\n");
+    await expect(commitFiles(ws, ["AGENTS.md"], "bad")).rejects.toThrow(/default branch/);
+    await checkoutJobBranch(ws, "tron/fix-1", "main");
+    await git(ws, ["checkout", "--detach"]);
+    await expect(commitFiles(ws, ["AGENTS.md"], "detached")).rejects.toThrow("detached HEAD");
   });
 });

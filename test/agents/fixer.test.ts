@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -6,6 +6,7 @@ import { defaultPolicy } from "../../src/agents/guardrails.js";
 import { branchCommitIso, fix, type FixerContext } from "../../src/agents/fixer.js";
 import { Store } from "../../src/state/store.js";
 import { minimalEnv, run } from "../../src/tools/exec.js";
+import { diffStats, type DiffStats } from "../../src/tools/workspace.js";
 import type { TirionOptions, TirionResult } from "../../src/tools/tirion-worker.js";
 import type { Finding, Job, Target } from "../../src/types.js";
 
@@ -589,5 +590,59 @@ describe("fixer", () => {
     expect(repo.store.load().jobs.find((candidate) => candidate.id === job.id)?.state).toBe(
       "FIXING",
     );
+  });
+
+  it("writes AGENTS.md into the workspace and excludes it from diffStats", async () => {
+    const repo = await setupRepo();
+    const job = makeJob("444444444444");
+    repo.store.upsertJobs([job]);
+    const agentsMd = "# AGENTS.md\n\nFollow these instructions.\n";
+    let agentsPresent = false;
+    let excludeText = "";
+    let stats: DiffStats | undefined;
+    const tirion = vi.fn(async (options: TirionOptions) => {
+      agentsPresent = existsSync(join(options.workspace, "AGENTS.md"));
+      excludeText = readFileSync(join(options.workspace, ".git", "info", "exclude"), "utf8");
+      writeFileSync(join(options.workspace, "src", "app.ts"), "export const value = 7;\n", "utf8");
+      stats = await diffStats(options.workspace);
+      return tirionResult();
+    });
+
+    const result = await fix(job, repo.makeContext({ tirion, agentsMd }));
+
+    expect(result.ok).toBe(true);
+    expect(agentsPresent).toBe(true);
+    expect(excludeText.split(/\r?\n/).filter((line) => line.trim() === "AGENTS.md")).toHaveLength(1);
+    expect(stats?.changedFiles).toContain("src/app.ts");
+    expect(stats?.changedFiles).not.toContain("AGENTS.md");
+    expect(stats?.linesChanged).toBe(2);
+  });
+
+  it("re-adds AGENTS.md after a retry reset without duplicating exclude entries", async () => {
+    const repo = await setupRepo();
+    const job = makeJob("555555555555");
+    repo.store.upsertJobs([job]);
+    const agentsMd = "# AGENTS.md\n\nRetry instructions.\n";
+    let call = 0;
+    let presentOnRetry = false;
+    const tirion = vi.fn(async (options: TirionOptions) => {
+      call += 1;
+      if (call === 1) {
+        return tirionResult({ ok: false, reason: "try again", summary: "" });
+      }
+      presentOnRetry = existsSync(join(options.workspace, "AGENTS.md"));
+      writeFileSync(join(options.workspace, "src", "app.ts"), "export const value = 8;\n", "utf8");
+      return tirionResult();
+    });
+
+    const result = await fix(job, repo.makeContext({ tirion, agentsMd }));
+
+    expect(result.ok).toBe(true);
+    expect(presentOnRetry).toBe(true);
+    const exclude = readFileSync(join(repo.ws, ".git", "info", "exclude"), "utf8");
+    expect(exclude.split(/\r?\n/).filter((line) => line.trim() === "AGENTS.md")).toHaveLength(1);
+    const committedFiles = await git(repo.ws, ["show", "--name-only", "--format=", "HEAD"]);
+    expect(committedFiles).toContain("src/app.ts");
+    expect(committedFiles).not.toContain("AGENTS.md");
   });
 });

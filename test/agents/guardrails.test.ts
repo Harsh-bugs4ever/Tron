@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   applyPolicy,
   defaultPolicy,
+  extractNoGoPathsFromAgentsMd,
   fallbackGlobMatch,
   loadPolicy,
   matchesGlob,
@@ -194,6 +195,29 @@ describe("glob matching", () => {
   it("uses node:path matchesGlob when available", () => {
     expect(matchesGlob("src/auth/login.ts", "**/auth/**")).toBe(true);
     expect(matchesGlob("src/app.ts", "**/auth/**")).toBe(false);
+  });
+});
+
+describe("extractNoGoPathsFromAgentsMd", () => {
+  it("reads backticked and bulleted entries until the next heading", () => {
+    const markdown = [
+      "## Overview",
+      "- `not-a-nogo`",
+      "## NO-GO zones",
+      "- `**/auth/**`",
+      "- Keep `src/generated/**` and `**/vendor/**`",
+      "- docs/legacy",
+      "",
+      "## How Tron works here",
+      "- `ignored`",
+    ].join("\n");
+    expect(extractNoGoPathsFromAgentsMd(markdown)).toEqual([
+      "**/auth/**",
+      "src/generated/**",
+      "**/vendor/**",
+      "docs/legacy",
+    ]);
+    expect(extractNoGoPathsFromAgentsMd("# nothing")).toEqual([]);
   });
 });
 

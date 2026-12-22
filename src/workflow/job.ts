@@ -118,6 +118,7 @@ function makeFixerContext(
     log: ctx.log,
     testCommand: ctx.testCommand,
     baselineFailures: ctx.baselineFailures,
+    agentsMd: ctx.agentsMd,
     gateFeedback,
     runsDir: ctx.runsDir,
     resetToDefault: ctx.resetToDefault,

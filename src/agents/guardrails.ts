@@ -195,6 +195,37 @@ export function writePolicy(ws: string, policyOrNoGo: Policy | string[] = defaul
   return policy;
 }
 
+/** Read NO-GO path entries from the `NO-GO zones` section of an AGENTS.md file. */
+export function extractNoGoPathsFromAgentsMd(markdown: string): string[] {
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex((line) => /^#{1,6}\s*NO-GO zones\b/i.test(line.trim()));
+  if (start < 0) {
+    return [];
+  }
+  const found: string[] = [];
+  for (let index = start + 1; index < lines.length; index += 1) {
+    const line = lines[index]!.trim();
+    if (/^#{1,6}\s/.test(line)) {
+      break;
+    }
+    if (line.length === 0) {
+      continue;
+    }
+    const ticked = [...line.matchAll(/`([^`]+)`/g)]
+      .map((match) => match[1]!.trim())
+      .filter((value) => value.length > 0);
+    if (ticked.length > 0) {
+      found.push(...ticked);
+    } else {
+      const bullet = /^[-*]\s+(.+)$/.exec(line);
+      if (bullet !== null) {
+        found.push(bullet[1]!.trim());
+      }
+    }
+  }
+  return Array.from(new Set(found));
+}
+
 export function loadPolicy(ws: string): Policy {
   try {
     const raw = readFileSync(join(ws, "tron.policy.json"), "utf8");

@@ -12,7 +12,9 @@
       "repo": "Harsh-bugs4ever/juice-shop",
       "defaultBranch": "master",
       "sonarProjectKey": "Harsh-bugs4ever_juice-shop",
-      "autoMerge": false
+      "autoMerge": false,
+      "install": false,
+      "testScript": null
     }
   ]
 }

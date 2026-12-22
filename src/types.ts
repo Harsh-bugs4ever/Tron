@@ -5,6 +5,8 @@ export interface Target {
   defaultBranch: string;
   sonarProjectKey: string;
   autoMerge: boolean;
+  install?: boolean;
+  testScript?: string | null;
 }
 
 export interface ConfirmedCommand { cmd: string; ok: boolean; exitCode: number; ms: number }

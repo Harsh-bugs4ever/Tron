@@ -25,6 +25,8 @@ const targetSchema = z.object({
   defaultBranch: z.string().min(1),
   sonarProjectKey: z.string().min(1),
   autoMerge: z.boolean(),
+  install: z.boolean().optional().default(true),
+  testScript: z.string().min(1).nullable().optional().default("test"),
 });
 
 const targetsSchema = z.union([

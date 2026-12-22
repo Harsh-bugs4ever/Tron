@@ -1,3 +1,5 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { minimalEnv, run as execRun, runPackageScript } from "../tools/exec.js";
 import type { LogDetail, LogFn, Logger } from "../log/index.js";
 import type { Store } from "../state/store.js";
@@ -45,6 +47,7 @@ export interface FixerContext {
   log?: FixerLog;
   testCommand?: { pm: string; script: string };
   baselineFailures?: string[];
+  agentsMd?: string;
   gateFeedback?: string[];
   runsDir?: string;
   resetToDefault?: FixerWorkspaceHelpers["resetToDefault"];
@@ -144,6 +147,26 @@ async function runTestCommand(ctx: FixerContext): Promise<string | undefined> {
   } catch (error) {
     return `test command failed: ${(error as Error).message}`;
   }
+}
+
+function ensureAgentsMd(ws: string, agentsMd: string | undefined): void {
+  if (agentsMd === undefined) {
+    return;
+  }
+  const agentsFile = join(ws, "AGENTS.md");
+  if (existsSync(agentsFile)) {
+    return;
+  }
+  writeFileSync(agentsFile, agentsMd, "utf8");
+  const excludeFile = join(ws, ".git", "info", "exclude");
+  mkdirSync(dirname(excludeFile), { recursive: true });
+  const existing = existsSync(excludeFile) ? readFileSync(excludeFile, "utf8") : "";
+  const entries = existing.split(/\r?\n/).map((line) => line.trim());
+  if (entries.includes("AGENTS.md")) {
+    return;
+  }
+  const separator = existing.length > 0 && !existing.endsWith("\n") ? "\n" : "";
+  writeFileSync(excludeFile, `${existing}${separator}AGENTS.md\n`, "utf8");
 }
 
 async function gitOutput(
@@ -290,6 +313,7 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
   const wsOptions: WorkspaceOptions = {};
   await helpers.resetToDefault(ctx.ws, ctx.target.defaultBranch, wsOptions);
   await helpers.checkoutJobBranch(ctx.ws, branch, ctx.target.defaultBranch, wsOptions);
+  ensureAgentsMd(ctx.ws, ctx.agentsMd);
 
   const feedback = ctx.gateFeedback ?? [];
   if (feedback.length === 0 && (await hasCommittedFix(ctx.ws, branch, job.id))) {
@@ -335,6 +359,7 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
     if (!firstAttempt) {
       await helpers.resetToDefault(ctx.ws, ctx.target.defaultBranch, wsOptions);
       await helpers.checkoutJobBranch(ctx.ws, branch, ctx.target.defaultBranch, wsOptions);
+      ensureAgentsMd(ctx.ws, ctx.agentsMd);
     }
     firstAttempt = false;
     const task = buildTask(job, ctx, failures);

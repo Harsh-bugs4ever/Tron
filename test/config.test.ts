@@ -24,6 +24,8 @@ const targets = [
     defaultBranch: "main",
     sonarProjectKey: "Harsh-bugs4ever_ufo",
     autoMerge: true,
+    install: true,
+    testScript: "test",
   },
   {
     id: "juice-shop",
@@ -31,6 +33,8 @@ const targets = [
     defaultBranch: "master",
     sonarProjectKey: "Harsh-bugs4ever_juice-shop",
     autoMerge: false,
+    install: false,
+    testScript: null,
   },
 ];
 
@@ -162,6 +166,24 @@ describe("loadConfig", () => {
       env: { SONAR_TOKEN: "s", GITHUB_TOKEN: "g", DEEPSEEK_API_KEY: "d" },
     });
     expect(config.targets).toEqual(targets);
+  });
+
+  it("validates install and testScript fields", () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-config-"));
+    writeConfig(tmp, {
+      targets: [{ ...targets[1], install: false, testScript: null }],
+    });
+    const loaded = loadTargets(tmp);
+    expect(loaded[0]).toMatchObject({ install: false, testScript: null });
+
+    writeConfig(tmp, { targets: [{ ...targets[0], install: "yes" }] });
+    expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
+
+    writeConfig(tmp, { targets: [{ ...targets[0], testScript: 42 }] });
+    expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
+
+    writeConfig(tmp, { targets: [{ ...targets[0], testScript: "" }] });
+    expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
   });
 
   it("supports a cwd string and reports config errors", () => {

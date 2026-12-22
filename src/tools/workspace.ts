@@ -133,8 +133,7 @@ export async function diffStats(ws: string, options: WorkspaceOptions = {}): Pro
   return { changedFiles, linesChanged };
 }
 
-export async function commitAll(ws: string, message: string, options: WorkspaceOptions = {}): Promise<void> {
-  const env = options.env ?? minimalEnv();
+async function assertCommittableBranch(ws: string, env: StringEnv): Promise<void> {
   const branchResult = await git(ws, ["rev-parse", "--abbrev-ref", "HEAD"], env);
   const branch = branchResult.stdout.trim();
   if (branch === "HEAD") {
@@ -155,8 +154,9 @@ export async function commitAll(ws: string, message: string, options: WorkspaceO
   if (isDefault) {
     throw new Error(`Refusing to commit on default branch "${branch}" while a job branch is expected`);
   }
+}
 
-  await git(ws, ["add", "-A"], env);
+async function commitStaged(ws: string, message: string, env: StringEnv): Promise<void> {
   await git(
     ws,
     [
@@ -171,4 +171,23 @@ export async function commitAll(ws: string, message: string, options: WorkspaceO
     ],
     env,
   );
+}
+
+export async function commitAll(ws: string, message: string, options: WorkspaceOptions = {}): Promise<void> {
+  const env = options.env ?? minimalEnv();
+  await assertCommittableBranch(ws, env);
+  await git(ws, ["add", "-A"], env);
+  await commitStaged(ws, message, env);
+}
+
+export async function commitFiles(
+  ws: string,
+  files: readonly string[],
+  message: string,
+  options: WorkspaceOptions = {},
+): Promise<void> {
+  const env = options.env ?? minimalEnv();
+  await assertCommittableBranch(ws, env);
+  await git(ws, ["add", "--", ...files], env);
+  await commitStaged(ws, message, env);
 }
