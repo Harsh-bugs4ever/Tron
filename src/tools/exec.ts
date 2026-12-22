@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { join } from "node:path";
 
 export type StringEnv = Record<string, string>;
 
@@ -52,7 +53,12 @@ function killProcessTree(child: ReturnType<typeof spawn>): void {
     return;
   }
   if (process.platform === "win32") {
-    const killer = spawn("taskkill", ["/T", "/F", "/PID", String(child.pid)], {
+    const taskkill = join(
+      process.env.SystemRoot ?? "C:\\Windows",
+      "System32",
+      "taskkill.exe",
+    );
+    const killer = spawn(taskkill, ["/T", "/F", "/PID", String(child.pid)], {
       stdio: "ignore",
       windowsHide: true,
     });

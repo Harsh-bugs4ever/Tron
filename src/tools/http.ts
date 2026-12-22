@@ -34,6 +34,14 @@ export const defaultSleep: SleepFn = (ms) =>
 
 const RETRY_DELAYS_MS = [60_000, 120_000, 240_000] as const;
 
+export function trimTrailingSlashes(value: string): string {
+  let result = value;
+  while (result.endsWith("/")) {
+    result = result.slice(0, -1);
+  }
+  return result;
+}
+
 export async function request(url: string, options: RequestOptions = {}): Promise<Response> {
   const method = options.method ?? "GET";
   const timeoutMs = options.timeoutMs ?? 30_000;

@@ -1,8 +1,19 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HttpError, RateLimitedError, request } from "../src/tools/http.js";
+import { HttpError, RateLimitedError, request, trimTrailingSlashes } from "../src/tools/http.js";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("trimTrailingSlashes", () => {
+  it("removes all trailing slashes and preserves other characters", () => {
+    expect(trimTrailingSlashes("https://example.test/api/")).toBe("https://example.test/api");
+    expect(trimTrailingSlashes("https://example.test/api///")).toBe("https://example.test/api");
+    expect(trimTrailingSlashes("https://example.test")).toBe("https://example.test");
+    expect(trimTrailingSlashes("///")).toBe("");
+    expect(trimTrailingSlashes("")).toBe("");
+    expect(trimTrailingSlashes("https://example.test/a/b/c")).toBe("https://example.test/a/b/c");
+  });
 });
 
 describe("http request", () => {

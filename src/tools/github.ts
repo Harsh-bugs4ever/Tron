@@ -1,5 +1,11 @@
 import { minimalEnv, run as execRun } from "./exec.js";
-import { HttpError, request, type FetchLike, type SleepFn } from "./http.js";
+import {
+  HttpError,
+  request,
+  trimTrailingSlashes,
+  type FetchLike,
+  type SleepFn,
+} from "./http.js";
 import type { GateStatus } from "./sonar.js";
 
 export interface GitHubConfig {
@@ -112,7 +118,7 @@ function buildGitHubUrl(
   path: string,
   query?: Record<string, string | number | undefined>,
 ): string {
-  const base = (config.baseUrl ?? "https://api.github.com").replace(/\/+$/, "");
+  const base = trimTrailingSlashes(config.baseUrl ?? "https://api.github.com");
   const url = new URL(`${base}/${path.replace(/^\/+/, "")}`);
   for (const [key, value] of Object.entries(query ?? {})) {
     if (value !== undefined) {
@@ -399,7 +405,7 @@ export async function pushBranch(
 ): Promise<void> {
   const basic = Buffer.from(`x-access-token:${config.token}`, "utf8").toString("base64");
   const header = `AUTHORIZATION: basic ${basic}`;
-  const base = (config.gitBaseUrl ?? "https://github.com").replace(/\/+$/, "");
+  const base = trimTrailingSlashes(config.gitBaseUrl ?? "https://github.com");
   const url = `${base}/${repo}.git`;
   const result = await execRun("git", ["-c", `http.extraheader=${header}`, "push", url, branch], {
     cwd: ws,

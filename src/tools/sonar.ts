@@ -1,5 +1,11 @@
 import type { Finding } from "../types.js";
-import { defaultSleep, request, type FetchLike, type SleepFn } from "./http.js";
+import {
+  defaultSleep,
+  request,
+  trimTrailingSlashes,
+  type FetchLike,
+  type SleepFn,
+} from "./http.js";
 
 export interface SonarConfig {
   token: string;
@@ -98,7 +104,7 @@ function buildSonarUrl(
   path: string,
   params: Record<string, string | number | undefined>,
 ): string {
-  const base = (config.baseUrl ?? "https://sonarcloud.io/api").replace(/\/+$/, "");
+  const base = trimTrailingSlashes(config.baseUrl ?? "https://sonarcloud.io/api");
   const url = new URL(`${base}/${path.replace(/^\/+/, "")}`);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) {
