@@ -30,6 +30,7 @@ export interface Policy {
   maxLinesPerFix: number;
   noGoPaths: string[];
   autoFixPerCycle: number;
+  raiseIssuePerCycle: number;
 }
 
 export type JobState =

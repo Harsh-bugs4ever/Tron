@@ -96,6 +96,7 @@ export interface Policy {
   maxLinesPerFix: number;                      // 60
   noGoPaths: string[];                         // globs
   autoFixPerCycle: number;                     // 3
+  raiseIssuePerCycle: number;                  // 10
 }
 
 export type JobState =
@@ -222,13 +223,17 @@ Reporter(final), post the morning-report issue
 **Cartographer (LLM).** Its input is the `RepoProfile`, the top 2 levels of the file tree, the README excerpt (first 150 lines) and `package.json`. Its output is `AGENTS.md`, **at most 150 lines**, with these sections: Overview, Architecture, Conventions, Commands (the confirmed ones only), NO-GO zones, How Tron works here. It opens a PR from `tron/onboard` titled **"Make this repo agent-ready"**, with the marker `tron-job:onboard-<targetId>`. Until that PR merges, Fixer uses the `AGENTS.md` from the onboarding branch.
 
 **Guardrails (deterministic).** The default NO-GO list is `**/auth/**`, `**/*crypto*`, `**/payment*/**`, `**/migrations/**`, `.github/**`, `**/*.lock`, `pnpm-lock.yaml`, `package-lock.json`, `.env*`, `**/secrets/**`, plus any NO-GO paths named in `AGENTS.md`. The default rules, first match wins:
-1. tag `former-hotspot` → `NEEDS_HUMAN`
-2. path in NO-GO → `NEEDS_HUMAN`
-3. severity `BLOCKER` or `HIGH` → `RAISE_ISSUE`
-4. severity `MEDIUM` or `LOW` → `AUTO_FIX`
+1. path in NO-GO → `NEEDS_HUMAN`
+2. infrastructure rules (`rulePrefix` `docker:`, `terraform:`, `githubactions:`, `kubernetes:`) → `RAISE_ISSUE`. Repo tests can't prove these fixes.
+3. severity `BLOCKER` or `HIGH` → `RAISE_ISSUE`. This includes former hotspots.
+4. severity `MEDIUM` or `LOW` → `AUTO_FIX`, which Triage's model double-checks. This includes former hotspots.
 5. default → `RAISE_ISSUE`
 
 Policy never auto-fixes the most severe findings. They get an issue, because a human should review those.
+
+> **Changed 2026-12-22, after a dry run on live data.** SonarQube has moved hotspots into security issues, so **84 of Juice Shop's 108** findings carry the `former-hotspot` tag. The original rule "former-hotspot → NEEDS_HUMAN" would have sent 91 of 108 to a human and auto-fixed only 3. Former hotspots are now routed by severity like everything else.
+
+`Policy` also has `raiseIssuePerCycle` (default **10**). Triage creates at most that many new issues per target per cycle. The rest stay `NEW` and are picked up in the next cycle. This stops a first run from flooding a repo with 30 issues at once and hitting GitHub's content-creation rate limits.
 
 **Scanner (deterministic).** Pages through `issues/search` with `impactSoftwareQualities=SECURITY` and `issueStatuses=OPEN,CONFIRMED`, `ps=500`. It also greps the workspace (`git grep -nI`) for `TODO|FIXME` lines that mention `security|auth|inject|xss|sql`, skipping NO-GO paths and `node_modules`. It builds stable ids and upserts jobs: existing ids are left alone. It saves state, then logs `scan.done` with counts.
 

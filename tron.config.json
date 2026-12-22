@@ -1,0 +1,18 @@
+{
+  "targets": [
+    {
+      "id": "ufo",
+      "repo": "Harsh-bugs4ever/ufo",
+      "defaultBranch": "main",
+      "sonarProjectKey": "Harsh-bugs4ever_ufo",
+      "autoMerge": true
+    },
+    {
+      "id": "juice-shop",
+      "repo": "Harsh-bugs4ever/juice-shop",
+      "defaultBranch": "master",
+      "sonarProjectKey": "Harsh-bugs4ever_juice-shop",
+      "autoMerge": false
+    }
+  ]
+}

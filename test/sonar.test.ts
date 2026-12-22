@@ -321,6 +321,51 @@ describe("sonar waitForGate", () => {
     expect(sleeps).toEqual([10_000]);
   });
 
+  it("keeps polling while the gate is NONE after a newer SUCCESS analysis", async () => {
+    const success = loadFixture("sonar-ce-success.json");
+    const okGate = loadFixture("sonar-gate-ok.json");
+    let gateCalls = 0;
+    const config = configWithFetch((url) => {
+      if (url.pathname.endsWith("/ce/activity")) {
+        return jsonResponse(success);
+      }
+      gateCalls += 1;
+      return jsonResponse(gateCalls === 1 ? { projectStatus: { status: "NONE" } } : okGate);
+    });
+    let now = 0;
+    const sleeps: number[] = [];
+    const result = await waitForGate(config, "proj", 17, {
+      sinceIso: "2026-12-21T22:05:00.000Z",
+      now: () => now,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    });
+    expect(result).toEqual({ status: "OK", failing: [] });
+    expect(gateCalls).toBe(2);
+    expect(sleeps).toEqual([10_000]);
+  });
+
+  it("returns TIMEOUT when the gate stays NONE until the deadline", async () => {
+    const success = loadFixture("sonar-ce-success.json");
+    const config = configWithFetch((url) =>
+      jsonResponse(url.pathname.endsWith("/ce/activity") ? success : { projectStatus: { status: "NONE" } }),
+    );
+    let now = 0;
+    const sleeps: number[] = [];
+    const result = await waitForGate(config, "proj", 17, {
+      timeoutMs: 15_000,
+      now: () => now,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    });
+    expect(result).toEqual({ status: "TIMEOUT" });
+    expect(sleeps).toEqual([10_000, 5_000]);
+  });
+
   it("returns TIMEOUT after the deadline and uses increasing backoff", async () => {
     const pending = loadFixture("sonar-ce-pending.json");
     const config = configWithFetch(() => jsonResponse(pending));

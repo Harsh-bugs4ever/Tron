@@ -278,7 +278,10 @@ export async function waitForGate(
         };
       }
       if (isNewer && analysis.status === "SUCCESS") {
-        return gateStatus(config, projectKey, { pullRequest });
+        const gate = await gateStatus(config, projectKey, { pullRequest });
+        if (gate.status !== "NONE") {
+          return gate;
+        }
       }
     }
 
