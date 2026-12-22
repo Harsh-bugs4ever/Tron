@@ -224,6 +224,22 @@ describe("diffStats and commitAll", () => {
     expect(status).toContain("?? notes.txt");
   });
 
+  it("commitFiles force-adds a file listed in .git/info/exclude", async () => {
+    await setup();
+    const ws = await cloneWs();
+    await checkoutJobBranch(ws, "tron/fix-1", "main");
+    mkdirSync(join(ws, ".git", "info"), { recursive: true });
+    writeFileSync(join(ws, ".git", "info", "exclude"), "AGENTS.md\n", "utf8");
+    writeFileSync(join(ws, "AGENTS.md"), "# AGENTS\n", "utf8");
+
+    await commitFiles(ws, ["AGENTS.md"], "force add agents");
+
+    const committed = await git(ws, ["show", "--name-only", "--format=", "HEAD"]);
+    expect(committed.split(/\r?\n/).filter((line) => line.length > 0)).toEqual(["AGENTS.md"]);
+    const status = await git(ws, ["status", "--porcelain"]);
+    expect(status).not.toContain("AGENTS.md");
+  });
+
   it("commitFiles enforces the default branch and detached HEAD guards", async () => {
     await setup();
     const ws = await cloneWs();

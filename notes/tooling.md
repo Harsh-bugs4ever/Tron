@@ -243,3 +243,15 @@ sonar.javascript.lcov.reportPaths=coverage/lcov.info
    **Gotcha:** right after `ce/activity` showed `SUCCESS`, the gate read **`NONE` for ~30 s** before turning `OK`. `waitForGate` must keep polling while the gate is `NONE` after a SUCCESS task (until the deadline), not return `NONE` at once.
 2. ~~Tirion under `LocalSandbox inheritEnv:false` on Windows~~ **VERIFIED 2026-12-21:** `src/tools/tirion-worker.ts` ran real Tirion through Omega's `CommandSubagentRunner` with `minimalEnv({ DEEPSEEK_API_KEY })`. The task went on stdin with `--prompt -`. It fixed a scratch-repo bug, `ok: true`, path `omega` (no fallback needed), and no secrets appeared in the saved output.
 3. **Vortex** stays blocked unless the organizers enable it. The design doesn't depend on it.
+
+---
+
+## 6. Running the night shift continuously on Windows
+
+Start the PowerShell watchdog from the repo root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/night.ps1 -Targets ufo,juice-shop -Until +6h
+```
+
+It runs `pnpm.cmd tron run --targets <Targets> --until <Until>` and restarts after unexpected exit codes (anything other than 0 or 130), logging each restart to `runs/watchdog.txt` and waiting 30 seconds between attempts. Restarts resume the stored run and its `until`; the watchdog gives up after 20 restarts.

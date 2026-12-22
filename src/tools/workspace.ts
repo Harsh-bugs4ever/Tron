@@ -188,6 +188,6 @@ export async function commitFiles(
 ): Promise<void> {
   const env = options.env ?? minimalEnv();
   await assertCommittableBranch(ws, env);
-  await git(ws, ["add", "--", ...files], env);
+  await git(ws, ["add", "-f", "--", ...files], env);
   await commitStaged(ws, message, env);
 }

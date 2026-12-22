@@ -249,6 +249,31 @@ export class Store {
     return job;
   }
 
+  incrementCycles(): RunState {
+    const state = this.load();
+    if (state.run === null) {
+      throw new Error("Cannot increment cycles without an active run");
+    }
+    state.run = { ...state.run, cycles: state.run.cycles + 1 };
+    this.save(state);
+    return state.run;
+  }
+
+  endRun(): RunState {
+    const state = this.load();
+    if (state.run === null) {
+      throw new Error("Cannot end run without an active run");
+    }
+    const until = new Date(this.now()).toISOString();
+    const { current: _current, ...rest } = state.run;
+    void _current;
+    const ended: RunState = { ...rest, until };
+    state.run = ended;
+    this.save(state);
+    this.log("NightShift", null, "run.finished", { runId: ended.runId, until });
+    return ended;
+  }
+
   saveCheckpoint(workflowRunId: string, checkpoint: unknown): void {
     writeJsonAtomic(join(this.checkpointDir, `${workflowRunId}.json`), checkpoint);
   }
