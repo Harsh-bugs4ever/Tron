@@ -624,6 +624,25 @@ describe("fixer", () => {
     });
   });
 
+  it("logs the permission count from the result JSON fallback", async () => {
+    const repo = await setupRepo();
+    const job = makeJob("777777777777");
+    repo.store.upsertJobs([job]);
+    const tirion = vi.fn(async (options: TirionOptions) => {
+      writeFileSync(join(options.workspace, "src", "app.ts"), "export const value = 10;\n", "utf8");
+      return tirionResult({ permissions: [], permissionCount: 4 });
+    });
+
+    await fix(job, repo.makeContext({ tirion }));
+
+    const finished = repo.log.mock.calls.find((call) => call[2] === "tirion.finished");
+    expect(finished?.[3]).toMatchObject({
+      permissions: 4,
+      permissionCount: 4,
+      permissionText: [],
+    });
+  });
+
   it("writes AGENTS.md into the workspace and excludes it from diffStats", async () => {
     const repo = await setupRepo();
     const job = makeJob("444444444444");

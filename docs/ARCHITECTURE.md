@@ -198,7 +198,7 @@ stateDiagram-v2
 tron run --targets ufo,juice-shop --until "+7h"
 loop until now >= until:
   for target in targets:
-    ensureWorkspace(target)                    # clone or fetch into workspaces/<id>
+    ensureWorkspace(target)                    # clone or fetch into <workspaceRoot>/<id> (default ../tron-workspaces)
     if no AGENTS.md on default branch and no open onboarding PR:
       onboardingWorkflow(target)               # Surveyor → Cartographer → Guardrails
     policy = load tron.policy.json (onboarding branch or default branch; built-in default if missing)
@@ -307,7 +307,7 @@ test/                         # vitest; fixtures under test/fixtures (recorded S
 tron.config.json              # targets (committed, no secrets)
 runs/                         # committed logs
 reports/                      # committed morning reports
-.tron/  .omega/  workspaces/  # gitignored runtime state
+.tron/  .omega/  # gitignored runtime state; workspaces default to ../tron-workspaces (TRON_WORKSPACES overrides)
 ```
 
 **Dependencies:** `@future-agi/omega-core` (**not** `@omega/core`), `zod`, `vitest`, `@vitest/coverage-v8`, `eslint`, `typescript`, `tsx`. For GitHub, use `fetch` against the REST API with `GITHUB_TOKEN`. No `gh` CLI and no Octokit needed.

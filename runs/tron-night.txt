@@ -1,0 +1,61 @@
+2026-12-22T20:31:19.843Z [NightShift] null run.started runId=031a37ac-bd36-4bc4-9247-dfa9db0a267d until=2026-12-22T22:01:19.838Z
+2026-12-22T20:31:19.853Z [NightShift] null cycle.started cycle=1 runId=031a37ac-bd36-4bc4-9247-dfa9db0a267d until=2026-12-22T22:01:19.838Z
+2026-12-22T20:31:52.809Z [Surveyor] null onboard.surveyed targetId=ufo language=typescript packageManager=pnpm install=true build=true lint=true test=true baselineFailures=[]
+2026-12-22T20:31:53.963Z [Cartographer] null onboard.skipped targetId=ufo reason=already onboarded
+2026-12-22T20:31:53.970Z [Guardrails] null onboard.policy targetId=ufo noGoPaths=10 extraNoGoPaths=0
+2026-12-22T20:31:53.985Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-22T20:31:54.908Z [Scanner] null scan.done sonar=8 todo=0 new=8 existing=0
+2026-12-22T20:31:54.922Z [Triage] f759e268c4c8 triage.started rule=githubactions:S7637 path=.github/workflows/ci.yml severity=HIGH
+2026-12-22T20:31:54.929Z [Triage] f759e268c4c8 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:31:54.933Z [Store] f759e268c4c8 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:31:54.934Z [Triage] 49ba58e36654 triage.started rule=githubactions:S6505 path=.github/workflows/autofix.yml severity=MEDIUM
+2026-12-22T20:31:54.935Z [Triage] 49ba58e36654 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/autofix.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:31:54.949Z [Store] 49ba58e36654 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/autofix.yml matches NO-GO glob .github/**
+2026-12-22T20:31:54.949Z [Triage] cd3c9b02801b triage.started rule=githubactions:S8543 path=.github/workflows/autofix.yml severity=MEDIUM
+2026-12-22T20:31:54.949Z [Triage] cd3c9b02801b triage.decided action=NEEDS_HUMAN reason=path .github/workflows/autofix.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:31:54.967Z [Store] cd3c9b02801b job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/autofix.yml matches NO-GO glob .github/**
+2026-12-22T20:31:54.969Z [Triage] be0e7bef4fec triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-22T20:31:54.970Z [Triage] be0e7bef4fec triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:31:54.992Z [Store] be0e7bef4fec job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:31:54.993Z [Triage] f50644339049 triage.started rule=githubactions:S8543 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-22T20:31:54.994Z [Triage] f50644339049 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-22T20:31:55.005Z [Store] f50644339049 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-22T20:31:55.006Z [Triage] 107c6d014da6 triage.started rule=typescript:S5332 path=test/types.test-d.ts severity=LOW
+2026-12-22T20:31:55.747Z [Triage] 107c6d014da6 triage.decided action=AUTO_FIX reason=The URL is only a string literal used to test query parsing; switching http:// to https:// does not affect the parsed query or type assertions, so it is a safe one-character-class change. by=model
+2026-12-22T20:31:55.750Z [Store] 107c6d014da6 job.state from=NEW to=TRIAGED note=The URL is only a string literal used to test query parsing; switching http:// to https:// does not affect the parsed query or type assertions, so it is a safe one-character-class change.
+2026-12-22T20:31:55.751Z [Triage] 512d723e0018 triage.started rule=typescript:S5332 path=test/types.test-d.ts severity=LOW
+2026-12-22T20:31:56.307Z [Triage] 512d723e0018 triage.decided action=AUTO_FIX reason=The http:// URL is used only as a test fixture for query parsing, not for network access; changing it to https:// is safe and behavior-preserving. by=model
+2026-12-22T20:31:56.311Z [Store] 512d723e0018 job.state from=NEW to=TRIAGED note=The http:// URL is used only as a test fixture for query parsing, not for network access; changing it to https:// is safe and behavior-preserving.
+2026-12-22T20:31:56.312Z [Triage] 6fab09973739 triage.started rule=text:S6389 path=test/fixture/urltestdata.json severity=MEDIUM
+2026-12-22T20:31:57.057Z [Triage] 6fab09973739 triage.decided action=RAISE_ISSUE reason=The bidi characters are intentional test input in a WHATWG URL parser fixture; replacing them with \u escapes would alter the parsed string or make the test meaningless, so no safe behavior-preserving fix exists. by=model
+2026-12-22T20:31:59.073Z [Triage] 6fab09973739 issue.created repo=Harsh-bugs4ever/ufo issueNumber=5 rule=text:S6389 title=[Tron] text:S6389 in test/fixture/urltestdata.json
+2026-12-22T20:31:59.074Z [Store] 6fab09973739 job.state from=NEW to=ISSUE_RAISED note=The bidi characters are intentional test input in a WHATWG URL parser fixture; replacing them with \u escapes would alter the parsed string or make the test meaningless, so no safe behavior-preserving fix exists.
+2026-12-22T20:31:59.115Z [Store] 107c6d014da6 job.state from=TRIAGED to=FIXING
+2026-12-22T20:32:01.298Z [Store] 107c6d014da6 job.state from=FIXING to=FIXING
+2026-12-22T20:32:01.299Z [Fixer] 107c6d014da6 tirion.started attempt=1 branch=tron/fix-107c6d014da6
+2026-12-22T20:34:55.403Z [Fixer] 107c6d014da6 tirion.path path=omega
+2026-12-22T20:34:55.551Z [Fixer] 107c6d014da6 tirion.finished attempt=1 ok=false changedFiles=1 linesChanged=2 exit=1 outcome=incomplete permissions=0 permissionCount=0 permissionText=[] permissionLines=[] reason=tirion exited with code 1: recovery_exhausted
+2026-12-22T20:34:55.552Z [Fixer] 107c6d014da6 fix.rejected attempt=1 reason=tirion exited with code 1: recovery_exhausted changedFiles=["test/types.test-d.ts"] linesChanged=2
+2026-12-22T20:34:55.554Z [Store] 107c6d014da6 job.state from=FIXING to=FIXING
+2026-12-22T20:34:57.616Z [Fixer] 107c6d014da6 tirion.started attempt=2 branch=tron/fix-107c6d014da6
+2026-12-22T20:35:23.481Z [Fixer] 107c6d014da6 tirion.path path=omega
+2026-12-22T20:35:23.579Z [Fixer] 107c6d014da6 tirion.finished attempt=2 ok=true changedFiles=1 linesChanged=2 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-22T20:35:34.489Z [Fixer] 107c6d014da6 fix.validated attempts=2 changedFiles=["test/types.test-d.ts"] linesChanged=2
+2026-12-22T20:35:37.466Z [Store] 107c6d014da6 job.state from=FIXING to=GATING
+2026-12-22T20:36:10.980Z [Gatekeeper] 107c6d014da6 gate.waiting prNumber=6 headSha=3fa736b79809b6d6eb778e967b3d03364cf4b27d gateStatus=OK
+2026-12-22T20:36:11.528Z [Gatekeeper] 107c6d014da6 gate.result passed=true gateStatus=OK checks=green prNumber=6
+2026-12-22T20:36:15.082Z [Gatekeeper] 107c6d014da6 pr.merged prNumber=6 headSha=3fa736b79809b6d6eb778e967b3d03364cf4b27d
+2026-12-22T20:36:15.087Z [Store] 107c6d014da6 job.state from=GATING to=MERGED
+2026-12-22T20:36:15.178Z [Store] 512d723e0018 job.state from=TRIAGED to=FIXING
+2026-12-22T20:36:18.032Z [Store] 512d723e0018 job.state from=FIXING to=FIXING
+2026-12-22T20:36:18.033Z [Fixer] 512d723e0018 tirion.started attempt=1 branch=tron/fix-512d723e0018
+2026-12-22T20:36:38.116Z [Fixer] 512d723e0018 tirion.path path=omega
+2026-12-22T20:36:38.743Z [Fixer] 512d723e0018 tirion.finished attempt=1 ok=true changedFiles=1 linesChanged=2 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-22T20:37:05.744Z [Fixer] 512d723e0018 fix.validated attempts=1 changedFiles=["test/types.test-d.ts"] linesChanged=2
+2026-12-22T20:37:08.453Z [Store] 512d723e0018 job.state from=FIXING to=GATING
+2026-12-22T20:37:09.498Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=1 issuesRaised=1 needsYou=5 failed=0
+2026-12-22T20:37:10.873Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true
+2026-12-22T20:37:11.378Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=1 issuesRaised=1 needsYou=5 failed=0
+2026-12-22T20:37:12.200Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-22T20:37:12.205Z [NightShift] null run.finished runId=031a37ac-bd36-4bc4-9247-dfa9db0a267d until=2026-12-22T20:37:12.202Z
+2026-12-22T20:37:12.205Z [NightShift] null run.finished runId=031a37ac-bd36-4bc4-9247-dfa9db0a267d until=2026-12-22T20:37:12.202Z cycles=1 restarts=0

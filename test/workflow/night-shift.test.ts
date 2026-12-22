@@ -491,16 +491,49 @@ describe("night shift", () => {
       "run.finished",
       expect.objectContaining({ runId: result.run?.runId }),
     );
-    expect(h.log).toHaveBeenCalledWith(
-      "NightShift",
-      null,
-      "run.finished",
-      expect.objectContaining({ runId: result.run?.runId }),
-    );
+    expect(
+      h.log.mock.calls.some((call) => call[2] === "run.finished"),
+    ).toBe(false);
     const next = h.store.startRun(new Date(h.clock.now() + 1000).toISOString());
     expect(next.resumed).toBe(false);
     expect(next.run.runId).not.toBe(result.run?.runId);
     expect(next.run.restarts).toBe(0);
+  });
+
+  it("defaults the workspace root outside the Tron repo and honors env and workspaceRoot", async () => {
+    const previous = process.env.TRON_WORKSPACES;
+    try {
+      delete process.env.TRON_WORKSPACES;
+      const h = setup();
+      await runNightShift(h.makeOptions({ maxCycles: 1 }));
+      expect(h.ensureWorkspace).toHaveBeenCalledWith(
+        ufoTarget,
+        expect.objectContaining({ root: join(process.cwd(), "..", "tron-workspaces") }),
+      );
+
+      const h2 = setup();
+      const envRoot = join(h2.root, "env-workspaces");
+      process.env.TRON_WORKSPACES = envRoot;
+      await runNightShift(h2.makeOptions({ maxCycles: 1 }));
+      expect(h2.ensureWorkspace).toHaveBeenCalledWith(
+        ufoTarget,
+        expect.objectContaining({ root: envRoot }),
+      );
+
+      const h3 = setup();
+      const overrideRoot = join(h3.root, "override-workspaces");
+      await runNightShift(h3.makeOptions({ maxCycles: 1, workspaceRoot: overrideRoot }));
+      expect(h3.ensureWorkspace).toHaveBeenCalledWith(
+        ufoTarget,
+        expect.objectContaining({ root: overrideRoot }),
+      );
+    } finally {
+      if (previous === undefined) {
+        delete process.env.TRON_WORKSPACES;
+      } else {
+        process.env.TRON_WORKSPACES = previous;
+      }
+    }
   });
 
   it("catches report failures and still ends the run", async () => {

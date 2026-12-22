@@ -438,8 +438,24 @@ describe("job workflow", () => {
       throw new Error("gate step interrupted");
     });
 
-    const first = await runJob(job, ctx);
-    expect(first.status).toBe("failed");
+    let firstError: unknown;
+    try {
+      await runJob(job, ctx);
+    } catch (error) {
+      firstError = error;
+    }
+    expect(firstError).toBeInstanceOf(Error);
+    expect((firstError as Error).message).toContain("gate step interrupted");
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      job.id,
+      "error",
+      expect.objectContaining({
+        step: "gate",
+        stepId: "gate",
+        message: expect.stringContaining("gate step interrupted"),
+      }),
+    );
 
     expect(h.tirion).toHaveBeenCalledTimes(1);
     const savedCheckpoint = h.store.loadCheckpoint<{

@@ -32,12 +32,14 @@ export interface TirionResult {
   outcome: string;
   logPath: string;
   permissions: string[];
+  permissionCount?: number;
   reason?: string;
 }
 
 interface TirionJson {
   outcome?: { status?: string; reason?: string };
   final_text?: string;
+  permissions?: { auto_approved?: unknown } | unknown;
 }
 
 function resolveBin(tirionBin: string | readonly string[]): { command: string; prefixArgs: string[] } {
@@ -92,6 +94,23 @@ function stderrLines(stderr: string): string[] {
 
 function parsePermissions(stderr: string): string[] {
   return stderrLines(stderr).filter((line) => line.startsWith("permission:"));
+}
+
+function parseAutoApprovedCount(permissions: unknown): number | undefined {
+  if (permissions === null || typeof permissions !== "object" || Array.isArray(permissions)) {
+    return undefined;
+  }
+  const raw = (permissions as Record<string, unknown>).auto_approved;
+  if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) {
+    return Math.trunc(raw);
+  }
+  if (typeof raw === "string" && /^\d+$/.test(raw.trim())) {
+    return Number(raw.trim());
+  }
+  if (Array.isArray(raw)) {
+    return raw.length;
+  }
+  return undefined;
 }
 
 function pickFailureDetail(stderr: string): string | undefined {
@@ -241,6 +260,9 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
   const summary = typeof parsed.parsed?.final_text === "string" ? parsed.parsed.final_text : "";
   const outcomeReason = parsed.parsed?.outcome?.reason;
   const permissions = parsePermissions(stderr);
+  const jsonAutoApproved = parseAutoApprovedCount(parsed.parsed?.permissions);
+  const permissionCount =
+    permissions.length > 0 ? permissions.length : (jsonAutoApproved ?? 0);
 
   let reason: string | undefined;
   if (runnerError !== undefined) {
@@ -267,6 +289,7 @@ export async function runTirion(options: TirionOptions): Promise<TirionResult> {
     outcome,
     logPath: jsonPath,
     permissions,
+    permissionCount,
   };
   if (reason !== undefined) {
     result.reason = reason.length > 300 ? reason.slice(0, 300) : reason;

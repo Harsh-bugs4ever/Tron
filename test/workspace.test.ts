@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Target } from "../src/types.js";
 import { minimalEnv, run } from "../src/tools/exec.js";
@@ -8,6 +8,7 @@ import {
   checkoutJobBranch,
   commitAll,
   commitFiles,
+  defaultWorkspaceRoot,
   diffStats,
   ensureWorkspace,
   resetToDefault,
@@ -139,6 +140,47 @@ describe("ensureWorkspace", () => {
       "workspace.recloned",
       expect.objectContaining({ targetId: "ufo", previousAutocrlf: null }),
     );
+  });
+
+  it("uses ../tron-workspaces as default root and honors TRON_WORKSPACES", async () => {
+    await setup();
+    const previousEnv = process.env.TRON_WORKSPACES;
+    const previousCwd = process.cwd();
+    try {
+      delete process.env.TRON_WORKSPACES;
+      const child = join(tmp!, "Tron");
+      mkdirSync(child, { recursive: true });
+      process.chdir(child);
+      const ws = await ensureWorkspace(target, { remoteUrl: bare });
+      expect(ws).toBe(join(tmp!, "tron-workspaces", "ufo"));
+      expect(await git(ws, ["config", "--local", "--get", "core.autocrlf"])).toBe("false");
+
+      const envRoot = join(tmp!, "env-workspaces");
+      process.env.TRON_WORKSPACES = envRoot;
+      const ws2 = await ensureWorkspace({ ...target, id: "ufo-env" }, { remoteUrl: bare });
+      expect(ws2).toBe(join(envRoot, "ufo-env"));
+    } finally {
+      process.chdir(previousCwd);
+      if (previousEnv === undefined) {
+        delete process.env.TRON_WORKSPACES;
+      } else {
+        process.env.TRON_WORKSPACES = previousEnv;
+      }
+    }
+  });
+
+  it("resolves defaultWorkspaceRoot from env or the sibling tron-workspaces folder", () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-ws-root-"));
+    const root = join(tmp, "repo");
+    expect(defaultWorkspaceRoot({}, root)).toBe(resolve(root, "..", "tron-workspaces"));
+    expect(defaultWorkspaceRoot({ TRON_WORKSPACES: "  " }, root)).toBe(
+      resolve(root, "..", "tron-workspaces"),
+    );
+    expect(defaultWorkspaceRoot({ TRON_WORKSPACES: "custom-ws" }, root)).toBe(
+      resolve(root, "custom-ws"),
+    );
+    const abs = join(root, "absolute-ws");
+    expect(defaultWorkspaceRoot({ TRON_WORKSPACES: abs }, root)).toBe(resolve(abs));
   });
 
   it("resolves a relative root into an absolute workspace path without nesting", async () => {

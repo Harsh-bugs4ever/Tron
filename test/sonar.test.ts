@@ -399,4 +399,91 @@ describe("sonar waitForGate", () => {
     expect(result).toEqual({ status: "TIMEOUT" });
     expect(sleeps).toEqual([10_000]);
   });
+
+  it("keeps polling when ce/activity returns 404 until the PR is registered", async () => {
+    const success = loadFixture("sonar-ce-success.json");
+    const gate = loadFixture("sonar-gate-ok.json");
+    let analysisCalls = 0;
+    const config = configWithFetch((url) => {
+      if (url.pathname.endsWith("/ce/activity")) {
+        analysisCalls += 1;
+        if (analysisCalls === 1) {
+          return new Response("not found", { status: 404, statusText: "Not Found" });
+        }
+        return jsonResponse(success);
+      }
+      return jsonResponse(gate);
+    });
+    let now = 0;
+    const sleeps: number[] = [];
+    const result = await waitForGate(config, "proj", 17, {
+      timeoutMs: 60_000,
+      sinceIso: "2026-12-21T22:05:00.000Z",
+      now: () => now,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    });
+    expect(result).toEqual({ status: "OK", failing: [] });
+    expect(analysisCalls).toBe(2);
+    expect(sleeps).toEqual([10_000]);
+  });
+
+  it("keeps polling when qualitygates/project_status returns 404 until available", async () => {
+    const success = loadFixture("sonar-ce-success.json");
+    const gate = loadFixture("sonar-gate-ok.json");
+    let gateCalls = 0;
+    const config = configWithFetch((url) => {
+      if (url.pathname.endsWith("/ce/activity")) {
+        return jsonResponse(success);
+      }
+      gateCalls += 1;
+      if (gateCalls === 1) {
+        return new Response("not found", { status: 404, statusText: "Not Found" });
+      }
+      return jsonResponse(gate);
+    });
+    let now = 0;
+    const sleeps: number[] = [];
+    const result = await waitForGate(config, "proj", 17, {
+      timeoutMs: 60_000,
+      sinceIso: "2026-12-21T22:05:00.000Z",
+      now: () => now,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    });
+    expect(result).toEqual({ status: "OK", failing: [] });
+    expect(gateCalls).toBe(2);
+    expect(sleeps).toEqual([10_000]);
+  });
+
+  it("returns TIMEOUT when both endpoints keep returning 404", async () => {
+    const config = configWithFetch(
+      () => new Response("not found", { status: 404, statusText: "Not Found" }),
+    );
+    let now = 0;
+    const sleeps: number[] = [];
+    const result = await waitForGate(config, "proj", 17, {
+      timeoutMs: 15_000,
+      now: () => now,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        now += ms;
+      },
+    });
+    expect(result).toEqual({ status: "TIMEOUT" });
+    expect(sleeps).toEqual([10_000, 5_000]);
+  });
+
+  it("rethrows non-404 HTTP errors", async () => {
+    const config = configWithFetch(
+      () => new Response("bad request", { status: 400, statusText: "Bad Request" }),
+    );
+    await expect(
+      waitForGate(config, "proj", 17, { sleep: vi.fn(async () => undefined) }),
+    ).rejects.toThrow(/HTTP 400/);
+  });
 });

@@ -393,6 +393,45 @@ describe("runTirion", () => {
     expect(capped.reason).toContain("tirion exited with code 1");
   });
 
+  it("uses permissions.auto_approved from result JSON when stderr has no permission lines", async () => {
+    await setup();
+    writeFileSync(join(workspace, "target.txt"), "fixed\n", "utf8");
+    const fromJson = await runTirion({
+      ...commonOptions("job-auto-approved", "MODE:success"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult(
+            JSON.stringify({
+              outcome: { status: "completed" },
+              final_text: "ok",
+              permissions: { auto_approved: 3 },
+            }),
+            { stderr: "" },
+          ),
+      },
+    });
+    expect(fromJson.ok).toBe(true);
+    expect(fromJson.permissions).toEqual([]);
+    expect(fromJson.permissionCount).toBe(3);
+
+    const fromStderr = await runTirion({
+      ...commonOptions("job-auto-approved-stderr", "MODE:success"),
+      runner: {
+        run: async () =>
+          fakeRunnerResult(
+            JSON.stringify({
+              outcome: { status: "completed" },
+              final_text: "ok",
+              permissions: { auto_approved: 9 },
+            }),
+            { stderr: "permission: one\n" },
+          ),
+      },
+    });
+    expect(fromStderr.permissions).toEqual(["permission: one"]);
+    expect(fromStderr.permissionCount).toBe(1);
+  });
+
   it("rejects an empty tirionBin array", async () => {
     await setup();
     await expect(

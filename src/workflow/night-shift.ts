@@ -31,7 +31,10 @@ import {
   type SonarClient,
   type SonarConfig,
 } from "../tools/sonar.js";
-import { ensureWorkspace as defaultEnsureWorkspace } from "../tools/workspace.js";
+import {
+  defaultWorkspaceRoot,
+  ensureWorkspace as defaultEnsureWorkspace,
+} from "../tools/workspace.js";
 import type { Policy, RunState } from "../types.js";
 import { parseUntil } from "./cli-support.js";
 import { runJob as defaultRunJob, type JobWorkflowGitHub } from "./job.js";
@@ -271,7 +274,7 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
       for (const target of config.targets) {
         try {
           const ws = await ensureWorkspaceFn(target, {
-            root: opts.workspaceRoot ?? "workspaces",
+            root: opts.workspaceRoot ?? defaultWorkspaceRoot(),
             ...(opts.ensureWorkspace === undefined ? { log } : {}),
           });
           store.setCurrent(target.id, "onboard");
@@ -417,12 +420,6 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
 
     await writeAndPostReport();
     const ended = store.endRun();
-    log("NightShift", null, "run.finished", {
-      runId: ended.runId,
-      until: ended.until,
-      cycles: ended.cycles,
-      restarts: ended.restarts,
-    });
     return { interrupted: false, exitCode: 0, run: ended };
   } finally {
     process.off("SIGINT", onSigint);

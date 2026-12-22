@@ -385,11 +385,13 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
         outcome: "error",
         logPath: "",
         permissions: [],
+        permissionCount: 0,
         reason: `tirion failed to run: ${(error as Error).message}`,
       };
     }
     lastResult = result;
     const permissions = result.permissions ?? [];
+    const permissionCount = result.permissionCount ?? permissions.length;
     const finishedDetail: LogDetail = {
       attempt: attempts,
       ok: result.ok,
@@ -397,8 +399,8 @@ export async function fix(jobInput: Job, ctx: FixerContext): Promise<FixOutcome>
       linesChanged: result.linesChanged,
       exit: result.tirionExit,
       outcome: result.outcome,
-      permissions: permissions.length,
-      permissionCount: permissions.length,
+      permissions: permissionCount,
+      permissionCount,
       permissionText: permissions,
       permissionLines: permissions,
     };

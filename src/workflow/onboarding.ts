@@ -216,6 +216,7 @@ export async function runOnboarding(
   target: Target,
   ctx: OnboardingContext,
 ): Promise<AgentWorkflowRunOutput> {
+  const log = resolveLog(ctx.log ?? ctx.logger);
   const merged: OnboardingContext = { ...ctx, target };
   const { workflow, tools } = buildOnboardingWorkflow(merged);
   const key = onboardingCheckpointKey(target);
@@ -242,8 +243,26 @@ export async function runOnboarding(
   } else {
     output = await runner.run(workflow, input);
   }
-  if (output.status === "succeeded") {
-    ctx.store.clearCheckpoint(key);
+  if (output.status !== "succeeded") {
+    const failedStep =
+      output.steps.find((step) => step.status === "failed") ??
+      output.steps.find((step) => step.error !== undefined);
+    const stepId = failedStep?.nodeId ?? "unknown";
+    const message =
+      failedStep?.error ??
+      output.statusReason ??
+      `workflow ended with status ${output.status}`;
+    log("NightShift", null, "error", {
+      targetId: target.id,
+      step: stepId,
+      stepId,
+      failedStep: stepId,
+      error: message,
+      message,
+      status: output.status,
+    });
+    throw new Error(message);
   }
+  ctx.store.clearCheckpoint(key);
   return output;
 }

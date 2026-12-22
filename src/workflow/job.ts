@@ -356,6 +356,7 @@ export async function runJob(
   job: Job,
   ctx: JobWorkflowContext,
 ): Promise<AgentWorkflowRunOutput> {
+  const log = resolveLog(ctx.log);
   const shared: WorkflowShared = { refixRan: false };
   const { workflow, tools } = buildJobWorkflow(ctx, shared);
   const onEvent = async (event: AgentWorkflowStreamEvent): Promise<void> => {
@@ -381,6 +382,26 @@ export async function runJob(
     output = await runner.resume(workflow, input, { checkpoint });
   } else {
     output = await runner.run(workflow, input);
+  }
+  if (output.status !== "succeeded") {
+    const failedStep =
+      output.steps.find((step) => step.status === "failed") ??
+      output.steps.find((step) => step.error !== undefined);
+    const stepId = failedStep?.nodeId ?? "unknown";
+    const message =
+      failedStep?.error ??
+      output.statusReason ??
+      `workflow ended with status ${output.status}`;
+    const detail: LogDetail = {
+      step: stepId,
+      stepId,
+      failedStep: stepId,
+      error: message,
+      message,
+      status: output.status,
+    };
+    log("NightShift", job.id, "error", detail);
+    throw new Error(message);
   }
   const finalJob = ctx.store.load().jobs.find((candidate) => candidate.id === job.id);
   if (finalJob !== undefined && TERMINAL.includes(finalJob.state)) {

@@ -163,9 +163,25 @@ describe("onboarding workflow", () => {
     const failingPolicy = (): Policy => {
       throw new Error("policy step interrupted");
     };
-    const first = await runOnboarding(target, h.makeContext({ policyFactory: failingPolicy }));
-
-    expect(first.status).toBe("failed");
+    let firstError: unknown;
+    try {
+      await runOnboarding(target, h.makeContext({ policyFactory: failingPolicy }));
+    } catch (error) {
+      firstError = error;
+    }
+    expect(firstError).toBeInstanceOf(Error);
+    expect((firstError as Error).message).toContain("policy step interrupted");
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "error",
+      expect.objectContaining({
+        targetId: "ufo",
+        step: "guardrails",
+        stepId: "guardrails",
+        message: expect.stringContaining("policy step interrupted"),
+      }),
+    );
     expect(h.survey).toHaveBeenCalledTimes(1);
     expect(h.writeAgentsMd).toHaveBeenCalledTimes(1);
     const saved = h.store.loadCheckpoint<{

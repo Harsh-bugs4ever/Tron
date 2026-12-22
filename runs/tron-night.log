@@ -1,0 +1,61 @@
+{"ts":"2026-12-22T20:31:19.843Z","agent":"NightShift","jobId":null,"event":"run.started","detail":{"runId":"031a37ac-bd36-4bc4-9247-dfa9db0a267d","until":"2026-12-22T22:01:19.838Z"}}
+{"ts":"2026-12-22T20:31:19.853Z","agent":"NightShift","jobId":null,"event":"cycle.started","detail":{"cycle":1,"runId":"031a37ac-bd36-4bc4-9247-dfa9db0a267d","until":"2026-12-22T22:01:19.838Z"}}
+{"ts":"2026-12-22T20:31:52.809Z","agent":"Surveyor","jobId":null,"event":"onboard.surveyed","detail":{"targetId":"ufo","language":"typescript","packageManager":"pnpm","install":true,"build":true,"lint":true,"test":true,"baselineFailures":[]}}
+{"ts":"2026-12-22T20:31:53.963Z","agent":"Cartographer","jobId":null,"event":"onboard.skipped","detail":{"targetId":"ufo","reason":"already onboarded"}}
+{"ts":"2026-12-22T20:31:53.970Z","agent":"Guardrails","jobId":null,"event":"onboard.policy","detail":{"targetId":"ufo","noGoPaths":10,"extraNoGoPaths":0}}
+{"ts":"2026-12-22T20:31:53.985Z","agent":"Scanner","jobId":null,"event":"scan.started","detail":{"targetId":"ufo","repo":"Harsh-bugs4ever/ufo"}}
+{"ts":"2026-12-22T20:31:54.908Z","agent":"Scanner","jobId":null,"event":"scan.done","detail":{"sonar":8,"todo":0,"new":8,"existing":0}}
+{"ts":"2026-12-22T20:31:54.922Z","agent":"Triage","jobId":"f759e268c4c8","event":"triage.started","detail":{"rule":"githubactions:S7637","path":".github/workflows/ci.yml","severity":"HIGH"}}
+{"ts":"2026-12-22T20:31:54.929Z","agent":"Triage","jobId":"f759e268c4c8","event":"triage.decided","detail":{"action":"NEEDS_HUMAN","reason":"path .github/workflows/ci.yml matches NO-GO glob .github/**","by":"policy"}}
+{"ts":"2026-12-22T20:31:54.933Z","agent":"Store","jobId":"f759e268c4c8","event":"job.state","detail":{"from":"NEW","to":"NEEDS_HUMAN","note":"path .github/workflows/ci.yml matches NO-GO glob .github/**"}}
+{"ts":"2026-12-22T20:31:54.934Z","agent":"Triage","jobId":"49ba58e36654","event":"triage.started","detail":{"rule":"githubactions:S6505","path":".github/workflows/autofix.yml","severity":"MEDIUM"}}
+{"ts":"2026-12-22T20:31:54.935Z","agent":"Triage","jobId":"49ba58e36654","event":"triage.decided","detail":{"action":"NEEDS_HUMAN","reason":"path .github/workflows/autofix.yml matches NO-GO glob .github/**","by":"policy"}}
+{"ts":"2026-12-22T20:31:54.949Z","agent":"Store","jobId":"49ba58e36654","event":"job.state","detail":{"from":"NEW","to":"NEEDS_HUMAN","note":"path .github/workflows/autofix.yml matches NO-GO glob .github/**"}}
+{"ts":"2026-12-22T20:31:54.949Z","agent":"Triage","jobId":"cd3c9b02801b","event":"triage.started","detail":{"rule":"githubactions:S8543","path":".github/workflows/autofix.yml","severity":"MEDIUM"}}
+{"ts":"2026-12-22T20:31:54.949Z","agent":"Triage","jobId":"cd3c9b02801b","event":"triage.decided","detail":{"action":"NEEDS_HUMAN","reason":"path .github/workflows/autofix.yml matches NO-GO glob .github/**","by":"policy"}}
+{"ts":"2026-12-22T20:31:54.967Z","agent":"Store","jobId":"cd3c9b02801b","event":"job.state","detail":{"from":"NEW","to":"NEEDS_HUMAN","note":"path .github/workflows/autofix.yml matches NO-GO glob .github/**"}}
+{"ts":"2026-12-22T20:31:54.969Z","agent":"Triage","jobId":"be0e7bef4fec","event":"triage.started","detail":{"rule":"githubactions:S6505","path":".github/workflows/ci.yml","severity":"MEDIUM"}}
+{"ts":"2026-12-22T20:31:54.970Z","agent":"Triage","jobId":"be0e7bef4fec","event":"triage.decided","detail":{"action":"NEEDS_HUMAN","reason":"path .github/workflows/ci.yml matches NO-GO glob .github/**","by":"policy"}}
+{"ts":"2026-12-22T20:31:54.992Z","agent":"Store","jobId":"be0e7bef4fec","event":"job.state","detail":{"from":"NEW","to":"NEEDS_HUMAN","note":"path .github/workflows/ci.yml matches NO-GO glob .github/**"}}
+{"ts":"2026-12-22T20:31:54.993Z","agent":"Triage","jobId":"f50644339049","event":"triage.started","detail":{"rule":"githubactions:S8543","path":".github/workflows/ci.yml","severity":"MEDIUM"}}
+{"ts":"2026-12-22T20:31:54.994Z","agent":"Triage","jobId":"f50644339049","event":"triage.decided","detail":{"action":"NEEDS_HUMAN","reason":"path .github/workflows/ci.yml matches NO-GO glob .github/**","by":"policy"}}
+{"ts":"2026-12-22T20:31:55.005Z","agent":"Store","jobId":"f50644339049","event":"job.state","detail":{"from":"NEW","to":"NEEDS_HUMAN","note":"path .github/workflows/ci.yml matches NO-GO glob .github/**"}}
+{"ts":"2026-12-22T20:31:55.006Z","agent":"Triage","jobId":"107c6d014da6","event":"triage.started","detail":{"rule":"typescript:S5332","path":"test/types.test-d.ts","severity":"LOW"}}
+{"ts":"2026-12-22T20:31:55.747Z","agent":"Triage","jobId":"107c6d014da6","event":"triage.decided","detail":{"action":"AUTO_FIX","reason":"The URL is only a string literal used to test query parsing; switching http:// to https:// does not affect the parsed query or type assertions, so it is a safe one-character-class change.","by":"model"}}
+{"ts":"2026-12-22T20:31:55.750Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"NEW","to":"TRIAGED","note":"The URL is only a string literal used to test query parsing; switching http:// to https:// does not affect the parsed query or type assertions, so it is a safe one-character-class change."}}
+{"ts":"2026-12-22T20:31:55.751Z","agent":"Triage","jobId":"512d723e0018","event":"triage.started","detail":{"rule":"typescript:S5332","path":"test/types.test-d.ts","severity":"LOW"}}
+{"ts":"2026-12-22T20:31:56.307Z","agent":"Triage","jobId":"512d723e0018","event":"triage.decided","detail":{"action":"AUTO_FIX","reason":"The http:// URL is used only as a test fixture for query parsing, not for network access; changing it to https:// is safe and behavior-preserving.","by":"model"}}
+{"ts":"2026-12-22T20:31:56.311Z","agent":"Store","jobId":"512d723e0018","event":"job.state","detail":{"from":"NEW","to":"TRIAGED","note":"The http:// URL is used only as a test fixture for query parsing, not for network access; changing it to https:// is safe and behavior-preserving."}}
+{"ts":"2026-12-22T20:31:56.312Z","agent":"Triage","jobId":"6fab09973739","event":"triage.started","detail":{"rule":"text:S6389","path":"test/fixture/urltestdata.json","severity":"MEDIUM"}}
+{"ts":"2026-12-22T20:31:57.057Z","agent":"Triage","jobId":"6fab09973739","event":"triage.decided","detail":{"action":"RAISE_ISSUE","reason":"The bidi characters are intentional test input in a WHATWG URL parser fixture; replacing them with \\u escapes would alter the parsed string or make the test meaningless, so no safe behavior-preserving fix exists.","by":"model"}}
+{"ts":"2026-12-22T20:31:59.073Z","agent":"Triage","jobId":"6fab09973739","event":"issue.created","detail":{"repo":"Harsh-bugs4ever/ufo","issueNumber":5,"rule":"text:S6389","title":"[Tron] text:S6389 in test/fixture/urltestdata.json"}}
+{"ts":"2026-12-22T20:31:59.074Z","agent":"Store","jobId":"6fab09973739","event":"job.state","detail":{"from":"NEW","to":"ISSUE_RAISED","note":"The bidi characters are intentional test input in a WHATWG URL parser fixture; replacing them with \\u escapes would alter the parsed string or make the test meaningless, so no safe behavior-preserving fix exists."}}
+{"ts":"2026-12-22T20:31:59.115Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"TRIAGED","to":"FIXING"}}
+{"ts":"2026-12-22T20:32:01.298Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"FIXING","to":"FIXING"}}
+{"ts":"2026-12-22T20:32:01.299Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.started","detail":{"attempt":1,"branch":"tron/fix-107c6d014da6"}}
+{"ts":"2026-12-22T20:34:55.403Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.path","detail":{"path":"omega"}}
+{"ts":"2026-12-22T20:34:55.551Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.finished","detail":{"attempt":1,"ok":false,"changedFiles":1,"linesChanged":2,"exit":1,"outcome":"incomplete","permissions":0,"permissionCount":0,"permissionText":[],"permissionLines":[],"reason":"tirion exited with code 1: recovery_exhausted"}}
+{"ts":"2026-12-22T20:34:55.552Z","agent":"Fixer","jobId":"107c6d014da6","event":"fix.rejected","detail":{"attempt":1,"reason":"tirion exited with code 1: recovery_exhausted","changedFiles":["test/types.test-d.ts"],"linesChanged":2}}
+{"ts":"2026-12-22T20:34:55.554Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"FIXING","to":"FIXING"}}
+{"ts":"2026-12-22T20:34:57.616Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.started","detail":{"attempt":2,"branch":"tron/fix-107c6d014da6"}}
+{"ts":"2026-12-22T20:35:23.481Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.path","detail":{"path":"omega"}}
+{"ts":"2026-12-22T20:35:23.579Z","agent":"Fixer","jobId":"107c6d014da6","event":"tirion.finished","detail":{"attempt":2,"ok":true,"changedFiles":1,"linesChanged":2,"exit":0,"outcome":"completed","permissions":0,"permissionCount":0,"permissionText":[],"permissionLines":[]}}
+{"ts":"2026-12-22T20:35:34.489Z","agent":"Fixer","jobId":"107c6d014da6","event":"fix.validated","detail":{"attempts":2,"changedFiles":["test/types.test-d.ts"],"linesChanged":2}}
+{"ts":"2026-12-22T20:35:37.466Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"FIXING","to":"GATING"}}
+{"ts":"2026-12-22T20:36:10.980Z","agent":"Gatekeeper","jobId":"107c6d014da6","event":"gate.waiting","detail":{"prNumber":6,"headSha":"3fa736b79809b6d6eb778e967b3d03364cf4b27d","gateStatus":"OK"}}
+{"ts":"2026-12-22T20:36:11.528Z","agent":"Gatekeeper","jobId":"107c6d014da6","event":"gate.result","detail":{"passed":true,"gateStatus":"OK","checks":"green","prNumber":6}}
+{"ts":"2026-12-22T20:36:15.082Z","agent":"Gatekeeper","jobId":"107c6d014da6","event":"pr.merged","detail":{"prNumber":6,"headSha":"3fa736b79809b6d6eb778e967b3d03364cf4b27d"}}
+{"ts":"2026-12-22T20:36:15.087Z","agent":"Store","jobId":"107c6d014da6","event":"job.state","detail":{"from":"GATING","to":"MERGED"}}
+{"ts":"2026-12-22T20:36:15.178Z","agent":"Store","jobId":"512d723e0018","event":"job.state","detail":{"from":"TRIAGED","to":"FIXING"}}
+{"ts":"2026-12-22T20:36:18.032Z","agent":"Store","jobId":"512d723e0018","event":"job.state","detail":{"from":"FIXING","to":"FIXING"}}
+{"ts":"2026-12-22T20:36:18.033Z","agent":"Fixer","jobId":"512d723e0018","event":"tirion.started","detail":{"attempt":1,"branch":"tron/fix-512d723e0018"}}
+{"ts":"2026-12-22T20:36:38.116Z","agent":"Fixer","jobId":"512d723e0018","event":"tirion.path","detail":{"path":"omega"}}
+{"ts":"2026-12-22T20:36:38.743Z","agent":"Fixer","jobId":"512d723e0018","event":"tirion.finished","detail":{"attempt":1,"ok":true,"changedFiles":1,"linesChanged":2,"exit":0,"outcome":"completed","permissions":0,"permissionCount":0,"permissionText":[],"permissionLines":[]}}
+{"ts":"2026-12-22T20:37:05.744Z","agent":"Fixer","jobId":"512d723e0018","event":"fix.validated","detail":{"attempts":1,"changedFiles":["test/types.test-d.ts"],"linesChanged":2}}
+{"ts":"2026-12-22T20:37:08.453Z","agent":"Store","jobId":"512d723e0018","event":"job.state","detail":{"from":"FIXING","to":"GATING"}}
+{"ts":"2026-12-22T20:37:09.498Z","agent":"Reporter","jobId":null,"event":"report.written","detail":{"date":"2026-12-23","path":"D:\\harsh\\Tron\\reports\\morning-2026-12-23.md","found":8,"fixed":1,"issuesRaised":1,"needsYou":5,"failed":0}}
+{"ts":"2026-12-22T20:37:10.873Z","agent":"Reporter","jobId":null,"event":"report.posted","detail":{"repo":"Harsh-bugs4ever/Tron","number":1,"date":"2026-12-23","updated":true}}
+{"ts":"2026-12-22T20:37:11.378Z","agent":"Reporter","jobId":null,"event":"report.written","detail":{"date":"2026-12-23","path":"D:\\harsh\\Tron\\reports\\morning-2026-12-23.md","found":8,"fixed":1,"issuesRaised":1,"needsYou":5,"failed":0}}
+{"ts":"2026-12-22T20:37:12.200Z","agent":"Reporter","jobId":null,"event":"report.posted","detail":{"repo":"Harsh-bugs4ever/Tron","number":1,"date":"2026-12-23","updated":true,"cached":true}}
+{"ts":"2026-12-22T20:37:12.205Z","agent":"NightShift","jobId":null,"event":"run.finished","detail":{"runId":"031a37ac-bd36-4bc4-9247-dfa9db0a267d","until":"2026-12-22T20:37:12.202Z"}}
+{"ts":"2026-12-22T20:37:12.205Z","agent":"NightShift","jobId":null,"event":"run.finished","detail":{"runId":"031a37ac-bd36-4bc4-9247-dfa9db0a267d","until":"2026-12-22T20:37:12.202Z","cycles":1,"restarts":0}}

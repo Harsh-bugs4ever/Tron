@@ -77,7 +77,7 @@ flowchart LR
         CLI[pnpm tron run] --> NS[Night shift loop<br/>Omega workflows]
         NS <--> ST[(.tron/state.json<br/>jobs + checkpoints)]
         NS --> LOG[(runs/<br/>night log · Tirion runs)]
-        NS --> WS[(workspaces/ufo · juice-shop<br/>git clones)]
+        NS --> WS[(../tron-workspaces/ufo · juice-shop<br/>git clones; TRON_WORKSPACES overrides)]
         subgraph Sandbox["Tirion sandbox · DEEPSEEK_API_KEY only"]
             TI[Tirion headless]
         end
@@ -138,7 +138,7 @@ Tirion wrote the product code. Every change was reviewed before commit: the code
 | Commit | What it added | What review caught |
 |---|---|---|
 | [a017357](https://github.com/Harsh-bugs4ever/Tron/commit/a017357) → [90703a6](https://github.com/Harsh-bugs4ever/Tron/commit/90703a6) | Scaffold, CI, SonarQube | **SonarQube failed the gate** at 77.1% coverage on new code; the untested entry block was removed |
-| [2f0304f](https://github.com/Harsh-bugs4ever/Tron/commit/2f0304f) | Run log, exec, workspace, Tirion worker | Relative paths cloned into `workspaces/workspaces/`; the fallback could run Tirion twice on one job; two timeouts collided; saved Tirion output wasn't redacted |
+| [2f0304f](https://github.com/Harsh-bugs4ever/Tron/commit/2f0304f) | Run log, exec, workspace, Tirion worker | Relative paths cloned into nested workspace folders; the fallback could run Tirion twice on one job; two timeouts collided; saved Tirion output wasn't redacted |
 | [f2f993c](https://github.com/Harsh-bugs4ever/Tron/commit/f2f993c) | SonarQube and GitHub clients | GitHub search lag could create duplicate PRs and issues; the gate wait compared timestamps as strings and accepted an *older* failed analysis |
 | [83ad80c](https://github.com/Harsh-bugs4ever/Tron/commit/83ad80c) | Fixes | **SonarQube failed the gate on Tron's own code**: `taskkill` resolved through `PATH` (S4036), and 3 regexes were open to backtracking (S8786) |
 | [dac99e7](https://github.com/Harsh-bugs4ever/Tron/commit/dac99e7) | Config, state, Guardrails, Scanner, Triage | A live dry run on real SonarQube data showed the policy sending **91 of 108** findings to a human (see below) |
@@ -171,6 +171,8 @@ cp .env.example .env        # fill in the values
 | `DEEPSEEK_API_KEY`, `TRON_MODEL` | The model behind the Omega agents and Tirion |
 
 Targets live in [tron.config.json](tron.config.json): the repo, its default branch, its SonarQube project key, and whether auto-merge is allowed.
+
+Workspaces live outside the Tron repo by default, at `../tron-workspaces/<targetId>` (relative to the Tron checkout), so target repos do not pick up Tron's own `vitest.config.ts`. Set `TRON_WORKSPACES` to use a different root.
 
 ```bash
 pnpm tron run --targets ufo,juice-shop --until +6h   # start the night shift

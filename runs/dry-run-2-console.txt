@@ -1,0 +1,5 @@
+
+> tron@0.1.0 tron D:\harsh\Tron
+> tsx src/cli.ts "run" "--targets" "ufo" "--until" "+90m" "--max-cycles" "1" "--fresh"
+
+EXIT 0

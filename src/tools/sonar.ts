@@ -1,5 +1,6 @@
 import type { Finding } from "../types.js";
 import {
+  HttpError,
   defaultSleep,
   request,
   trimTrailingSlashes,
@@ -263,8 +264,18 @@ export async function waitForGate(
 
   const sinceMs = options.sinceIso === undefined ? undefined : Date.parse(options.sinceIso);
 
+  const isNotFound = (error: unknown): boolean =>
+    error instanceof HttpError && error.status === 404;
+
   for (;;) {
-    const analysis = await latestAnalysis(config, projectKey, { pullRequest });
+    let analysis: LatestAnalysis | null = null;
+    try {
+      analysis = await latestAnalysis(config, projectKey, { pullRequest });
+    } catch (error) {
+      if (!isNotFound(error)) {
+        throw error;
+      }
+    }
     if (analysis !== null) {
       const executedMs = Date.parse(analysis.executedAt);
       const isNewer =
@@ -278,8 +289,15 @@ export async function waitForGate(
         };
       }
       if (isNewer && analysis.status === "SUCCESS") {
-        const gate = await gateStatus(config, projectKey, { pullRequest });
-        if (gate.status !== "NONE") {
+        let gate: GateStatus | null = null;
+        try {
+          gate = await gateStatus(config, projectKey, { pullRequest });
+        } catch (error) {
+          if (!isNotFound(error)) {
+            throw error;
+          }
+        }
+        if (gate !== null && gate.status !== "NONE") {
           return gate;
         }
       }

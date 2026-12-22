@@ -11,6 +11,17 @@ export interface WorkspaceOptions {
   log?: LogFn | Logger;
 }
 
+export function defaultWorkspaceRoot(
+  env: NodeJS.ProcessEnv = process.env,
+  cwd: string = process.cwd(),
+): string {
+  const configured = env.TRON_WORKSPACES?.trim();
+  if (configured !== undefined && configured.length > 0) {
+    return resolve(cwd, configured);
+  }
+  return resolve(cwd, "..", "tron-workspaces");
+}
+
 export interface DiffStats {
   changedFiles: string[];
   linesChanged: number;
@@ -75,7 +86,7 @@ async function localAutocrlf(ws: string, env: StringEnv | undefined): Promise<st
 }
 
 export async function ensureWorkspace(target: Target, options: WorkspaceOptions = {}): Promise<string> {
-  const root = resolve(options.root ?? "workspaces");
+  const root = resolve(options.root ?? defaultWorkspaceRoot());
   const ws = join(root, target.id);
   const remoteUrl = options.remoteUrl ?? `https://github.com/${target.repo}.git`;
   const log = resolveLog(options.log);
