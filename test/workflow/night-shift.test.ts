@@ -126,6 +126,7 @@ interface Harness {
   writeReport: ReturnType<typeof vi.fn>;
   postReport: ReturnType<typeof vi.fn>;
   loadProfile: ReturnType<typeof vi.fn>;
+  survey: ReturnType<typeof vi.fn>;
   sleep: ReturnType<typeof vi.fn>;
   makeOptions: (overrides?: Partial<NightShiftOptions>) => NightShiftOptions;
 }
@@ -157,6 +158,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     updated: false,
   }));
   const loadProfile = vi.fn((targetId: string) => makeProfile(targetId));
+  const survey = vi.fn(async (target: Target) => makeProfile(target.id));
   const sleep = vi.fn(async (ms: number) => {
     clock.advance(ms);
   });
@@ -181,6 +183,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     postReport,
     ensureWorkspace,
     loadProfile,
+    survey,
   } as unknown as NightShiftOptions;
   const makeOptions = (overrides: Partial<NightShiftOptions> = {}): NightShiftOptions => ({
     ...base,
@@ -204,6 +207,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     writeReport,
     postReport,
     loadProfile,
+    survey,
     sleep,
     makeOptions,
   };
@@ -295,6 +299,64 @@ describe("night shift", () => {
       expect.objectContaining({ targetId: "ufo", message: "clone failed" }),
     );
     expect(h.writeReport).toHaveBeenCalled();
+  });
+
+  it("re-surveys a target when node_modules is missing and install is enabled", async () => {
+    const h = setup();
+    const resveyed = vi.fn(async (target: Target) => ({
+      ...makeProfile(target.id),
+      baselineFailures: ["resurveyed-baseline"],
+    }));
+    h.survey.mockImplementation(resveyed);
+    h.store.upsertJobs([
+      makeJob("auto", {
+        state: "TRIAGED",
+        decision: { action: "AUTO_FIX", reason: "ok", by: "policy" },
+      }),
+    ]);
+    let baselineSeen: string[] | undefined;
+    h.runJob.mockImplementation(
+      async (_job: Job, ctx: { baselineFailures?: string[] }) => {
+        baselineSeen = ctx.baselineFailures;
+        return { status: "succeeded" };
+      },
+    );
+
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+
+    expect(h.survey).toHaveBeenCalledWith(
+      ufoTarget,
+      join(h.root, "ws", "ufo"),
+      expect.objectContaining({ root: h.root, log: h.log }),
+    );
+    expect(baselineSeen).toEqual(["resurveyed-baseline"]);
+    expect(h.log).toHaveBeenCalledWith(
+      "Surveyor",
+      null,
+      "onboard.resurveyed",
+      expect.objectContaining({ targetId: "ufo" }),
+    );
+  });
+
+  it("skips re-survey when node_modules exists or install is disabled", async () => {
+    const h = setup();
+    h.ensureWorkspace.mockImplementation(async (target: Target) => {
+      const ws = join(h.root, "ws", target.id);
+      mkdirSync(join(ws, "node_modules"), { recursive: true });
+      return ws;
+    });
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+    expect(h.survey).not.toHaveBeenCalled();
+    expect(
+      h.log.mock.calls.some((call) => call[2] === "onboard.resurveyed"),
+    ).toBe(false);
+
+    const h2 = setup({ config: makeConfig([{ ...ufoTarget, install: false }]) });
+    await runNightShift(h2.makeOptions({ maxCycles: 1 }));
+    expect(h2.survey).not.toHaveBeenCalled();
+    expect(
+      h2.log.mock.calls.some((call) => call[2] === "onboard.resurveyed"),
+    ).toBe(false);
   });
 
   it("triages stored NEW jobs only and uses a fresh issue counter map each cycle", async () => {

@@ -165,7 +165,10 @@ describe("fixer", () => {
       'Fix SonarQube issue `typescript:S5332` at `src/app.ts:1`: "Use HTTPS".',
     );
     expect(calls[0]?.task).toContain("Add or update a test that proves the fix.");
-    expect(calls[0]?.task).toContain("existing flaky test");
+    expect(calls[0]?.task).toContain(
+      "This workspace has no runnable test command: do not install dependencies and do not try to run tests. Keep the change minimal and obviously behaviour-preserving.",
+    );
+    expect(calls[0]?.task).not.toContain("Run `");
     expect(calls[0]?.task ?? "").not.toContain("Previous attempt failed");
     const saved = repo.store.load().jobs.find((candidate) => candidate.id === job.id);
     expect(saved?.state).toBe("FIXING");
@@ -363,6 +366,7 @@ describe("fixer", () => {
         workspace,
         github: { pushBranch: fakePush, createIssue: repo.createIssue },
         testCommand: { pm: "npm", script: "test" },
+        baselineFailures: ["flaky existing test"],
         runsDir: join(tmp!, "runs"),
       }),
     );
@@ -379,6 +383,9 @@ describe("fixer", () => {
     expect(fakePush).toHaveBeenCalledWith(repo.ws, `tron/fix-${job.id}`, target.repo);
     expect(calls[0]?.task).toContain("`src/app.ts`");
     expect(calls[0]?.task).not.toContain("src/app.ts:undefined");
+    expect(calls[0]?.task).toContain(
+      "Run `npm run test` and make sure it passes (baseline failures: `flaky existing test`).",
+    );
     expect(calls[0]?.runsDir).toBe(join(tmp!, "runs"));
   });
 

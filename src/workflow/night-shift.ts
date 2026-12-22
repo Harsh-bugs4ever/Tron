@@ -163,7 +163,7 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
     });
 
   const onboardingFn = opts.onboarding ?? opts.runOnboarding ?? defaultRunOnboarding;
-  const surveyFn = opts.survey;
+  const surveyFn = opts.survey ?? defaultSurvey;
   const scanFn = opts.scan ?? defaultScan;
   const triageFn = opts.triage ?? defaultTriage;
   const runJobFn = opts.runJob ?? defaultRunJob;
@@ -294,7 +294,17 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
               ...(surveyFn !== undefined ? { survey: surveyFn } : {}),
             });
           }
-          const profile = loadProfileFor(target.id);
+          let profile = loadProfileFor(target.id);
+          if (target.install !== false && !existsSync(join(ws, "node_modules"))) {
+            profile = await surveyFn(target, ws, {
+              log,
+              ...profileLocation(),
+            });
+            log("Surveyor", null, "onboard.resurveyed", {
+              targetId: target.id,
+              workspace: ws,
+            });
+          }
           const cachedAgents = readTextFile(cachePathFor(target.id));
 
           store.setCurrent(target.id, "scan");

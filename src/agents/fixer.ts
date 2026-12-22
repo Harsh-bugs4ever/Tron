@@ -88,16 +88,16 @@ function buildTask(job: Job, ctx: FixerContext, failures: readonly string[]): st
   const finding = job.finding;
   const location =
     finding.line !== undefined ? `${finding.path}:${finding.line}` : finding.path;
-  const testCmd =
-    ctx.testCommand !== undefined
-      ? `${ctx.testCommand.pm} run ${ctx.testCommand.script}`
-      : "(no test command configured)";
   const baseline =
     ctx.baselineFailures !== undefined && ctx.baselineFailures.length > 0
       ? ctx.baselineFailures.join(", ")
       : "none";
+  const testInstruction =
+    ctx.testCommand !== undefined
+      ? `Run \`${ctx.testCommand.pm} run ${ctx.testCommand.script}\` and make sure it passes (baseline failures: \`${baseline}\`).`
+      : "This workspace has no runnable test command: do not install dependencies and do not try to run tests. Keep the change minimal and obviously behaviour-preserving.";
   const noGo = ctx.policy.noGoPaths.join(", ");
-  const task = `Fix SonarQube issue \`${finding.rule}\` at \`${location}\`: "${finding.message}". Follow AGENTS.md. Change as little as possible. Do not edit: \`${noGo}\`. Add or update a test that proves the fix. Run \`${testCmd}\` and make sure it passes (baseline failures: \`${baseline}\`). Do not commit.`;
+  const task = `Fix SonarQube issue \`${finding.rule}\` at \`${location}\`: "${finding.message}". Follow AGENTS.md. Change as little as possible. Do not edit: \`${noGo}\`. Add or update a test that proves the fix. ${testInstruction} Do not commit.`;
   const allFailures = [...(ctx.gateFeedback ?? []), ...failures].filter(
     (item) => item.length > 0,
   );
