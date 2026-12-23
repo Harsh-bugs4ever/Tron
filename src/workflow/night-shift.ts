@@ -34,6 +34,7 @@ import {
 import {
   defaultWorkspaceRoot,
   ensureWorkspace as defaultEnsureWorkspace,
+  resetToDefault,
 } from "../tools/workspace.js";
 import type { Policy, RunState } from "../types.js";
 import { parseUntil } from "./cli-support.js";
@@ -74,6 +75,7 @@ export interface NightShiftOptions {
   writeReport?: typeof defaultWriteReport;
   postReport?: typeof defaultPostReport;
   ensureWorkspace?: typeof defaultEnsureWorkspace;
+  resetWorkspace?: typeof resetToDefault;
   loadProfile?: typeof defaultLoadProfile;
   loadPolicy?: typeof defaultLoadPolicy;
   needsOnboarding?: typeof defaultNeedsOnboarding;
@@ -170,6 +172,7 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
   const writeReportFn = opts.writeReport ?? defaultWriteReport;
   const postReportFn = opts.postReport ?? defaultPostReport;
   const ensureWorkspaceFn = opts.ensureWorkspace ?? defaultEnsureWorkspace;
+  const resetWorkspaceFn = opts.resetWorkspace ?? resetToDefault;
   const loadProfileFn = opts.loadProfile ?? defaultLoadProfile;
   const loadPolicyFn = opts.loadPolicy ?? defaultLoadPolicy;
   const needsOnboardingFn = opts.needsOnboarding ?? defaultNeedsOnboarding;
@@ -277,6 +280,13 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
             root: opts.workspaceRoot ?? defaultWorkspaceRoot(),
             ...(opts.ensureWorkspace === undefined ? { log } : {}),
           });
+          await resetWorkspaceFn(ws, target.defaultBranch, {
+            ...(opts.resetWorkspace === undefined ? { log } : {}),
+          });
+          log("NightShift", null, "workspace.reset", {
+            targetId: target.id,
+            branch: target.defaultBranch,
+          });
           store.setCurrent(target.id, "onboard");
           const initialProfile = loadProfileFor(target.id);
           const needs =
@@ -314,6 +324,13 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
             policy = loadPolicyFn(ws);
           } else {
             policy = defaultPolicy(extractNoGoPathsFromAgentsMd(cachedAgents ?? ""));
+          }
+          const extraNoGoPaths = target.extraNoGoPaths ?? [];
+          if (extraNoGoPaths.length > 0) {
+            policy = {
+              ...policy,
+              noGoPaths: Array.from(new Set([...policy.noGoPaths, ...extraNoGoPaths])),
+            };
           }
           await scanFn(target, ws, { sonar, store, log, policy });
 

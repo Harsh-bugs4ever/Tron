@@ -14,7 +14,8 @@
       "sonarProjectKey": "Harsh-bugs4ever_juice-shop",
       "autoMerge": false,
       "install": false,
-      "testScript": null
+      "testScript": null,
+      "extraNoGoPaths": ["data/static/codefixes/**"]
     }
   ]
 }

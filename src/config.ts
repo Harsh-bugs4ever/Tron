@@ -27,6 +27,7 @@ const targetSchema = z.object({
   autoMerge: z.boolean(),
   install: z.boolean().optional().default(true),
   testScript: z.string().min(1).nullable().optional().default("test"),
+  extraNoGoPaths: z.array(z.string().min(1)).optional().default([]),
 });
 
 const targetsSchema = z.union([

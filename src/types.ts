@@ -7,6 +7,7 @@ export interface Target {
   autoMerge: boolean;
   install?: boolean;
   testScript?: string | null;
+  extraNoGoPaths?: string[];
 }
 
 export interface ConfirmedCommand { cmd: string; ok: boolean; exitCode: number; ms: number }

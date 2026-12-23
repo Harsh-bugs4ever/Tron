@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { defaultPolicy, writePolicy } from "../../src/agents/guardrails.js";
+import { triage as realTriage } from "../../src/agents/triage.js";
 import type { TronConfig } from "../../src/config.js";
 import { Store } from "../../src/state/store.js";
 import type { GitHubClient } from "../../src/tools/github.js";
@@ -118,6 +119,7 @@ interface Harness {
   github: GitHubClient;
   sonar: SonarClient;
   ensureWorkspace: ReturnType<typeof vi.fn>;
+  resetWorkspace: ReturnType<typeof vi.fn>;
   needsOnboarding: ReturnType<typeof vi.fn>;
   onboarding: ReturnType<typeof vi.fn>;
   scan: ReturnType<typeof vi.fn>;
@@ -145,6 +147,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     mkdirSync(ws, { recursive: true });
     return ws;
   });
+  const resetWorkspace = vi.fn(async () => undefined);
   const needsOnboarding = vi.fn(async () => false);
   const onboarding = vi.fn(async () => ({ status: "succeeded" }));
   const scan = vi.fn(async () => []);
@@ -182,6 +185,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     writeReport,
     postReport,
     ensureWorkspace,
+    resetWorkspace,
     loadProfile,
     survey,
   } as unknown as NightShiftOptions;
@@ -199,6 +203,7 @@ function setup(options: { config?: TronConfig } = {}): Harness {
     github,
     sonar,
     ensureWorkspace,
+    resetWorkspace,
     needsOnboarding,
     onboarding,
     scan,
@@ -299,6 +304,168 @@ describe("night shift", () => {
       expect.objectContaining({ targetId: "ufo", message: "clone failed" }),
     );
     expect(h.writeReport).toHaveBeenCalled();
+  });
+
+  it("resets each target workspace to its default branch before scanning", async () => {
+    const h = setup({ config: makeConfig([ufoTarget, juiceTarget]) });
+    const order: string[] = [];
+    h.resetWorkspace.mockImplementation(async (_ws: string, branch: string) => {
+      order.push(`reset:${branch}`);
+    });
+    h.scan.mockImplementation(async (target: Target) => {
+      order.push(`scan:${target.id}`);
+      return [];
+    });
+
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+
+    expect(order).toEqual([
+      "reset:main",
+      "scan:ufo",
+      "reset:master",
+      "scan:juice-shop",
+    ]);
+    expect(h.resetWorkspace).toHaveBeenNthCalledWith(
+      1,
+      join(h.root, "ws", "ufo"),
+      "main",
+      expect.anything(),
+    );
+    expect(h.resetWorkspace).toHaveBeenNthCalledWith(
+      2,
+      join(h.root, "ws", "juice-shop"),
+      "master",
+      expect.anything(),
+    );
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "workspace.reset",
+      { targetId: "ufo", branch: "main" },
+    );
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "workspace.reset",
+      { targetId: "juice-shop", branch: "master" },
+    );
+  });
+
+  it("logs an error and moves to the next target when resetting the workspace throws", async () => {
+    const h = setup({ config: makeConfig([ufoTarget, juiceTarget]) });
+    h.resetWorkspace.mockImplementation(async (_ws: string, branch: string) => {
+      if (branch === "main") {
+        throw new Error("reset failed");
+      }
+    });
+    const scanned: string[] = [];
+    h.scan.mockImplementation(async (target: Target) => {
+      scanned.push(target.id);
+      return [];
+    });
+
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+
+    expect(scanned).toEqual(["juice-shop"]);
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "error",
+      expect.objectContaining({ targetId: "ufo", message: "reset failed" }),
+    );
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "workspace.reset",
+      { targetId: "juice-shop", branch: "master" },
+    );
+    expect(h.writeReport).toHaveBeenCalled();
+  });
+
+  it("merges target extraNoGoPaths into the policy passed to scan and triage", async () => {
+    const target = {
+      ...juiceTarget,
+      extraNoGoPaths: ["data/static/codefixes/**", "**/auth/**"],
+    };
+    const h = setup({ config: makeConfig([target]) });
+    const agentsText = "# AGENTS.md\n\n## NO-GO zones\n- `custom/**`\n";
+    mkdirSync(join(h.root, ".tron", "agents-md"), { recursive: true });
+    writeFileSync(join(h.root, ".tron", "agents-md", "juice-shop.md"), agentsText, "utf8");
+    h.store.upsertJobs([makeJob("new-job", { targetId: "juice-shop", state: "NEW" })]);
+    let scanPolicy: { noGoPaths: string[] } | undefined;
+    let triagePolicy: { noGoPaths: string[] } | undefined;
+    h.scan.mockImplementation(
+      async (
+        _target: Target,
+        _ws: string,
+        opts: { policy: { noGoPaths: string[] } },
+      ) => {
+        scanPolicy = opts.policy;
+        return [];
+      },
+    );
+    h.triage.mockImplementation(
+      async (job: Job, ctx: { policy: { noGoPaths: string[] } }) => {
+        triagePolicy = ctx.policy;
+        return job;
+      },
+    );
+
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+
+    expect(scanPolicy?.noGoPaths).toContain("custom/**");
+    expect(scanPolicy?.noGoPaths).toContain("data/static/codefixes/**");
+    expect(new Set(scanPolicy?.noGoPaths).size).toBe(scanPolicy?.noGoPaths.length);
+    expect(triagePolicy?.noGoPaths).toEqual(scanPolicy?.noGoPaths);
+  });
+
+  it("merges target extraNoGoPaths with a loaded tron.policy.json", async () => {
+    const target = {
+      ...juiceTarget,
+      extraNoGoPaths: ["data/static/codefixes/**"],
+    };
+    const h = setup({ config: makeConfig([target]) });
+    const ws = join(h.root, "ws", "juice-shop");
+    writePolicy(ws, { ...defaultPolicy(["from-policy/**"]), autoFixPerCycle: 1 });
+    let seen: string[] | undefined;
+    h.scan.mockImplementation(
+      async (
+        _target: Target,
+        _ws: string,
+        opts: { policy: { noGoPaths: string[] } },
+      ) => {
+        seen = opts.policy.noGoPaths;
+        return [];
+      },
+    );
+
+    await runNightShift(h.makeOptions({ maxCycles: 1 }));
+
+    expect(seen).toContain("from-policy/**");
+    expect(seen).toContain("data/static/codefixes/**");
+    expect(new Set(seen).size).toBe(seen?.length);
+  });
+
+  it("sends findings under target extraNoGoPaths to NEEDS_HUMAN", async () => {
+    const target = {
+      ...juiceTarget,
+      extraNoGoPaths: ["data/static/codefixes/**"],
+    };
+    const h = setup({ config: makeConfig([target]) });
+    h.store.upsertJobs([
+      makeJob(
+        "codefix",
+        { targetId: "juice-shop", state: "NEW" },
+        { path: "data/static/codefixes/x.ts", severity: "MEDIUM" },
+      ),
+    ]);
+
+    await runNightShift(h.makeOptions({ maxCycles: 1, triage: realTriage }));
+
+    const job = h.store.load().jobs.find((candidate) => candidate.id === "codefix");
+    expect(job?.state).toBe("NEEDS_HUMAN");
+    expect(job?.decision?.action).toBe("NEEDS_HUMAN");
+    expect(job?.decision?.reason).toContain("data/static/codefixes/x.ts");
   });
 
   it("re-surveys a target when node_modules is missing and install is enabled", async () => {

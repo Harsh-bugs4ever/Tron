@@ -26,6 +26,7 @@ const targets = [
     autoMerge: true,
     install: true,
     testScript: "test",
+    extraNoGoPaths: [],
   },
   {
     id: "juice-shop",
@@ -35,6 +36,7 @@ const targets = [
     autoMerge: false,
     install: false,
     testScript: null,
+    extraNoGoPaths: [],
   },
 ];
 
@@ -183,6 +185,35 @@ describe("loadConfig", () => {
     expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
 
     writeConfig(tmp, { targets: [{ ...targets[0], testScript: "" }] });
+    expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
+  });
+
+  it("defaults extraNoGoPaths to [] when omitted and accepts configured patterns", () => {
+    tmp = mkdtempSync(join(tmpdir(), "tron-config-"));
+    const withoutField = targets.map((target) => ({
+      id: target.id,
+      repo: target.repo,
+      defaultBranch: target.defaultBranch,
+      sonarProjectKey: target.sonarProjectKey,
+      autoMerge: target.autoMerge,
+      install: target.install,
+      testScript: target.testScript,
+    }));
+    writeConfig(tmp, { targets: withoutField });
+    const defaulted = loadTargets(tmp);
+    expect(defaulted.map((target) => target.extraNoGoPaths)).toEqual([[], []]);
+
+    writeConfig(tmp, {
+      targets: [
+        { ...withoutField[0]!, extraNoGoPaths: ["data/static/codefixes/**"] },
+        withoutField[1]!,
+      ],
+    });
+    const configured = loadTargets(tmp);
+    expect(configured[0]?.extraNoGoPaths).toEqual(["data/static/codefixes/**"]);
+    expect(configured[1]?.extraNoGoPaths).toEqual([]);
+
+    writeConfig(tmp, { targets: [{ ...withoutField[0]!, extraNoGoPaths: [""] }] });
     expect(() => loadTargets(tmp)).toThrow(/Invalid tron\.config\.json/);
   });
 

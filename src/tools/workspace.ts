@@ -28,16 +28,18 @@ export interface DiffStats {
 }
 
 const GIT_TIMEOUT_MS = 120_000;
+const CLONE_TIMEOUT_MS = 900_000;
 
 async function git(
   cwd: string,
   args: readonly string[],
   env?: StringEnv,
+  timeoutMs: number = GIT_TIMEOUT_MS,
 ): Promise<{ stdout: string; stderr: string }> {
   const result = await run("git", args, {
     cwd,
     env: env ?? minimalEnv(),
-    timeoutMs: GIT_TIMEOUT_MS,
+    timeoutMs,
   });
   if (result.exitCode !== 0) {
     const detail = result.stderr.trim() || result.stdout.trim();
@@ -63,6 +65,7 @@ async function cloneWorkspace(
     root,
     ["-c", "core.autocrlf=false", "-c", "core.eol=lf", "clone", remoteUrl, ws],
     env,
+    CLONE_TIMEOUT_MS,
   );
   await git(ws, ["config", "core.autocrlf", "false"], env);
   await git(ws, ["config", "core.eol", "lf"], env);
