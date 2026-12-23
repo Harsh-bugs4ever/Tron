@@ -704,6 +704,43 @@ describe("night shift", () => {
     expect(h.store.load().run?.cycles).toBe(2);
   });
 
+  it("fetches READY PR states and passes them to writeReport", async () => {
+    const h = setup();
+    h.store.upsertJobs([makeJob("ready", { state: "READY", prNumber: 5 })]);
+    const getPr = vi.fn(async () => ({ state: "closed", merged: false }));
+    const github = { getPr } as unknown as GitHubClient;
+
+    await runNightShift(h.makeOptions({ maxCycles: 1, github }));
+
+    expect(getPr).toHaveBeenCalledWith("Harsh-bugs4ever/ufo", 5);
+    expect(h.writeReport.mock.calls[0]?.[2]).toEqual(
+      expect.objectContaining({
+        prStates: { 5: { state: "closed", merged: false } },
+      }),
+    );
+  });
+
+  it("logs an error and writes the report without prStates when PR lookup throws", async () => {
+    const h = setup();
+    const fetchReadyPrStates = vi.fn(async () => {
+      throw new Error("pr lookup unavailable");
+    });
+
+    const result = await runNightShift(
+      h.makeOptions({ maxCycles: 1, fetchReadyPrStates }),
+    );
+
+    expect(result.exitCode).toBe(0);
+    expect(h.log).toHaveBeenCalledWith(
+      "NightShift",
+      null,
+      "error",
+      expect.objectContaining({ phase: "report", message: "pr lookup unavailable" }),
+    );
+    expect(h.writeReport).toHaveBeenCalled();
+    expect(h.writeReport.mock.calls[0]?.[2]).not.toHaveProperty("prStates");
+  });
+
   it("ends the run normally so the next startRun starts fresh", async () => {
     const h = setup();
 

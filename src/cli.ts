@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { postReport, writeReport } from "./agents/reporter.js";
+import { fetchReadyPrStates, postReport, writeReport } from "./agents/reporter.js";
 import { loadConfig, loadTargets, type TronConfig } from "./config.js";
 import { createLogger, type LogFn, type Logger } from "./log/index.js";
 import { createStore } from "./state/store.js";
@@ -116,13 +116,24 @@ async function reportCommand(): Promise<number> {
   const log = logger.log;
   const store = createStore({ root: process.cwd(), log });
   const logLines = readNightLogLines(process.cwd());
-  const written = await writeReport(store.load(), logLines, {
+  const state = store.load();
+  const github = createGitHubClient({ token: config.githubToken });
+  let prStates: Record<number, { state: string; merged: boolean }> | undefined;
+  try {
+    prStates = await fetchReadyPrStates(state, github, { targets: config.targets });
+  } catch (error) {
+    log("NightShift", null, "error", {
+      phase: "report",
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+  const written = await writeReport(state, logLines, {
     dir: process.cwd(),
     targets: config.targets,
     log,
     model: config.model,
+    ...(prStates !== undefined ? { prStates } : {}),
   });
-  const github = createGitHubClient({ token: config.githubToken });
   await postReport(
     { date: written.date, content: written.content },
     { github, reportRepo: config.reportRepo, log },

@@ -31,6 +31,8 @@ export interface ReportCounts {
   failed: number;
 }
 
+export type ReportPrState = { state: string; merged: boolean };
+
 export interface ReportOptions {
   targets?: readonly Target[];
   repos?: Record<string, string>;
@@ -38,6 +40,7 @@ export interface ReportOptions {
   date?: string;
   now?: number;
   maxProblems?: number;
+  prStates?: Record<number, ReportPrState>;
 }
 
 export interface WriteReportOptions extends ReportOptions {
@@ -197,6 +200,23 @@ function parseLogLines(logLines: readonly ReportLogLine[] | undefined): ReportLo
   return records;
 }
 
+function filterRecordsForRun(
+  records: readonly ReportLogRecord[],
+  run: RunState | null,
+): ReportLogRecord[] {
+  if (run === null) {
+    return [...records];
+  }
+  const startedAtMs = Date.parse(run.startedAt);
+  return records.filter((record) => {
+    if (record.ts === undefined) {
+      return false;
+    }
+    const tsMs = Date.parse(record.ts);
+    return !Number.isNaN(tsMs) && tsMs >= startedAtMs;
+  });
+}
+
 function escapeCell(value: string): string {
   return value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
@@ -226,6 +246,32 @@ function jobLink(job: Job, opts: ReportOptions): string {
   return "—";
 }
 
+function jobBullet(job: Job, opts: ReportOptions): string {
+  return `- ${jobLink(job, opts)} — ${job.targetId}: ${job.finding.rule} in ${locationOf(job)}`;
+}
+
+export async function fetchReadyPrStates(
+  state: ReportState,
+  github: {
+    getPr(repo: string, number: number): Promise<{ state: string; merged: boolean }>;
+  },
+  opts: ReportOptions = {},
+): Promise<Record<number, ReportPrState>> {
+  const states: Record<number, ReportPrState> = {};
+  for (const job of state.jobs) {
+    if (job.state !== "READY" || job.prNumber === undefined) {
+      continue;
+    }
+    try {
+      const pr = await github.getPr(repoFor(job, opts), job.prNumber);
+      states[job.prNumber] = { state: pr.state, merged: pr.merged };
+    } catch {
+      // Skip PRs whose lookup fails so the rest of the report still renders.
+    }
+  }
+  return states;
+}
+
 function describeLogError(record: ReportLogRecord): string {
   const detail = record.detail ?? {};
   const candidate = detail.message ?? detail.reason ?? detail.error;
@@ -251,11 +297,19 @@ export function buildReport(
   const run = state.run;
   const now = opts.now ?? Date.now();
   const startMs = run !== null ? Date.parse(run.startedAt) : NaN;
-  const durationMs = Number.isNaN(startMs) ? 0 : Math.max(0, now - startMs);
+  let endMs = now;
+  if (run !== null) {
+    const untilMs = Date.parse(run.until);
+    if (!Number.isNaN(untilMs)) {
+      endMs = Math.min(now, untilMs);
+    }
+  }
+  const durationMs = Number.isNaN(startMs) ? 0 : Math.max(0, endMs - startMs);
   const date =
     opts.date ?? formatLocalDate(run !== null ? run.startedAt : now);
   const counts = countJobs(state.jobs);
   const handover = normalizeHandover(opts.handover);
+  const records = filterRecordsForRun(parseLogLines(logLines), run);
 
   const problems: string[] = [];
   for (const job of state.jobs) {
@@ -265,13 +319,66 @@ export function buildReport(
       );
     }
   }
-  for (const record of parseLogLines(logLines)) {
+  for (const record of records) {
     if (record.event === "error") {
       problems.push(describeLogError(record));
     }
   }
   const maxProblems = opts.maxProblems ?? 20;
   const shownProblems = problems.slice(0, maxProblems);
+
+  const prStates = opts.prStates ?? {};
+  const prStateFor = (job: Job): ReportPrState | undefined =>
+    job.prNumber !== undefined ? prStates[job.prNumber] : undefined;
+  const isMergedByHuman = (job: Job): boolean =>
+    job.state === "READY" && prStateFor(job)?.merged === true;
+  const isClosedByHuman = (job: Job): boolean => {
+    if (job.state !== "READY") {
+      return false;
+    }
+    const prState = prStateFor(job);
+    return (
+      prState !== undefined &&
+      prState.state.toLowerCase() === "closed" &&
+      !prState.merged
+    );
+  };
+
+  const readyBullets = state.jobs
+    .filter((job) => job.state === "READY" && !isMergedByHuman(job) && !isClosedByHuman(job))
+    .map((job) => `${jobBullet(job, opts)} — review and merge if you agree`);
+  const reviewedClosedBullets = state.jobs
+    .filter(isClosedByHuman)
+    .map((job) => jobBullet(job, opts));
+  const mergedBullets = state.jobs
+    .filter((job) => job.state === "MERGED" || isMergedByHuman(job))
+    .map(
+      (job) =>
+        `${jobBullet(job, opts)}${isMergedByHuman(job) ? " — merged by you" : ""}`,
+    );
+
+  const targetIds: string[] = [];
+  for (const target of opts.targets ?? []) {
+    if (!targetIds.includes(target.id)) {
+      targetIds.push(target.id);
+    }
+  }
+  for (const job of state.jobs) {
+    if (!targetIds.includes(job.targetId)) {
+      targetIds.push(job.targetId);
+    }
+  }
+  const targetSummaryLines = targetIds.map((targetId) => {
+    const targetJobs = state.jobs.filter((job) => job.targetId === targetId);
+    const issuesRaised = targetJobs.filter((job) => job.state === "ISSUE_RAISED").length;
+    const needsHuman = targetJobs.filter((job) => job.state === "NEEDS_HUMAN").length;
+    return `${targetId}: ${String(issuesRaised)} issues raised, ${String(needsHuman)} marked needs-human (protected paths)`;
+  });
+
+  const fixAttempts = records.filter((record) => record.event === "tirion.finished").length;
+  const gatePasses = records.filter(
+    (record) => record.event === "gate.result" && record.detail?.passed === true,
+  ).length;
 
   const rows = state.jobs.map((job) => {
     const cells = [
@@ -290,21 +397,39 @@ export function buildReport(
     "",
     handover,
     "",
-    "## Jobs",
+    "## Needs you this morning",
     "",
-    "| Target | Rule | File | State | Link |",
-    "| --- | --- | --- | --- | --- |",
-    ...rows,
+    ...(readyBullets.length > 0 ? readyBullets : ["- Nothing to review."]),
+    ...(reviewedClosedBullets.length > 0
+      ? ["", "Reviewed and closed by you:", ...reviewedClosedBullets]
+      : []),
+    ...(targetSummaryLines.length > 0 ? ["", ...targetSummaryLines] : []),
+    "",
+    "## Fixed while you slept",
+    "",
+    ...(mergedBullets.length > 0 ? mergedBullets : ["- Nothing merged tonight."]),
     "",
     "## What went wrong",
     "",
     ...(shownProblems.length > 0 ? shownProblems : ["- None."]),
     "",
-    "## Run",
+    "## The night in numbers",
     "",
     `- Time taken: ${formatDuration(durationMs)}`,
     `- Restarts survived: ${String(run?.restarts ?? 0)}`,
     `- Cycles run: ${String(run?.cycles ?? 0)}`,
+    `- Fix attempts by Tirion: ${String(fixAttempts)}`,
+    `- Quality gate passes: ${String(gatePasses)}`,
+    "",
+    "## All findings",
+    "",
+    `<details><summary>All ${String(state.jobs.length)} findings</summary>`,
+    "",
+    "| Target | Rule | File | State | Link |",
+    "| --- | --- | --- | --- | --- |",
+    ...rows,
+    "",
+    "</details>",
     "",
     `<!-- tron-report:${date} -->`,
     "",

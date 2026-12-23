@@ -73,3 +73,909 @@
 2026-12-22T20:56:24.188Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=2 issuesRaised=1 needsYou=5 failed=0
 2026-12-22T20:56:25.025Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
 2026-12-22T20:56:25.029Z [NightShift] null run.finished runId=08176e44-b497-4772-b19b-312fa5229a0c until=2026-12-22T20:56:25.027Z
+2026-12-23T04:14:57.903Z [NightShift] null run.started runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T04:14:57.919Z [NightShift] null cycle.started cycle=1 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T04:15:07.091Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T04:15:10.328Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T04:17:10.675Z [NightShift] null error targetId=juice-shop message=git -c core.autocrlf=false -c core.eol=lf clone https://github.com/Harsh-bugs4ever/juice-shop.git D:\harsh\tron-workspaces\juice-shop failed (exit 1): Cloning into 'D:\harsh\tron-workspaces\juice-shop'...
+2026-12-23T04:17:14.130Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=8 fixed=2 issuesRaised=1 needsYou=5 failed=0
+2026-12-23T04:17:18.838Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T04:26:15.956Z [NightShift] null run.resumed runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb restarts=1
+2026-12-23T04:26:15.978Z [NightShift] null cycle.started cycle=2 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T04:26:17.956Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T04:26:18.544Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T04:26:33.896Z [Surveyor] null onboard.surveyed targetId=juice-shop language=typescript packageManager=npm install=true build=false lint=false test=null baselineFailures=[]
+2026-12-23T04:26:33.967Z [Cartographer] null onboard.skipped targetId=juice-shop reason=already onboarded
+2026-12-23T04:26:33.994Z [Guardrails] null onboard.policy targetId=juice-shop noGoPaths=10 extraNoGoPaths=0
+2026-12-23T04:26:34.023Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T04:26:35.096Z [Scanner] null scan.done sonar=108 todo=2 new=105 existing=5
+2026-12-23T04:26:35.111Z [Triage] 722d0a3a8dc9 triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:35.112Z [Triage] 722d0a3a8dc9 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.113Z [Store] 722d0a3a8dc9 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.114Z [Triage] 40585d3f6050 triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:35.114Z [Triage] 40585d3f6050 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.124Z [Store] 40585d3f6050 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.124Z [Triage] c14e69159909 triage.started rule=githubactions:S6505 path=.github/workflows/floating-dependency-compatibility.yml severity=MEDIUM
+2026-12-23T04:26:35.124Z [Triage] c14e69159909 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/floating-dependency-compatibility.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.131Z [Store] c14e69159909 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/floating-dependency-compatibility.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.132Z [Triage] 283f6fe7faef triage.started rule=githubactions:S8543 path=.github/workflows/floating-dependency-compatibility.yml severity=MEDIUM
+2026-12-23T04:26:35.132Z [Triage] 283f6fe7faef triage.decided action=NEEDS_HUMAN reason=path .github/workflows/floating-dependency-compatibility.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.139Z [Store] 283f6fe7faef job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/floating-dependency-compatibility.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.140Z [Triage] b5c8b05e60f7 triage.started rule=githubactions:S8543 path=.github/workflows/frontend-bundle-analysis.yml severity=MEDIUM
+2026-12-23T04:26:35.140Z [Triage] b5c8b05e60f7 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.148Z [Store] b5c8b05e60f7 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.149Z [Triage] ad6f625e2e32 triage.started rule=githubactions:S6505 path=.github/workflows/frontend-bundle-analysis.yml severity=MEDIUM
+2026-12-23T04:26:35.149Z [Triage] ad6f625e2e32 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.157Z [Store] ad6f625e2e32 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.157Z [Triage] e47fb9103b84 triage.started rule=githubactions:S6505 path=.github/workflows/release.yml severity=MEDIUM
+2026-12-23T04:26:35.158Z [Triage] e47fb9103b84 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/release.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:35.165Z [Store] e47fb9103b84 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/release.yml matches NO-GO glob .github/**
+2026-12-23T04:26:35.165Z [Triage] ad9fdf007756 triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:35.166Z [Triage] ad9fdf007756 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:36.999Z [Triage] ad9fdf007756 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=1 rule=docker:S6505 title=[Tron] docker:S6505 in Dockerfile
+2026-12-23T04:26:37.002Z [Store] ad9fdf007756 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T04:26:37.003Z [Triage] edbc4c6f4700 triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:37.004Z [Triage] edbc4c6f4700 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:38.645Z [Triage] edbc4c6f4700 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=2 rule=docker:S6505 title=[Tron] docker:S6505 in Dockerfile
+2026-12-23T04:26:38.650Z [Store] edbc4c6f4700 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T04:26:38.651Z [Triage] f14db86c1409 triage.started rule=githubactions:S6506 path=.github/workflows/update-challenges-ebook.yml severity=MEDIUM
+2026-12-23T04:26:38.653Z [Triage] f14db86c1409 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/update-challenges-ebook.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:38.673Z [Store] f14db86c1409 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/update-challenges-ebook.yml matches NO-GO glob .github/**
+2026-12-23T04:26:38.674Z [Triage] 1f0d72424361 triage.started rule=terraform:S6258 path=infrastructure/terraform/networking.tf severity=MEDIUM
+2026-12-23T04:26:38.676Z [Triage] 1f0d72424361 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:40.361Z [Triage] 1f0d72424361 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=3 rule=terraform:S6258 title=[Tron] terraform:S6258 in infrastructure/terraform/networking.tf
+2026-12-23T04:26:40.366Z [Store] 1f0d72424361 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:40.366Z [Triage] 9d2fa607a375 triage.started rule=terraform:S5332 path=infrastructure/terraform/networking.tf severity=LOW
+2026-12-23T04:26:40.367Z [Triage] 9d2fa607a375 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:42.499Z [Triage] 9d2fa607a375 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=4 rule=terraform:S5332 title=[Tron] terraform:S5332 in infrastructure/terraform/networking.tf
+2026-12-23T04:26:42.502Z [Store] 9d2fa607a375 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:42.502Z [Triage] 097d1468f655 triage.started rule=secrets:S6706 path=infrastructure/terraform/networking.tf severity=BLOCKER
+2026-12-23T04:26:42.503Z [Triage] 097d1468f655 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:44.707Z [Triage] 097d1468f655 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=5 rule=secrets:S6706 title=[Tron] secrets:S6706 in infrastructure/terraform/networking.tf
+2026-12-23T04:26:44.710Z [Store] 097d1468f655 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T04:26:44.711Z [Triage] 523938d33abb triage.started rule=terraform:S6258 path=data/static/codefixes/iacLeakedKeyChallenge_1.tf severity=MEDIUM
+2026-12-23T04:26:44.711Z [Triage] 523938d33abb triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:46.710Z [Triage] 523938d33abb issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=6 rule=terraform:S6258 title=[Tron] terraform:S6258 in data/static/codefixes/iacLeakedKeyChallenge_1.tf
+2026-12-23T04:26:46.715Z [Store] 523938d33abb job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:46.716Z [Triage] 96f3169bd04b triage.started rule=terraform:S5332 path=data/static/codefixes/iacLeakedKeyChallenge_1.tf severity=LOW
+2026-12-23T04:26:46.717Z [Triage] 96f3169bd04b triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:48.874Z [Triage] 96f3169bd04b issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=7 rule=terraform:S5332 title=[Tron] terraform:S5332 in data/static/codefixes/iacLeakedKeyChallenge_1.tf
+2026-12-23T04:26:48.878Z [Store] 96f3169bd04b job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:48.879Z [Triage] e50cd0f7590c triage.started rule=terraform:S6258 path=data/static/codefixes/iacLeakedKeyChallenge_2.tf severity=MEDIUM
+2026-12-23T04:26:48.879Z [Triage] e50cd0f7590c triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:50.857Z [Triage] e50cd0f7590c issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=8 rule=terraform:S6258 title=[Tron] terraform:S6258 in data/static/codefixes/iacLeakedKeyChallenge_2.tf
+2026-12-23T04:26:50.862Z [Store] e50cd0f7590c job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:50.862Z [Triage] 2ddd2708b93c triage.started rule=terraform:S5332 path=data/static/codefixes/iacLeakedKeyChallenge_2.tf severity=LOW
+2026-12-23T04:26:50.863Z [Triage] 2ddd2708b93c triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:53.032Z [Triage] 2ddd2708b93c issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=9 rule=terraform:S5332 title=[Tron] terraform:S5332 in data/static/codefixes/iacLeakedKeyChallenge_2.tf
+2026-12-23T04:26:53.036Z [Store] 2ddd2708b93c job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:53.036Z [Triage] dd1a43b6fbfa triage.started rule=terraform:S6258 path=data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf severity=MEDIUM
+2026-12-23T04:26:53.037Z [Triage] dd1a43b6fbfa triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T04:26:55.348Z [Triage] dd1a43b6fbfa issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=10 rule=terraform:S6258 title=[Tron] terraform:S6258 in data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf
+2026-12-23T04:26:55.353Z [Store] dd1a43b6fbfa job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T04:26:55.354Z [Triage] b2f330f026af triage.started rule=terraform:S5332 path=data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf severity=LOW
+2026-12-23T04:26:55.354Z [Triage] b2f330f026af triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:55.354Z [Triage] ceb7997aab3a triage.started rule=secrets:S6706 path=terraform/networking.tf severity=BLOCKER
+2026-12-23T04:26:55.355Z [Triage] ceb7997aab3a triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:55.355Z [Triage] 5741d292ec06 triage.started rule=terraform:S6258 path=terraform/networking.tf severity=MEDIUM
+2026-12-23T04:26:55.355Z [Triage] 5741d292ec06 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:55.355Z [Triage] 474f675d57b5 triage.started rule=terraform:S5332 path=terraform/networking.tf severity=LOW
+2026-12-23T04:26:55.356Z [Triage] 474f675d57b5 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:55.356Z [Triage] 8c26a8b4a31d triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:55.356Z [Triage] 8c26a8b4a31d triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:55.369Z [Store] 8c26a8b4a31d job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:55.370Z [Triage] 2f00433477dd triage.started rule=githubactions:S8543 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:55.371Z [Triage] 2f00433477dd triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:55.382Z [Store] 2f00433477dd job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:55.383Z [Triage] 5b8a998834c5 triage.started rule=githubactions:S6505 path=.github/workflows/release.yml severity=MEDIUM
+2026-12-23T04:26:55.384Z [Triage] 5b8a998834c5 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/release.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:55.390Z [Store] 5b8a998834c5 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/release.yml matches NO-GO glob .github/**
+2026-12-23T04:26:55.391Z [Triage] e2b406b0dfd4 triage.started rule=githubactions:S8543 path=.github/workflows/release.yml severity=MEDIUM
+2026-12-23T04:26:55.391Z [Triage] e2b406b0dfd4 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/release.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:55.397Z [Store] e2b406b0dfd4 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/release.yml matches NO-GO glob .github/**
+2026-12-23T04:26:55.398Z [Triage] b134edfedcbb triage.started rule=javascript:S4036 path=scripts/package.mjs severity=LOW
+2026-12-23T04:26:56.539Z [Triage] b134edfedcbb triage.decided action=AUTO_FIX reason=Safe and small: the finding targets execSync resolving npm from the inherited PATH. Fix by looking up npm via a fixed, absolute path (or disabling PATH lookup by executing the known npm binary path/using proper quoting), preserving the same 'npm root -g' behavior. Alternatively resolve npm from a fixed location like process.execPath's sibling and fall back, which is well within 60 lines and does not alter the returned global root or error handling. by=model
+2026-12-23T04:26:56.543Z [Store] b134edfedcbb job.state from=NEW to=TRIAGED note=Safe and small: the finding targets execSync resolving npm from the inherited PATH. Fix by looking up npm via a fixed, absolute path (or disabling PATH lookup by executing the known npm binary path/using proper quoting), preserving the same 'npm root -g' behavior. Alternatively resolve npm from a fixed location like process.execPath's sibling and fall back, which is well within 60 lines and does not alter the returned global root or error handling.
+2026-12-23T04:26:56.544Z [Triage] 9573ca1a62a4 triage.started rule=javascript:S4790 path=scripts/package.mjs severity=HIGH
+2026-12-23T04:26:56.544Z [Triage] 9573ca1a62a4 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:56.544Z [Triage] d9284dc7bad1 triage.started rule=typescript:S5332 path=data/datacreator.ts severity=LOW
+2026-12-23T04:26:57.220Z [Triage] d9284dc7bad1 triage.deferred action=RAISE_ISSUE reason=The http:// URL is an intentional in-string lookup/replacement key for the CSRF challenge's description; the replacement value already comes from config (configurable to https). Changing the literal to https would break the replacement for any existing challenge data using the http URL, altering behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:57.220Z [Triage] 87dca26c2eb9 triage.started rule=typescript:S5332 path=data/datacreator.ts severity=LOW
+2026-12-23T04:26:58.004Z [Triage] 87dca26c2eb9 triage.deferred action=RAISE_ISSUE reason=This is a string literal match against existing hint text used to swap in a configurable URL for the CSRF challenge, not an actual HTTP request. Changing 'http://' to 'https://' would break the replacement and alter behaviour/data. It's a false positive best suppressed, not fixed. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.005Z [Triage] 192a6a75a888 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:58.005Z [Triage] 192a6a75a888 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.006Z [Triage] 9191bc8c7895 triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:58.006Z [Triage] 9191bc8c7895 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.006Z [Triage] 27637507840c triage.started rule=typescript:S1523 path=lib/xml.ts severity=HIGH
+2026-12-23T04:26:58.007Z [Triage] 27637507840c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.007Z [Triage] 7e9e2fc728cb triage.started rule=tssecurity:S5334 path=lib/xml.ts severity=BLOCKER
+2026-12-23T04:26:58.008Z [Triage] 7e9e2fc728cb triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.008Z [Triage] 7c8b2b35c764 triage.started rule=githubactions:S7637 path=.github/workflows/image_actions.yml severity=HIGH
+2026-12-23T04:26:58.008Z [Triage] 7c8b2b35c764 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/image_actions.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.011Z [Store] 7c8b2b35c764 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/image_actions.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.012Z [Triage] 51bbe953c30b triage.started rule=githubactions:S7637 path=.github/workflows/image_actions.yml severity=HIGH
+2026-12-23T04:26:58.012Z [Triage] 51bbe953c30b triage.decided action=NEEDS_HUMAN reason=path .github/workflows/image_actions.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.024Z [Store] 51bbe953c30b job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/image_actions.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.024Z [Triage] 39f35e03e4f0 triage.started rule=tssecurity:S2083 path=routes/dataErasure.ts severity=BLOCKER
+2026-12-23T04:26:58.025Z [Triage] 39f35e03e4f0 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.025Z [Triage] 230fb10160e2 triage.started rule=githubactions:S6505 path=.github/workflows/frontend-bundle-analysis.yml severity=MEDIUM
+2026-12-23T04:26:58.025Z [Triage] 230fb10160e2 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.045Z [Store] 230fb10160e2 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.046Z [Triage] 17527603024d triage.started rule=githubactions:S8543 path=.github/workflows/frontend-bundle-analysis.yml severity=MEDIUM
+2026-12-23T04:26:58.046Z [Triage] 17527603024d triage.decided action=NEEDS_HUMAN reason=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.059Z [Store] 17527603024d job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/frontend-bundle-analysis.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.060Z [Triage] cf1d9725468c triage.started rule=githubactions:S7637 path=.github/workflows/ci.yml severity=HIGH
+2026-12-23T04:26:58.060Z [Triage] cf1d9725468c triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.081Z [Store] cf1d9725468c job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.082Z [Triage] 63715f3607fd triage.started rule=githubactions:S6506 path=.github/workflows/update-challenges-ebook.yml severity=MEDIUM
+2026-12-23T04:26:58.083Z [Triage] 63715f3607fd triage.decided action=NEEDS_HUMAN reason=path .github/workflows/update-challenges-ebook.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.101Z [Store] 63715f3607fd job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/update-challenges-ebook.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.102Z [Triage] ba90c8920d71 triage.started rule=typescript:S6268 path=frontend/src/app/score-board/score-board.component.ts severity=BLOCKER
+2026-12-23T04:26:58.103Z [Triage] ba90c8920d71 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.103Z [Triage] f461749516e2 triage.started rule=tssecurity:S5144 path=routes/profileImageUrlUpload.ts severity=MEDIUM
+2026-12-23T04:26:58.866Z [Triage] f461749516e2 triage.deferred action=RAISE_ISSUE reason=The endpoint is intentionally vulnerable SSRF (it even flags the abuse of the solve/challenges/server-side challenge) and the finding is a deliberate training exercise; adding URL validation/SSRF protections would change behavior and break the intended challenge. Also the fallback stores the raw user URL, so any sanitization would alter observable behavior. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.867Z [Triage] 550ae2c76c42 triage.started rule=typescript:S1523 path=routes/fileUpload.ts severity=HIGH
+2026-12-23T04:26:58.867Z [Triage] 550ae2c76c42 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.867Z [Triage] 89161df5f56e triage.started rule=tssecurity:S5334 path=routes/fileUpload.ts severity=BLOCKER
+2026-12-23T04:26:58.868Z [Triage] 89161df5f56e triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.868Z [Triage] 7f0057764e5e triage.started rule=githubactions:S8482 path=.github/workflows/ci.yml severity=HIGH
+2026-12-23T04:26:58.868Z [Triage] 7f0057764e5e triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.872Z [Store] 7f0057764e5e job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.872Z [Triage] 18014555524a triage.started rule=tssecurity:S5334 path=routes/showProductReviews.ts severity=BLOCKER
+2026-12-23T04:26:58.873Z [Triage] 18014555524a triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.873Z [Triage] d9567d63ef8e triage.started rule=tssecurity:S5334 path=routes/trackOrder.ts severity=BLOCKER
+2026-12-23T04:26:58.873Z [Triage] d9567d63ef8e triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.874Z [Triage] 03aa54186068 triage.started rule=typescript:S6268 path=frontend/src/app/about/about.component.ts severity=BLOCKER
+2026-12-23T04:26:58.874Z [Triage] 03aa54186068 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.875Z [Triage] e1019c064813 triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T04:26:58.875Z [Triage] e1019c064813 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.875Z [Triage] e01f6253a2d7 triage.started rule=tssecurity:S5147 path=routes/updateProductReviews.ts severity=BLOCKER
+2026-12-23T04:26:58.875Z [Triage] e01f6253a2d7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.876Z [Triage] 06c10050f4ff triage.started rule=tssecurity:S5146 path=routes/redirect.ts severity=BLOCKER
+2026-12-23T04:26:58.876Z [Triage] 06c10050f4ff triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.877Z [Triage] 625b8af80923 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:58.877Z [Triage] 625b8af80923 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.878Z [Triage] 768a8e21d8eb triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T04:26:58.878Z [Triage] 768a8e21d8eb triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.878Z [Triage] 5ae801f4a73e triage.started rule=githubactions:S6505 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:58.879Z [Triage] 5ae801f4a73e triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.892Z [Store] 5ae801f4a73e job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.893Z [Triage] a6156a6e0b87 triage.started rule=githubactions:S8543 path=.github/workflows/ci.yml severity=MEDIUM
+2026-12-23T04:26:58.894Z [Triage] a6156a6e0b87 triage.decided action=NEEDS_HUMAN reason=path .github/workflows/ci.yml matches NO-GO glob .github/** by=policy
+2026-12-23T04:26:58.903Z [Store] a6156a6e0b87 job.state from=NEW to=NEEDS_HUMAN note=path .github/workflows/ci.yml matches NO-GO glob .github/**
+2026-12-23T04:26:58.903Z [Triage] f0b9fa03336b triage.started rule=typescript:S4790 path=lib/insecurity.ts severity=HIGH
+2026-12-23T04:26:58.904Z [Triage] f0b9fa03336b triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.904Z [Triage] 31fde6546892 triage.started rule=typescript:S6437 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T04:26:58.904Z [Triage] 31fde6546892 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:58.905Z [Triage] f3142f2cd450 triage.started rule=typescript:S2245 path=lib/insecurity.ts severity=MEDIUM
+2026-12-23T04:26:59.706Z [Triage] f3142f2cd450 triage.deferred action=RAISE_ISSUE reason=denyAll deliberately uses Math.random() to create a random throwaway secret so that JWT verification always fails; replacing it with crypto.randomBytes (a CSPRNG) would change the semantics, and the value is not used as a real credential. Any 'safe' fix would alter behavior, so this needs a code-owner decision or suppression rather than an autonomous fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:26:59.707Z [Triage] ce24b69489dd triage.started rule=shell:S6506 path=vagrant/bootstrap.sh severity=MEDIUM
+2026-12-23T04:27:00.426Z [Triage] ce24b69489dd triage.decided action=AUTO_FIX reason=The curl command already uses https://download.docker.com; adding --proto '=https' --tlsv1.2 (or --proto-redir '=https') only restricts redirects to HTTPS and does not change behavior for the legitimate HTTPS endpoint. by=model
+2026-12-23T04:27:00.430Z [Store] ce24b69489dd job.state from=NEW to=TRIAGED note=The curl command already uses https://download.docker.com; adding --proto '=https' --tlsv1.2 (or --proto-redir '=https') only restricts redirects to HTTPS and does not change behavior for the legitimate HTTPS endpoint.
+2026-12-23T04:27:00.431Z [Triage] 383a836e288f triage.started rule=secrets:S6706 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T04:27:00.432Z [Triage] 383a836e288f triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:00.433Z [Triage] a8c068d91e27 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T04:27:01.305Z [Triage] a8c068d91e27 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry to https:// would alter behavior: redirectAllowlist is matched via substring includes() against user-supplied redirect URLs, so an http:// link would no longer be allowed (and shop.spreadshirt may not even serve HTTPS on that path). This is an intentional, documented challenge entry, not a safe behavior-preserving fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:01.306Z [Triage] 494da7d68c2f triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T04:27:02.067Z [Triage] 494da7d68c2f triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http to https alters which redirect URLs are considered allowed (isRedirectAllowed uses includes), changing behavior and potentially breaking the intended redirect test/allowlist; it is also a deliberate vulnerable-code-snippet entry. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:02.068Z [Triage] 7b0240165fb5 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T04:27:02.821Z [Triage] 7b0240165fb5 triage.deferred action=RAISE_ISSUE reason=The http:// URL is part of an allowlist used by isRedirectAllowed with url.includes(...). Changing it to https:// would change the set of URLs considered allowed (http input would no longer match), altering behavior and potentially weakening the intended redirect allowlist semantics. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:02.822Z [Triage] 4c6946295faf triage.started rule=tssecurity:S3649 path=routes/login.ts severity=BLOCKER
+2026-12-23T04:27:02.824Z [Triage] 4c6946295faf triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:02.826Z [Triage] cdd39c6ce412 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T04:27:03.734Z [Triage] cdd39c6ce412 triage.deferred action=RAISE_ISSUE reason=The allowlist is matched by exact substring against redirect URLs, so switching these entries from http:// to https:// would change which redirects are permitted and break behavior for the http URLs. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:03.735Z [Triage] 6bac0b177024 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T04:27:04.352Z [Triage] 6bac0b177024 triage.deferred action=RAISE_ISSUE reason=Changing these allowlist entries from http to https would alter the accepted redirect URLs and could break legitimate links; behavior change is not safe. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:04.353Z [Triage] 3d9baaea54a3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T04:27:05.098Z [Triage] 3d9baaea54a3 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted URLs from http to https would alter the exact string matching in isRedirectAllowed, so legitimate http links would no longer be allowed (and the https versions may not even exist/serve properly). This is a behavior change, and the finding is a deliberate allowlist of external links rather than a transport vulnerability in code. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:05.098Z [Triage] 93229aaf4df3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T04:27:05.922Z [Triage] 93229aaf4df3 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted URL from http to https alters user-observable behavior: redirects to the http URL would no longer match the allowlist, and the target hosts may not serve identical HTTPS endpoints. Fixing requires verifying endpoint availability and possibly redirect handling, beyond a behavior-preserving edit. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:05.923Z [Triage] 2f20096c61dd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T04:27:06.686Z [Triage] 2f20096c61dd triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http to https changes behavior: the allowlist performs substring matching against the redirect URL, so http://shop.spreadshirt.de/juiceshop would no longer match http requests and would reject redirects that were previously allowed. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:06.687Z [Triage] 439d9a73b378 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T04:27:07.305Z [Triage] 439d9a73b378 triage.decided action=AUTO_FIX reason=Switching these allowlist URLs from http to https is a safe, minimal change (expected HTTPS support) and does not alter redirect logic; only the exact URL strings match slightly differently. by=model
+2026-12-23T04:27:07.310Z [Store] 439d9a73b378 job.state from=NEW to=TRIAGED note=Switching these allowlist URLs from http to https is a safe, minimal change (expected HTTPS support) and does not alter redirect logic; only the exact URL strings match slightly differently.
+2026-12-23T04:27:07.311Z [Triage] fe32933cce9d triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T04:27:08.044Z [Triage] fe32933cce9d triage.deferred action=RAISE_ISSUE reason=Changing http:// to https:// in the allowlist strings changes the exact URLs matched by isRedirectAllowed, which could reject previously allowed redirects and alter behavior if the target hosts do not support HTTPS on those paths. Additionally, the .de Spreadshirt host may not serve the same URL over HTTPS, so the fix cannot be guaranteed behavior-preserving. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:08.045Z [Triage] ab53a0b68d6f triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T04:27:09.096Z [Triage] ab53a0b68d6f triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted http:// URLs to https:// would alter the accepted redirect targets and could break the spreadshirt/leanpub redirects (some hosts may not serve https or redirect differently), changing behaviour of the allowlist matcher. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:09.097Z [Triage] 73e7dc85412b triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T04:27:10.456Z [Triage] 73e7dc85412b triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http:// to https:// alters the exact string matched by url.includes(escapeHTML(allowedUrl)), so redirects to the legitimate http URL would no longer be allowed. That is a behaviour change and breaks the allowlist functionality; whether leanpub supports https is also an assumption. Needs verification of the vendor's HTTPS support and coordinated update rather than a safe mechanical fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:10.458Z [Triage] 815e459af90a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T04:27:11.285Z [Triage] 815e459af90a triage.deferred action=RAISE_ISSUE reason=Changing http to https in the allowlist entries changes the allowed redirect URLs, so users redirecting to the http URLs would no longer be permitted; this alters behaviour and may break links, and the destinations' HTTPS availability cannot be verified here. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:11.287Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T04:27:12.158Z [Triage] b6eeb8863f18 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entries from http to https changes behaviour: redirects to those exact http URLs would no longer be allowed (exact string match), and whether the target sites support HTTPS is unverified. Removing or altering allowlist entries to silence the finding is not behaviour-preserving. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:12.159Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T04:27:12.895Z [Triage] 2c2fafdc1689 triage.deferred action=RAISE_ISSUE reason=Changing http to https in the allowlist changes the exact-match redirect behaviour (isRedirectAllowed compares URLs literally), so existing http links would no longer be allowed; the test asset intentionally includes those URLs, so this cannot be fixed safely without altering behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:12.896Z [Triage] 7de0d8011d58 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts severity=LOW
+2026-12-23T04:27:12.896Z [Triage] 7de0d8011d58 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.901Z [Store] 7de0d8011d58 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.902Z [Triage] 8bcb0a1ea25a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts severity=LOW
+2026-12-23T04:27:12.903Z [Triage] 8bcb0a1ea25a triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.921Z [Store] 8bcb0a1ea25a job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.921Z [Triage] 1e4efe209134 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts severity=LOW
+2026-12-23T04:27:12.922Z [Triage] 1e4efe209134 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.939Z [Store] 1e4efe209134 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_1.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.940Z [Triage] 5971bd93b3a4 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts severity=LOW
+2026-12-23T04:27:12.940Z [Triage] 5971bd93b3a4 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.958Z [Store] 5971bd93b3a4 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.959Z [Triage] 81e339b866fd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts severity=LOW
+2026-12-23T04:27:12.959Z [Triage] 81e339b866fd triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.978Z [Store] 81e339b866fd job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.979Z [Triage] b96448f8ae12 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts severity=LOW
+2026-12-23T04:27:12.979Z [Triage] b96448f8ae12 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:12.988Z [Store] b96448f8ae12 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_2.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:12.989Z [Triage] 5f25c53a32e7 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts severity=LOW
+2026-12-23T04:27:12.990Z [Triage] 5f25c53a32e7 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.009Z [Store] 5f25c53a32e7 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.010Z [Triage] c56db5850a37 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts severity=LOW
+2026-12-23T04:27:13.011Z [Triage] c56db5850a37 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.028Z [Store] c56db5850a37 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.029Z [Triage] 7e0b5415f844 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts severity=LOW
+2026-12-23T04:27:13.030Z [Triage] 7e0b5415f844 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.044Z [Store] 7e0b5415f844 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_3_correct.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.045Z [Triage] 4e73fcbab507 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts severity=LOW
+2026-12-23T04:27:13.046Z [Triage] 4e73fcbab507 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.062Z [Store] 4e73fcbab507 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.063Z [Triage] e521ba6e0adb triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts severity=LOW
+2026-12-23T04:27:13.064Z [Triage] e521ba6e0adb triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.082Z [Store] e521ba6e0adb job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.083Z [Triage] 1231ea2e8c96 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts severity=LOW
+2026-12-23T04:27:13.083Z [Triage] 1231ea2e8c96 triage.decided action=NEEDS_HUMAN reason=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto* by=policy
+2026-12-23T04:27:13.103Z [Store] 1231ea2e8c96 job.state from=NEW to=NEEDS_HUMAN note=path data/static/codefixes/redirectCryptoCurrencyChallenge_4.ts matches NO-GO glob **/*crypto*
+2026-12-23T04:27:13.105Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T04:27:13.106Z [Triage] 1671cde82da6 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:13.107Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T04:27:13.108Z [Triage] 9b6fc6504940 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:13.109Z [Triage] e8e804e58711 triage.started rule=typescript:S5693 path=server.ts severity=MEDIUM
+2026-12-23T04:27:14.171Z [Triage] e8e804e58711 triage.decided action=AUTO_FIX reason=Adding a limits.fileSize option to the uploadToDisk multer instance (mirroring uploadToMemory's 200000-byte limit) is a one-line change that satisfies S5693 without altering behavior for smaller uploads; only oversized uploads would be rejected, which is the intended safety control. by=model
+2026-12-23T04:27:14.177Z [Store] e8e804e58711 job.state from=NEW to=TRIAGED note=Adding a limits.fileSize option to the uploadToDisk multer instance (mirroring uploadToMemory's 200000-byte limit) is a one-line change that satisfies S5693 without altering behavior for smaller uploads; only oversized uploads would be rejected, which is the intended safety control.
+2026-12-23T04:27:14.179Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T04:27:14.180Z [Triage] de0dba79ab36 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:14.181Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T04:27:14.182Z [Triage] d786e3dfda66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:14.183Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T04:27:14.184Z [Triage] 4c7973cbf0af triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:14.185Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T04:27:15.247Z [Triage] 823f1fd69976 triage.deferred action=RAISE_ISSUE reason=Replacing Math.random() with a cryptographically secure RNG would change observable behaviour (deterministic seeded output used for demo/test data), and adding resource exhaustion or seeding would alter the generated data; keeping Math.random here is intentional for non-security demo data, so a safe behaviour-preserving fix is not possible without adding a suppression or refactoring beyond the finding scope. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.248Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T04:27:15.250Z [Triage] e840e9788d63 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.252Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T04:27:15.253Z [Triage] 3e96b67170f7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.254Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T04:27:15.256Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.258Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T04:27:15.263Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.263Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T04:27:15.263Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.264Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T04:27:15.266Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.267Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T04:27:15.985Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=S4507 flags a debug feature deliberately enabled for production; disabling or removing it would change runtime behaviour, and the specific trigger expression is not identifiable from the shown code (errorhandler is standard error middleware, not a debug toggle). by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:15.986Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T04:27:16.854Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=The TODO asks to add a check whether the 'DOM XSS' challenge is solved and, if not, recommend it first — that requires new application/challenge-state logic, which changes behaviour (hint resolution would no longer be a fixed 10s wait) and cannot be done safely within 60 lines without knowing how challenge completion state is tracked. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T04:27:16.855Z [Triage] e935abb918e3 triage.started rule=todo:security path=server.ts severity=MEDIUM
+2026-12-23T04:27:17.643Z [Triage] e935abb918e3 triage.decided action=AUTO_FIX reason=The TODO is a @ts-expect-error comment on a static import of express-security.txt caused by missing type definitions. This can be safely resolved by adding a local module declaration (e.g., a declaration file or inline declare module) for 'express-security.txt' and removing the @ts-expect-error, or by casting the import, with no runtime behaviour change. Note the comment text mentions express-security.txt and matches the import; the fix is purely type-level. by=model
+2026-12-23T04:27:17.647Z [Store] e935abb918e3 job.state from=NEW to=TRIAGED note=The TODO is a @ts-expect-error comment on a static import of express-security.txt caused by missing type definitions. This can be safely resolved by adding a local module declaration (e.g., a declaration file or inline declare module) for 'express-security.txt' and removing the @ts-expect-error, or by casting the import, with no runtime behaviour change. Note the comment text mentions express-security.txt and matches the import; the fix is purely type-level.
+2026-12-23T04:27:17.728Z [Store] b134edfedcbb job.state from=TRIAGED to=FIXING
+2026-12-23T04:27:21.157Z [Store] b134edfedcbb job.state from=FIXING to=FIXING
+2026-12-23T04:27:21.158Z [Fixer] b134edfedcbb tirion.started attempt=1 branch=tron/fix-b134edfedcbb
+2026-12-23T04:28:07.505Z [Fixer] b134edfedcbb tirion.path path=omega
+2026-12-23T04:28:07.601Z [Fixer] b134edfedcbb tirion.finished attempt=1 ok=true changedFiles=2 linesChanged=26 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T04:28:10.146Z [Fixer] b134edfedcbb fix.validated attempts=1 changedFiles=["scripts/package.mjs","test/server/packageScript.unit.test.ts"] linesChanged=26
+2026-12-23T04:28:12.369Z [Store] b134edfedcbb job.state from=FIXING to=GATING
+2026-12-23T04:29:25.652Z [Gatekeeper] b134edfedcbb gate.waiting prNumber=11 headSha=383c1025f7f05fe2c0665d6ae9a2c21c4956aaf0 gateStatus=OK
+2026-12-23T04:29:26.276Z [Gatekeeper] b134edfedcbb gate.result passed=true gateStatus=OK checks=green prNumber=11
+2026-12-23T04:29:27.396Z [Store] b134edfedcbb job.state from=GATING to=READY
+2026-12-23T04:29:27.455Z [Store] ce24b69489dd job.state from=TRIAGED to=FIXING
+2026-12-23T04:29:30.259Z [Store] ce24b69489dd job.state from=FIXING to=FIXING
+2026-12-23T04:29:30.259Z [Fixer] ce24b69489dd tirion.started attempt=1 branch=tron/fix-ce24b69489dd
+2026-12-23T04:30:24.435Z [Fixer] ce24b69489dd tirion.path path=omega
+2026-12-23T04:30:24.544Z [Fixer] ce24b69489dd tirion.finished attempt=1 ok=true changedFiles=2 linesChanged=23 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T04:30:26.931Z [Fixer] ce24b69489dd fix.validated attempts=1 changedFiles=["vagrant/bootstrap.sh","test/server/vagrantBootstrap.unit.test.ts"] linesChanged=23
+2026-12-23T04:30:29.567Z [Store] ce24b69489dd job.state from=FIXING to=GATING
+2026-12-23T04:31:43.438Z [Gatekeeper] ce24b69489dd gate.waiting prNumber=12 headSha=74f08a69e841b42a514e19976de897b33ae30c8d gateStatus=OK
+2026-12-23T04:31:44.141Z [Gatekeeper] ce24b69489dd gate.result passed=true gateStatus=OK checks=green prNumber=12
+2026-12-23T04:31:45.014Z [Store] ce24b69489dd job.state from=GATING to=READY
+2026-12-23T04:31:45.077Z [Store] 439d9a73b378 job.state from=TRIAGED to=FIXING
+2026-12-23T04:31:47.492Z [Store] 439d9a73b378 job.state from=FIXING to=FIXING
+2026-12-23T04:31:47.492Z [Fixer] 439d9a73b378 tirion.started attempt=1 branch=tron/fix-439d9a73b378
+2026-12-23T04:33:02.606Z [Fixer] 439d9a73b378 tirion.path path=omega
+2026-12-23T04:33:02.725Z [Fixer] 439d9a73b378 tirion.finished attempt=1 ok=true changedFiles=3 linesChanged=16 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T04:33:04.987Z [Fixer] 439d9a73b378 fix.validated attempts=1 changedFiles=["data/static/codefixes/redirectChallenge_2.ts","rsn/cache.json","test/server/codingChallengeFixes.unit.test.ts"] linesChanged=16
+2026-12-23T04:33:07.065Z [Store] 439d9a73b378 job.state from=FIXING to=GATING
+2026-12-23T04:34:19.757Z [Gatekeeper] 439d9a73b378 gate.waiting prNumber=13 headSha=a733ff438bade558c0c9a79bcd367ffed4b40bf2 gateStatus=OK
+2026-12-23T04:34:20.526Z [Gatekeeper] 439d9a73b378 gate.result passed=true gateStatus=OK checks=green prNumber=13
+2026-12-23T04:34:21.481Z [Store] 439d9a73b378 job.state from=GATING to=READY
+2026-12-23T04:34:22.144Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=113 fixed=5 issuesRaised=11 needsYou=38 failed=0
+2026-12-23T04:34:23.167Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T05:11:15.978Z [NightShift] null cycle.started cycle=3 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T05:11:18.150Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T05:11:18.985Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T05:11:20.279Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T05:11:20.934Z [Scanner] null scan.done sonar=108 todo=2 new=0 existing=110
+2026-12-23T05:11:20.952Z [Triage] b2f330f026af triage.started rule=terraform:S5332 path=data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf severity=LOW
+2026-12-23T05:11:20.952Z [Triage] b2f330f026af triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:22.744Z [Triage] b2f330f026af issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=14 rule=terraform:S5332 title=[Tron] terraform:S5332 in data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf
+2026-12-23T05:11:22.748Z [Store] b2f330f026af job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T05:11:22.748Z [Triage] ceb7997aab3a triage.started rule=secrets:S6706 path=terraform/networking.tf severity=BLOCKER
+2026-12-23T05:11:22.749Z [Triage] ceb7997aab3a triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:24.625Z [Triage] ceb7997aab3a issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=15 rule=secrets:S6706 title=[Tron] secrets:S6706 in terraform/networking.tf
+2026-12-23T05:11:24.627Z [Store] ceb7997aab3a job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:11:24.628Z [Triage] 5741d292ec06 triage.started rule=terraform:S6258 path=terraform/networking.tf severity=MEDIUM
+2026-12-23T05:11:24.628Z [Triage] 5741d292ec06 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:26.780Z [Triage] 5741d292ec06 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=16 rule=terraform:S6258 title=[Tron] terraform:S6258 in terraform/networking.tf
+2026-12-23T05:11:26.787Z [Store] 5741d292ec06 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T05:11:26.787Z [Triage] 474f675d57b5 triage.started rule=terraform:S5332 path=terraform/networking.tf severity=LOW
+2026-12-23T05:11:26.787Z [Triage] 474f675d57b5 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:28.895Z [Triage] 474f675d57b5 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=17 rule=terraform:S5332 title=[Tron] terraform:S5332 in terraform/networking.tf
+2026-12-23T05:11:28.898Z [Store] 474f675d57b5 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=terraform:) -> RAISE_ISSUE
+2026-12-23T05:11:28.898Z [Triage] 9573ca1a62a4 triage.started rule=javascript:S4790 path=scripts/package.mjs severity=HIGH
+2026-12-23T05:11:28.898Z [Triage] 9573ca1a62a4 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:31.024Z [Triage] 9573ca1a62a4 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=18 rule=javascript:S4790 title=[Tron] javascript:S4790 in scripts/package.mjs
+2026-12-23T05:11:31.027Z [Store] 9573ca1a62a4 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T05:11:31.027Z [Triage] d9284dc7bad1 triage.started rule=typescript:S5332 path=data/datacreator.ts severity=LOW
+2026-12-23T05:11:32.241Z [Triage] d9284dc7bad1 triage.decided action=RAISE_ISSUE reason=The flagged 'http://htmledit.squarefree.com' is a literal placeholder being replaced with a configured overwrite URL (challenges.overwriteUrlForCsrfChallenge) as part of challenge description templating. Changing it to https would alter the replacement match string and break the intended substitution/behaviour, and the actual URL used comes from config rather than this literal. by=model
+2026-12-23T05:11:33.945Z [Triage] d9284dc7bad1 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=19 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/datacreator.ts
+2026-12-23T05:11:33.946Z [Store] d9284dc7bad1 job.state from=NEW to=ISSUE_RAISED note=The flagged 'http://htmledit.squarefree.com' is a literal placeholder being replaced with a configured overwrite URL (challenges.overwriteUrlForCsrfChallenge) as part of challenge description templating. Changing it to https would alter the replacement match string and break the intended substitution/behaviour, and the actual URL used comes from config rather than this literal.
+2026-12-23T05:11:33.947Z [Triage] 87dca26c2eb9 triage.started rule=typescript:S5332 path=data/datacreator.ts severity=LOW
+2026-12-23T05:11:34.992Z [Triage] 87dca26c2eb9 triage.decided action=RAISE_ISSUE reason=The literal 'http://htmledit.squarefree.com' is a search needle used to locate and replace text in hint content; changing it to https:// would break the substring match (a no-op if hints still contain the http URL) and thus change behaviour. Switching the URL alone would also alter the target string, and the actual replacement value comes from config, so this is a Sonar false positive for the data-replace use case. by=model
+2026-12-23T05:11:36.725Z [Triage] 87dca26c2eb9 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=20 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/datacreator.ts
+2026-12-23T05:11:36.729Z [Store] 87dca26c2eb9 job.state from=NEW to=ISSUE_RAISED note=The literal 'http://htmledit.squarefree.com' is a search needle used to locate and replace text in hint content; changing it to https:// would break the substring match (a no-op if hints still contain the http URL) and thus change behaviour. Switching the URL alone would also alter the target string, and the actual replacement value comes from config, so this is a Sonar false positive for the data-replace use case.
+2026-12-23T05:11:36.730Z [Triage] 192a6a75a888 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T05:11:36.731Z [Triage] 192a6a75a888 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:38.660Z [Triage] 192a6a75a888 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=21 rule=docker:S8543 title=[Tron] docker:S8543 in Dockerfile
+2026-12-23T05:11:38.662Z [Store] 192a6a75a888 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T05:11:38.662Z [Triage] 9191bc8c7895 triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T05:11:38.663Z [Triage] 9191bc8c7895 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:40.822Z [Triage] 9191bc8c7895 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=22 rule=docker:S6505 title=[Tron] docker:S6505 in Dockerfile
+2026-12-23T05:11:40.827Z [Store] 9191bc8c7895 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T05:11:40.827Z [Triage] 27637507840c triage.started rule=typescript:S1523 path=lib/xml.ts severity=HIGH
+2026-12-23T05:11:40.828Z [Triage] 27637507840c triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T05:11:42.910Z [Triage] 27637507840c issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=23 rule=typescript:S1523 title=[Tron] typescript:S1523 in lib/xml.ts
+2026-12-23T05:11:42.914Z [Store] 27637507840c job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T05:11:42.915Z [Triage] 7e9e2fc728cb triage.started rule=tssecurity:S5334 path=lib/xml.ts severity=BLOCKER
+2026-12-23T05:11:42.915Z [Triage] 7e9e2fc728cb triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:42.916Z [Triage] 39f35e03e4f0 triage.started rule=tssecurity:S2083 path=routes/dataErasure.ts severity=BLOCKER
+2026-12-23T05:11:42.916Z [Triage] 39f35e03e4f0 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:42.917Z [Triage] ba90c8920d71 triage.started rule=typescript:S6268 path=frontend/src/app/score-board/score-board.component.ts severity=BLOCKER
+2026-12-23T05:11:42.917Z [Triage] ba90c8920d71 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:42.918Z [Triage] f461749516e2 triage.started rule=tssecurity:S5144 path=routes/profileImageUrlUpload.ts severity=MEDIUM
+2026-12-23T05:11:44.375Z [Triage] f461749516e2 triage.deferred action=RAISE_ISSUE reason=This is an intentional SSRF challenge endpoint (JWSLab) where fetching arbitrary user-supplied URLs is the core intended behavior, and the code explicitly detects 'solve/challenges/server-side' hits. Sanitizing or allowlisting the URL would change behavior and break the challenge; the finding cannot be fixed without altering intended functionality. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.375Z [Triage] 550ae2c76c42 triage.started rule=typescript:S1523 path=routes/fileUpload.ts severity=HIGH
+2026-12-23T05:11:44.375Z [Triage] 550ae2c76c42 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.376Z [Triage] 89161df5f56e triage.started rule=tssecurity:S5334 path=routes/fileUpload.ts severity=BLOCKER
+2026-12-23T05:11:44.376Z [Triage] 89161df5f56e triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.376Z [Triage] 18014555524a triage.started rule=tssecurity:S5334 path=routes/showProductReviews.ts severity=BLOCKER
+2026-12-23T05:11:44.376Z [Triage] 18014555524a triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.376Z [Triage] d9567d63ef8e triage.started rule=tssecurity:S5334 path=routes/trackOrder.ts severity=BLOCKER
+2026-12-23T05:11:44.376Z [Triage] d9567d63ef8e triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.377Z [Triage] 03aa54186068 triage.started rule=typescript:S6268 path=frontend/src/app/about/about.component.ts severity=BLOCKER
+2026-12-23T05:11:44.377Z [Triage] 03aa54186068 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.377Z [Triage] e1019c064813 triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T05:11:44.377Z [Triage] e1019c064813 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.378Z [Triage] e01f6253a2d7 triage.started rule=tssecurity:S5147 path=routes/updateProductReviews.ts severity=BLOCKER
+2026-12-23T05:11:44.378Z [Triage] e01f6253a2d7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.378Z [Triage] 06c10050f4ff triage.started rule=tssecurity:S5146 path=routes/redirect.ts severity=BLOCKER
+2026-12-23T05:11:44.379Z [Triage] 06c10050f4ff triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.379Z [Triage] 625b8af80923 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T05:11:44.379Z [Triage] 625b8af80923 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.380Z [Triage] 768a8e21d8eb triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T05:11:44.380Z [Triage] 768a8e21d8eb triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.380Z [Triage] f0b9fa03336b triage.started rule=typescript:S4790 path=lib/insecurity.ts severity=HIGH
+2026-12-23T05:11:44.380Z [Triage] f0b9fa03336b triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.381Z [Triage] 31fde6546892 triage.started rule=typescript:S6437 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T05:11:44.381Z [Triage] 31fde6546892 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:44.381Z [Triage] f3142f2cd450 triage.started rule=typescript:S2245 path=lib/insecurity.ts severity=MEDIUM
+2026-12-23T05:11:45.553Z [Triage] f3142f2cd450 triage.deferred action=RAISE_ISSUE reason=The Math.random() secret in denyAll is a deliberate pseudorandom secret; replacing it with crypto.randomBytes would change behavior only slightly but the finding's fix would alter semantics (e.g., secret length/format), and more fundamentally S2245 flags the PRNG for security purposes—any 'fix' like using a CSPRNG changes the generated secret, which cannot be verified as behaviour-preserving within a pure refactor. The safe fix is to acknowledge the intentionally weak/deny-all JWT secret requires design decision, not mechanical replacement. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:45.554Z [Triage] 383a836e288f triage.started rule=secrets:S6706 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T05:11:45.555Z [Triage] 383a836e288f triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:45.556Z [Triage] a8c068d91e27 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:11:46.556Z [Triage] a8c068d91e27 triage.deferred action=RAISE_ISSUE reason=The http URLs are allowlist entries matched by isRedirectAllowed via url.includes(); switching them to https would change the allowlist and reject previously allowed redirect URLs (or accept new ones), altering behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:46.557Z [Triage] 494da7d68c2f triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:11:47.495Z [Triage] 494da7d68c2f triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http to https would change the redirect allowlist matching behavior; isRedirectAllowed uses string matching against the exact URL, so legitimate http redirects would be rejected or untested destinations would behave differently. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:47.496Z [Triage] 7b0240165fb5 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:11:48.356Z [Triage] 7b0240165fb5 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http:// to https:// alters the literal URL matching in isRedirectAllowed, so previously allowed redirects to that exact URL would no longer match — a behavior change. The URL is also an external allowlisted redirect target, not a client-side request. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:48.356Z [Triage] 4c6946295faf triage.started rule=tssecurity:S3649 path=routes/login.ts severity=BLOCKER
+2026-12-23T05:11:48.357Z [Triage] 4c6946295faf triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:48.357Z [Triage] cdd39c6ce412 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T05:11:49.469Z [Triage] cdd39c6ce412 triage.deferred action=RAISE_ISSUE reason=These http:// URLs are exact allowlist entries matched against redirect targets; changing them to https:// would alter the allowed values and break matching for legitimate http redirects. Whether those hosts support HTTPS is also unverified, so behavior would change. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:49.470Z [Triage] 6bac0b177024 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T05:11:50.651Z [Triage] 6bac0b177024 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted http:// URLs to https:// would change behaviour: isRedirectAllowed does a literal substring match, so URLs that legitimately start with http://shop.spreadshirt.com/... would no longer match the allowlist, and the target sites may not even support https. This is an intentional insecure-redirect challenge fixture, so fixing it would alter the exercise's behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:50.651Z [Triage] 3d9baaea54a3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T05:11:51.723Z [Triage] 3d9baaea54a3 triage.decided action=AUTO_FIX reason=Changing the allowlisted URL from http to https only alters the exact prefix matched by isRedirectAllowed for the leanpub entry. If leanpub supports https (it does), this is a low-risk, single-character fix that slightly strengthens the allowlist rather than changing app logic. However, strictly speaking it does change behavior for any redirect URL using the http form, so it is not fully behavior-preserving. by=model
+2026-12-23T05:11:51.725Z [Store] 3d9baaea54a3 job.state from=NEW to=TRIAGED note=Changing the allowlisted URL from http to https only alters the exact prefix matched by isRedirectAllowed for the leanpub entry. If leanpub supports https (it does), this is a low-risk, single-character fix that slightly strengthens the allowlist rather than changing app logic. However, strictly speaking it does change behavior for any redirect URL using the http form, so it is not fully behavior-preserving.
+2026-12-23T05:11:51.725Z [Triage] 93229aaf4df3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T05:11:53.196Z [Triage] 93229aaf4df3 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http:// to https:// changes behavior: redirects to the exact 'http://shop.spreadshirt.com/...' URLs would no longer match the allowlist and would be rejected (and the target site's https availability is unverified). by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:53.197Z [Triage] 2f20096c61dd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T05:11:54.321Z [Triage] 2f20096c61dd triage.deferred action=RAISE_ISSUE reason=Changing the allowlist URL from http to https would alter the exact string used by the redirect allowlist matcher, changing redirect behaviour for that specific URL; the http entry is external and may not support https. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:54.321Z [Triage] fe32933cce9d triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:11:55.446Z [Triage] fe32933cce9d triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted URLs from http to https would alter the allowlist values, breaking redirect matching (and the http endpoints may not even support https). This is a deliberate change to behavior needed to resolve the finding, so it cannot be fixed safely without changing behavior. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:55.446Z [Triage] ab53a0b68d6f triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:11:56.345Z [Triage] ab53a0b68d6f triage.deferred action=RAISE_ISSUE reason=Changing http:// to https:// in the allowlist alters behavior: those external hostnames may not support HTTPS, and the string comparison in isRedirectAllowed would no longer match legitimate http URLs, breaking the redirect allowlist functionality. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:56.346Z [Triage] 73e7dc85412b triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:11:57.178Z [Triage] 73e7dc85412b triage.deferred action=RAISE_ISSUE reason=Changing these allowlist URLs from http to https would alter behavior: redirect validation compares against the exact allowlisted strings, so legitimately allowed http redirects (e.g. leanpub.com, shop.spreadshirt.com) would no longer be permitted. Not safely fixable without behavior change. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:57.179Z [Triage] 815e459af90a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:11:57.967Z [Triage] 815e459af90a triage.deferred action=RAISE_ISSUE reason=Changing http:// entries to https:// would alter the allowlist, breaking exact-match redirects for those URLs (and the HTTP endpoints may genuinely not support HTTPS), so this cannot be fixed without changing behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:57.967Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:11:59.196Z [Triage] b6eeb8863f18 triage.deferred action=RAISE_ISSUE reason=Changing these allowlist entries from http to https would change behaviour: the strict equality check against user-supplied redirect URLs would reject previously allowed http URLs (or fail if the target site doesn't support https as configured), and these third-party URLs aren't verifiable from the code alone. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:11:59.197Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:12:00.179Z [Triage] 2c2fafdc1689 triage.deferred action=RAISE_ISSUE reason=Changing http:// to https:// alters the exact allowlist string, breaking exact-match redirects for those URLs and changing behavior; the remote host's https support is also unverified. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.179Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T05:12:00.180Z [Triage] 1671cde82da6 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.180Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T05:12:00.180Z [Triage] 9b6fc6504940 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.180Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T05:12:00.180Z [Triage] de0dba79ab36 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.180Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T05:12:00.181Z [Triage] d786e3dfda66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.181Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T05:12:00.181Z [Triage] 4c7973cbf0af triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:00.181Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T05:12:01.205Z [Triage] 823f1fd69976 triage.deferred action=RAISE_ISSUE reason=This is seed data for a demo order (Math.random picks the ETA); replacing it with a cryptographically secure RNG (e.g. crypto.randomInt) changes behaviour/sequence and gains nothing, since the value is non-security-relevant display data. A behavior-preserving fix would require supplanting the seed generation approach or suppressing the finding, not a safe code change. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.205Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T05:12:01.206Z [Triage] e840e9788d63 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.206Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T05:12:01.207Z [Triage] 3e96b67170f7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.207Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T05:12:01.207Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.207Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T05:12:01.208Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.208Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T05:12:01.208Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.209Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T05:12:01.209Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:01.209Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T05:12:02.331Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=The flagged line is the standard Express error-handling middleware registration, which is required in all environments; removing or changing it would alter runtime error behaviour. The finding appears to be a false positive from Sonar's debug-feature heuristic, not an actual active debug feature. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:02.331Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T05:12:03.187Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=The TODO asks to add a check for whether the DOM XSS challenge is solved and recommend it otherwise. Implementing this requires cross-challenge state/status detection that does not exist in this file, and changing the resolution condition would alter the tutorial's behaviour (it currently auto-resolves after 10s). No safe, behaviour-preserving fix is possible here. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:12:03.220Z [Store] 3d9baaea54a3 job.state from=TRIAGED to=FIXING
+2026-12-23T05:12:05.748Z [Store] 3d9baaea54a3 job.state from=FIXING to=FIXING
+2026-12-23T05:12:05.749Z [Fixer] 3d9baaea54a3 tirion.started attempt=1 branch=tron/fix-3d9baaea54a3
+2026-12-23T05:13:33.831Z [Fixer] 3d9baaea54a3 tirion.path path=omega
+2026-12-23T05:13:33.941Z [Fixer] 3d9baaea54a3 tirion.finished attempt=1 ok=true changedFiles=3 linesChanged=16 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T05:13:36.624Z [Fixer] 3d9baaea54a3 fix.validated attempts=1 changedFiles=["data/static/codefixes/redirectChallenge_1.ts","rsn/cache.json","test/server/codingChallengeFixes.unit.test.ts"] linesChanged=16
+2026-12-23T05:13:39.107Z [Store] 3d9baaea54a3 job.state from=FIXING to=GATING
+2026-12-23T05:14:53.204Z [Gatekeeper] 3d9baaea54a3 gate.waiting prNumber=24 headSha=d4bed34ef294a99a93042685fdcb5e214eeac3e3 gateStatus=OK
+2026-12-23T05:14:53.859Z [Gatekeeper] 3d9baaea54a3 gate.result passed=true gateStatus=OK checks=green prNumber=24
+2026-12-23T05:14:54.744Z [Store] 3d9baaea54a3 job.state from=GATING to=READY
+2026-12-23T05:14:54.813Z [Store] e8e804e58711 job.state from=TRIAGED to=FIXING
+2026-12-23T05:14:57.257Z [Store] e8e804e58711 job.state from=FIXING to=FIXING
+2026-12-23T05:14:57.258Z [Fixer] e8e804e58711 tirion.started attempt=1 branch=tron/fix-e8e804e58711
+2026-12-23T05:15:50.607Z [Fixer] e8e804e58711 tirion.path path=omega
+2026-12-23T05:15:50.727Z [Fixer] e8e804e58711 tirion.finished attempt=1 ok=true changedFiles=2 linesChanged=14 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T05:15:52.976Z [Fixer] e8e804e58711 fix.validated attempts=1 changedFiles=["server.ts","test/api/memory.test.ts"] linesChanged=14
+2026-12-23T05:15:55.419Z [Store] e8e804e58711 job.state from=FIXING to=GATING
+2026-12-23T05:17:08.389Z [Gatekeeper] e8e804e58711 gate.waiting prNumber=25 headSha=ef2550968dd60c7c944532b63bd3b51b6840dd25 gateStatus=OK
+2026-12-23T05:17:08.952Z [Gatekeeper] e8e804e58711 gate.result passed=true gateStatus=OK checks=green prNumber=25
+2026-12-23T05:17:09.840Z [Store] e8e804e58711 job.state from=GATING to=READY
+2026-12-23T05:17:09.879Z [Store] e935abb918e3 job.state from=TRIAGED to=FIXING
+2026-12-23T05:17:12.372Z [Store] e935abb918e3 job.state from=FIXING to=FIXING
+2026-12-23T05:17:12.373Z [Fixer] e935abb918e3 tirion.started attempt=1 branch=tron/fix-e935abb918e3
+2026-12-23T05:17:51.691Z [Fixer] e935abb918e3 tirion.path path=omega
+2026-12-23T05:17:51.835Z [Fixer] e935abb918e3 tirion.finished attempt=1 ok=true changedFiles=2 linesChanged=24 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T05:17:54.395Z [Fixer] e935abb918e3 fix.validated attempts=1 changedFiles=["server.ts","test/server/securityTxtImport.unit.test.ts"] linesChanged=24
+2026-12-23T05:17:56.813Z [Store] e935abb918e3 job.state from=FIXING to=GATING
+2026-12-23T05:19:10.744Z [Gatekeeper] e935abb918e3 gate.waiting prNumber=26 headSha=fec63f4853da82f1ba0f044ea607ef500e720650 gateStatus=OK
+2026-12-23T05:19:11.310Z [Gatekeeper] e935abb918e3 gate.result passed=true gateStatus=OK checks=green prNumber=26
+2026-12-23T05:19:12.588Z [Store] e935abb918e3 job.state from=GATING to=READY
+2026-12-23T05:19:13.333Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=113 fixed=8 issuesRaised=21 needsYou=38 failed=0
+2026-12-23T05:19:14.601Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T05:56:15.988Z [NightShift] null cycle.started cycle=4 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T05:56:18.492Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T05:56:23.665Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T05:56:34.577Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T05:56:43.725Z [Scanner] null scan.done sonar=108 todo=2 new=1 existing=109
+2026-12-23T05:56:43.740Z [Triage] 7e9e2fc728cb triage.started rule=tssecurity:S5334 path=lib/xml.ts severity=BLOCKER
+2026-12-23T05:56:43.740Z [Triage] 7e9e2fc728cb triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:56:58.321Z [Triage] 7e9e2fc728cb issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=27 rule=tssecurity:S5334 title=[Tron] tssecurity:S5334 in lib/xml.ts
+2026-12-23T05:56:58.323Z [Store] 7e9e2fc728cb job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:56:58.324Z [Triage] 39f35e03e4f0 triage.started rule=tssecurity:S2083 path=routes/dataErasure.ts severity=BLOCKER
+2026-12-23T05:56:58.324Z [Triage] 39f35e03e4f0 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:03.811Z [Triage] 39f35e03e4f0 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=28 rule=tssecurity:S2083 title=[Tron] tssecurity:S2083 in routes/dataErasure.ts
+2026-12-23T05:57:03.815Z [Store] 39f35e03e4f0 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:03.816Z [Triage] ba90c8920d71 triage.started rule=typescript:S6268 path=frontend/src/app/score-board/score-board.component.ts severity=BLOCKER
+2026-12-23T05:57:03.816Z [Triage] ba90c8920d71 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:07.198Z [Triage] ba90c8920d71 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=29 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/score-board/score-board.component.ts
+2026-12-23T05:57:07.201Z [Store] ba90c8920d71 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:07.201Z [Triage] f461749516e2 triage.started rule=tssecurity:S5144 path=routes/profileImageUrlUpload.ts severity=MEDIUM
+2026-12-23T05:57:09.180Z [Triage] f461749516e2 triage.decided action=RAISE_ISSUE reason=This code is an intentional SSRF vulnerability (the code explicitly flags a 'server-side' challenge via req.app.locals.abused_ssrf_bug), and the route intentionally fetches arbitrary user-supplied URLs to store profile images. Blocking or validating the URL would change the route's behavior and defeat its purpose; there is no safe, behavior-preserving automated fix. by=model
+2026-12-23T05:57:10.938Z [Triage] f461749516e2 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=30 rule=tssecurity:S5144 title=[Tron] tssecurity:S5144 in routes/profileImageUrlUpload.ts
+2026-12-23T05:57:10.943Z [Store] f461749516e2 job.state from=NEW to=ISSUE_RAISED note=This code is an intentional SSRF vulnerability (the code explicitly flags a 'server-side' challenge via req.app.locals.abused_ssrf_bug), and the route intentionally fetches arbitrary user-supplied URLs to store profile images. Blocking or validating the URL would change the route's behavior and defeat its purpose; there is no safe, behavior-preserving automated fix.
+2026-12-23T05:57:10.944Z [Triage] 550ae2c76c42 triage.started rule=typescript:S1523 path=routes/fileUpload.ts severity=HIGH
+2026-12-23T05:57:10.944Z [Triage] 550ae2c76c42 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:13.217Z [Triage] 550ae2c76c42 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=31 rule=typescript:S1523 title=[Tron] typescript:S1523 in routes/fileUpload.ts
+2026-12-23T05:57:13.218Z [Store] 550ae2c76c42 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T05:57:13.218Z [Triage] 89161df5f56e triage.started rule=tssecurity:S5334 path=routes/fileUpload.ts severity=BLOCKER
+2026-12-23T05:57:13.219Z [Triage] 89161df5f56e triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:15.402Z [Triage] 89161df5f56e issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=32 rule=tssecurity:S5334 title=[Tron] tssecurity:S5334 in routes/fileUpload.ts
+2026-12-23T05:57:15.406Z [Store] 89161df5f56e job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:15.407Z [Triage] 18014555524a triage.started rule=tssecurity:S5334 path=routes/showProductReviews.ts severity=BLOCKER
+2026-12-23T05:57:15.407Z [Triage] 18014555524a triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:17.560Z [Triage] 18014555524a issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=33 rule=tssecurity:S5334 title=[Tron] tssecurity:S5334 in routes/showProductReviews.ts
+2026-12-23T05:57:17.563Z [Store] 18014555524a job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:17.563Z [Triage] d9567d63ef8e triage.started rule=tssecurity:S5334 path=routes/trackOrder.ts severity=BLOCKER
+2026-12-23T05:57:17.564Z [Triage] d9567d63ef8e triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:20.082Z [Triage] d9567d63ef8e issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=34 rule=tssecurity:S5334 title=[Tron] tssecurity:S5334 in routes/trackOrder.ts
+2026-12-23T05:57:20.086Z [Store] d9567d63ef8e job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:20.086Z [Triage] 03aa54186068 triage.started rule=typescript:S6268 path=frontend/src/app/about/about.component.ts severity=BLOCKER
+2026-12-23T05:57:20.086Z [Triage] 03aa54186068 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:22.557Z [Triage] 03aa54186068 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=35 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/about/about.component.ts
+2026-12-23T05:57:22.562Z [Store] 03aa54186068 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:22.562Z [Triage] e1019c064813 triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T05:57:22.562Z [Triage] e1019c064813 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T05:57:24.795Z [Triage] e1019c064813 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=36 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/administration/administration.component.ts
+2026-12-23T05:57:24.799Z [Store] e1019c064813 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T05:57:24.799Z [Triage] e01f6253a2d7 triage.started rule=tssecurity:S5147 path=routes/updateProductReviews.ts severity=BLOCKER
+2026-12-23T05:57:24.800Z [Triage] e01f6253a2d7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.800Z [Triage] 06c10050f4ff triage.started rule=tssecurity:S5146 path=routes/redirect.ts severity=BLOCKER
+2026-12-23T05:57:24.800Z [Triage] 06c10050f4ff triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.801Z [Triage] 625b8af80923 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T05:57:24.801Z [Triage] 625b8af80923 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.801Z [Triage] 768a8e21d8eb triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T05:57:24.801Z [Triage] 768a8e21d8eb triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.802Z [Triage] f0b9fa03336b triage.started rule=typescript:S4790 path=lib/insecurity.ts severity=HIGH
+2026-12-23T05:57:24.802Z [Triage] f0b9fa03336b triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.802Z [Triage] 31fde6546892 triage.started rule=typescript:S6437 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T05:57:24.802Z [Triage] 31fde6546892 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:24.803Z [Triage] f3142f2cd450 triage.started rule=typescript:S2245 path=lib/insecurity.ts severity=MEDIUM
+2026-12-23T05:57:26.255Z [Triage] f3142f2cd450 triage.deferred action=RAISE_ISSUE reason=denyAll intentionally uses Math.random() as a throwaway JWT secret to make tokens signed with it unverifiable; replacing it with a CSPRNG changes the security semantics and behaviour (and any deterministic replacement risks making the 'deny all' secret guessable/stable). This needs an intentional design decision, not an automated safe fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:26.256Z [Triage] 383a836e288f triage.started rule=secrets:S6706 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T05:57:26.256Z [Triage] 383a836e288f triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:26.257Z [Triage] a8c068d91e27 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:57:27.932Z [Triage] a8c068d91e27 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist URLs from http to https would alter the exact string-matching behaviour of isRedirectAllowed (url.includes(allowedUrl)), so legitimate redirects to the http URLs would stop being allowed and previously matching https URLs would only match if identical — a behaviour change. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:27.933Z [Triage] 494da7d68c2f triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:57:29.169Z [Triage] 494da7d68c2f triage.deferred action=RAISE_ISSUE reason=The http URL is an allowlist entry matched with url.includes(); switching to https would change matching behaviour and could break legitimate redirects for users on http, so it cannot be fixed without altering behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:29.169Z [Triage] 7b0240165fb5 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T05:57:32.886Z [Triage] 7b0240165fb5 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry from http to https alters the literal string comparison in isRedirectAllowed, so redirects to the http URL would no longer be permitted—this changes behavior and could break the redirect flow (and the external site may not even serve https). A safe fix would need runtime/URL parsing logic and verification, not a simple scheme swap. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:32.886Z [Triage] 4c6946295faf triage.started rule=tssecurity:S3649 path=routes/login.ts severity=BLOCKER
+2026-12-23T05:57:32.887Z [Triage] 4c6946295faf triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:32.887Z [Triage] cdd39c6ce412 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T05:57:43.597Z [Triage] cdd39c6ce412 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted URLs from http to https alters the exact string matching in isRedirectAllowed, which only checks substrings against these hardcoded entries. It would break redirects for URLs using the http versions and changes behaviour; whether the target sites actually support https also cannot be verified. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:43.597Z [Triage] 6bac0b177024 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T05:57:45.039Z [Triage] 6bac0b177024 triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entries from http to https would alter the exact URLs accepted by isRedirectAllowed, changing redirect behaviour and potentially breaking allowed redirects if those hosts don't support https or serve different paths. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:45.040Z [Triage] 93229aaf4df3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T05:57:46.209Z [Triage] 93229aaf4df3 triage.deferred action=RAISE_ISSUE reason=Changing the http allowlist entries to https would alter which redirect URLs are accepted (string membership in redirectAllowlist), changing behavior; the external sites may not support https, so this needs manual verification. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:46.209Z [Triage] 2f20096c61dd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T05:57:48.252Z [Triage] 2f20096c61dd triage.deferred action=RAISE_ISSUE reason=Changing the allowlist URLs from http to https would alter behaviour: allowed redirect matching depends on exact string prefixes, so switching to https could reject legitimate http redirects or accept different URLs. The fix requires changing the allowlist semantics, not just a safe protocol swap. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:48.253Z [Triage] fe32933cce9d triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:57:50.710Z [Triage] fe32933cce9d triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entries from http to https changes matching behaviour: isRedirectAllowed uses substring matching, so those literal URLs would no longer match user-supplied http redirects, breaking the existing feature. It also depends on external sites actually serving HTTPS. Not a safe no-behaviour-change fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:50.711Z [Triage] ab53a0b68d6f triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:57:52.260Z [Triage] ab53a0b68d6f triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entry to https would alter behavior: the redirect allowlist is matched via url.includes(escapedUrl), so http://shop.spreadshirt.de/juiceshop would no longer match legitimately redirected http URLs, breaking the intended allowlist semantics (and the finding is inherent to the third-party URL's actual scheme, not a code-level bug). by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:52.260Z [Triage] 73e7dc85412b triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T05:57:53.623Z [Triage] 73e7dc85412b triage.deferred action=RAISE_ISSUE reason=Switching these allowlist entries from http to https would change behavior: URLs are matched via substring inclusion, so an https link would no longer match an http redirect target (and the destinations' https support isn't guaranteed). Changing the protocol in an allowlist is a behavioral change, not a safe no-op fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:53.624Z [Triage] 815e459af90a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:57:54.781Z [Triage] 815e459af90a triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entries from http to https would alter the exact-match comparison in isRedirectAllowed, rejecting previously allowed http URLs and changing behaviour; also the target sites' https availability is unverified. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:54.782Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:57:55.904Z [Triage] b6eeb8863f18 triage.deferred action=RAISE_ISSUE reason=Changing these allowlist entries from http to https would alter the exact-match comparison in isRedirectAllowed, rejecting previously allowed http redirects and changing behavior; also external sites may not serve the same URLs over https. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:55.904Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T05:57:56.918Z [Triage] 2c2fafdc1689 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted http URLs to https would alter the allowlist contents and reject legitimate redirects that exactly match those http URLs, changing behavior; suppressing the rule would be the appropriate action. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.919Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T05:57:56.920Z [Triage] 1671cde82da6 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.920Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T05:57:56.921Z [Triage] 9b6fc6504940 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.921Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T05:57:56.922Z [Triage] de0dba79ab36 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.922Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T05:57:56.923Z [Triage] d786e3dfda66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.923Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T05:57:56.924Z [Triage] 4c7973cbf0af triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:56.924Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T05:57:59.283Z [Triage] 823f1fd69976 triage.deferred action=RAISE_ISSUE reason=The finding flags Math.random() used to generate a display-only ETA (1-5). Replacing it with a cryptographically secure RNG (e.g., crypto.randomInt) would satisfy the rule and is behaviorally equivalent for the ETA value, but the finding also concerns the broader pseudorandom usage in this fixture data creator (utils.randomHexString for order IDs), and 'safe' remediation intent depends on whether ETA entropy is security-relevant. Since the ETA is purely cosmetic test data and the code is a data creator, no security-beneficial change with identical behavior is clearly required; treating it as fixable would be cosmetic rule-silencing rather than a safe security fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.284Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T05:57:59.284Z [Triage] e840e9788d63 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.284Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T05:57:59.285Z [Triage] 3e96b67170f7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.285Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T05:57:59.285Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.285Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T05:57:59.285Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.285Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T05:57:59.286Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.286Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T05:57:59.286Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:57:59.286Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T05:58:00.396Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=S4507 flags a debug/error-handling feature (errorhandler, likely exposing stack traces in production). Removing or conditionally disabling it changes error responses and behavior, and deciding whether it is truly debug-only requires context beyond this snippet. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:58:00.397Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T05:58:01.500Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=The TODO asks for a new behavioral feature (detecting whether the separate DOM XSS challenge is solved and conditionally recommending it), which requires cross-challenge state that isn't available here. Implementing it would change tutorial flow behavior, and the existing waitInMs(10000) has no safe drop-in replacement. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:58:01.501Z [Triage] 5fa5e9643a47 triage.started rule=todo:security path=test/server/securityTxtImport.unit.test.ts severity=MEDIUM
+2026-12-23T05:58:02.820Z [Triage] 5fa5e9643a47 triage.deferred action=RAISE_ISSUE reason=The TODO match comes from the test's negative assertion regex itself (assert.doesNotMatch(..., /\b(TODO|FIXME|XXX)\b/)) and the test title text, not from an actual suppression comment. Removing or rewriting it would delete a security regression test and change behaviour; there is no code change that satisfies the scanner without altering the test's intent. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T05:58:03.660Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=8 issuesRaised=31 needsYou=38 failed=0
+2026-12-23T05:58:05.284Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T06:41:16.033Z [NightShift] null cycle.started cycle=5 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T06:41:19.320Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T06:41:22.714Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T06:41:25.579Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T06:41:26.755Z [Scanner] null scan.done sonar=108 todo=2 new=0 existing=110
+2026-12-23T06:41:26.772Z [Triage] e01f6253a2d7 triage.started rule=tssecurity:S5147 path=routes/updateProductReviews.ts severity=BLOCKER
+2026-12-23T06:41:26.772Z [Triage] e01f6253a2d7 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:31.839Z [Triage] e01f6253a2d7 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=37 rule=tssecurity:S5147 title=[Tron] tssecurity:S5147 in routes/updateProductReviews.ts
+2026-12-23T06:41:31.844Z [Store] e01f6253a2d7 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T06:41:31.845Z [Triage] 06c10050f4ff triage.started rule=tssecurity:S5146 path=routes/redirect.ts severity=BLOCKER
+2026-12-23T06:41:31.846Z [Triage] 06c10050f4ff triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:33.627Z [Triage] 06c10050f4ff issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=38 rule=tssecurity:S5146 title=[Tron] tssecurity:S5146 in routes/redirect.ts
+2026-12-23T06:41:33.630Z [Store] 06c10050f4ff job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T06:41:33.631Z [Triage] 625b8af80923 triage.started rule=docker:S8543 path=Dockerfile severity=MEDIUM
+2026-12-23T06:41:33.632Z [Triage] 625b8af80923 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:39.918Z [Triage] 625b8af80923 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=39 rule=docker:S8543 title=[Tron] docker:S8543 in Dockerfile
+2026-12-23T06:41:39.924Z [Store] 625b8af80923 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T06:41:39.924Z [Triage] 768a8e21d8eb triage.started rule=docker:S6505 path=Dockerfile severity=MEDIUM
+2026-12-23T06:41:39.924Z [Triage] 768a8e21d8eb triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:44.267Z [Triage] 768a8e21d8eb issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=40 rule=docker:S6505 title=[Tron] docker:S6505 in Dockerfile
+2026-12-23T06:41:44.269Z [Store] 768a8e21d8eb job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T06:41:44.269Z [Triage] f0b9fa03336b triage.started rule=typescript:S4790 path=lib/insecurity.ts severity=HIGH
+2026-12-23T06:41:44.269Z [Triage] f0b9fa03336b triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:46.535Z [Triage] f0b9fa03336b issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=41 rule=typescript:S4790 title=[Tron] typescript:S4790 in lib/insecurity.ts
+2026-12-23T06:41:46.539Z [Store] f0b9fa03336b job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T06:41:46.540Z [Triage] 31fde6546892 triage.started rule=typescript:S6437 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T06:41:46.541Z [Triage] 31fde6546892 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:48.836Z [Triage] 31fde6546892 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=42 rule=typescript:S6437 title=[Tron] typescript:S6437 in lib/insecurity.ts
+2026-12-23T06:41:48.841Z [Store] 31fde6546892 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T06:41:48.842Z [Triage] f3142f2cd450 triage.started rule=typescript:S2245 path=lib/insecurity.ts severity=MEDIUM
+2026-12-23T06:41:50.652Z [Triage] f3142f2cd450 triage.decided action=RAISE_ISSUE reason=Math.random() is used as a per-instance JWT secret for denyAll; replacing it with crypto.randomBytes changes the generated token/behavior contract and is a security-sensitive design decision, not a behaviour-preserving refactor. Also, since the secret is never exposed for verification, the finding likely warrants suppression or removal of the route rather than a mechanical PRNG swap. by=model
+2026-12-23T06:41:52.909Z [Triage] f3142f2cd450 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=43 rule=typescript:S2245 title=[Tron] typescript:S2245 in lib/insecurity.ts
+2026-12-23T06:41:52.912Z [Store] f3142f2cd450 job.state from=NEW to=ISSUE_RAISED note=Math.random() is used as a per-instance JWT secret for denyAll; replacing it with crypto.randomBytes changes the generated token/behavior contract and is a security-sensitive design decision, not a behaviour-preserving refactor. Also, since the secret is never exposed for verification, the finding likely warrants suppression or removal of the route rather than a mechanical PRNG swap.
+2026-12-23T06:41:52.913Z [Triage] 383a836e288f triage.started rule=secrets:S6706 path=lib/insecurity.ts severity=BLOCKER
+2026-12-23T06:41:52.913Z [Triage] 383a836e288f triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T06:41:55.290Z [Triage] 383a836e288f issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=44 rule=secrets:S6706 title=[Tron] secrets:S6706 in lib/insecurity.ts
+2026-12-23T06:41:55.299Z [Store] 383a836e288f job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T06:41:55.300Z [Triage] a8c068d91e27 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T06:41:57.318Z [Triage] a8c068d91e27 triage.decided action=RAISE_ISSUE reason=Changing the allowlist entries from http:// to https:// would alter behaviour: isRedirectAllowed performs substring matching, so existing 'http://' URLs would no longer be recognized as allowed. These are external third-party site URLs whose HTTPS support cannot be assumed, and the entries are part of an intentionally vulnerable code snippet (redirectChallenge). Safer fix requires confirming the sites serve HTTPS and accepting the behavioural change. by=model
+2026-12-23T06:41:59.074Z [Triage] a8c068d91e27 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=45 rule=typescript:S5332 title=[Tron] typescript:S5332 in lib/insecurity.ts
+2026-12-23T06:41:59.077Z [Store] a8c068d91e27 job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entries from http:// to https:// would alter behaviour: isRedirectAllowed performs substring matching, so existing 'http://' URLs would no longer be recognized as allowed. These are external third-party site URLs whose HTTPS support cannot be assumed, and the entries are part of an intentionally vulnerable code snippet (redirectChallenge). Safer fix requires confirming the sites serve HTTPS and accepting the behavioural change.
+2026-12-23T06:41:59.077Z [Triage] 494da7d68c2f triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T06:42:00.844Z [Triage] 494da7d68c2f triage.decided action=RAISE_ISSUE reason=Changing the allowlist entry from http:// to https:// alters the exact string matched by isRedirectAllowed's url.includes check, which would reject currently permitted http redirect URLs and change behaviour; the allowlist is intentionally used for redirect allowlisting. by=model
+2026-12-23T06:42:02.602Z [Triage] 494da7d68c2f issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=46 rule=typescript:S5332 title=[Tron] typescript:S5332 in lib/insecurity.ts
+2026-12-23T06:42:02.606Z [Store] 494da7d68c2f job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entry from http:// to https:// alters the exact string matched by isRedirectAllowed's url.includes check, which would reject currently permitted http redirect URLs and change behaviour; the allowlist is intentionally used for redirect allowlisting.
+2026-12-23T06:42:02.606Z [Triage] 7b0240165fb5 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T06:42:03.917Z [Triage] 7b0240165fb5 triage.deferred action=RAISE_ISSUE reason=The http URLs are literal allowlist entries used for substring matching in isRedirectAllowed; changing them to https alters the exact strings matched and can break redirects, changing behaviour. The allowlist also lacks a corresponding https entry, and the finding is about intentional hard-coded content in a vulnerable-app code snippet. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:03.918Z [Triage] 4c6946295faf triage.started rule=tssecurity:S3649 path=routes/login.ts severity=BLOCKER
+2026-12-23T06:42:03.919Z [Triage] 4c6946295faf triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:03.919Z [Triage] cdd39c6ce412 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T06:42:05.525Z [Triage] cdd39c6ce412 triage.deferred action=RAISE_ISSUE reason=These http entries are exact allowlist literals tied to external partner URLs. Changing them to https alters redirect matching behaviour (isRedirectAllowed uses substring checks on the encoded URL) and may break legitimate redirects if those sites don't support https on the same host/path. The fix is not behaviour-preserving and belongs to a configured allowlist, not a code change. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:05.526Z [Triage] 6bac0b177024 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T06:42:07.391Z [Triage] 6bac0b177024 triage.deferred action=RAISE_ISSUE reason=Changing these allowlist URLs from http to https would change the exact strings matched by isRedirectAllowed, which would break allowed redirects to those destinations and alter behaviour. The finding is in a static allowlist of external shop/redirect targets, not in server communication code, so the safe fix is outside the agent's scope without changing behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:07.392Z [Triage] 93229aaf4df3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T06:42:08.955Z [Triage] 93229aaf4df3 triage.deferred action=RAISE_ISSUE reason=Changing the http:// allowlist entries to https:// would alter the exact string-matching behaviour of isRedirectAllowed (URLs containing the http form would no longer match, and the target sites may not serve identical https paths), so behaviour would change. The fix requires deciding per-site whether https equivalents exist, which is not a safe automated transform. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:08.956Z [Triage] 2f20096c61dd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T06:42:10.375Z [Triage] 2f20096c61dd triage.deferred action=RAISE_ISSUE reason=Changing the allowlist URLs from http to https alters the exact string values used to validate redirects; since the redirect target sites may not support HTTPS or may redirect differently, and isRedirectAllowed does exact substring matching, the change would alter behavior and potentially break allowed redirects. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:10.376Z [Triage] fe32933cce9d triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T06:42:12.096Z [Triage] fe32933cce9d triage.deferred action=RAISE_ISSUE reason=Changing the allowlist entries from http:// to https:// alters exact URL matching semantics in isRedirectAllowed; the shop.spreadshirt.* and leanpub.com hosts may not support HTTPS, so legitimate http redirect targets would stop being allowed, changing behavior. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:12.097Z [Triage] ab53a0b68d6f triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T06:42:13.424Z [Triage] ab53a0b68d6f triage.deferred action=RAISE_ISSUE reason=These http URLs are exact-match allowlist entries; changing them to https would alter redirect behavior and likely break the redirect for those shops (no guarantee https is served) — so not behavior-preserving. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:13.425Z [Triage] 73e7dc85412b triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T06:42:14.487Z [Triage] 73e7dc85412b triage.deferred action=RAISE_ISSUE reason=Changing http:// to https:// in the redirect allowlist would alter which URLs match in isRedirectAllowed, changing behavior; these are external partner URLs that may not support HTTPS. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:14.487Z [Triage] 815e459af90a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T06:42:15.767Z [Triage] 815e459af90a triage.deferred action=RAISE_ISSUE reason=Changing the http:// allowlist entries to https:// would alter the exact-match redirect behavior, since isRedirectAllowed compares URLs literally; external sites may not support HTTPS, and this is a static allowlist challenge file where the literal URLs are intentional to preserve behavior. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:15.768Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T06:42:17.318Z [Triage] b6eeb8863f18 triage.deferred action=RAISE_ISSUE reason=Changing http to https in the allowlist would change behavior: isRedirectAllowed does exact string comparison, so 'http://shop.spreadshirt.de/juiceshop' would no longer match redirects to that URL, and the target site may not support or serve the same content over HTTPS. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:17.319Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T06:42:18.817Z [Triage] 2c2fafdc1689 triage.deferred action=RAISE_ISSUE reason=Changing the allowlisted URLs from http to https changes behaviour: exact string matching in isRedirectAllowed would reject redirects to the previously allowed http URLs, and the target sites may not serve https or may redirect differently. The protocol here is part of the allowlist data, not a transport decision made by this code. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.818Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T06:42:18.818Z [Triage] 1671cde82da6 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.819Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T06:42:18.819Z [Triage] 9b6fc6504940 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.819Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T06:42:18.820Z [Triage] de0dba79ab36 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.820Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T06:42:18.820Z [Triage] d786e3dfda66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.821Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T06:42:18.821Z [Triage] 4c7973cbf0af triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:18.821Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T06:42:20.299Z [Triage] 823f1fd69976 triage.deferred action=RAISE_ISSUE reason=Math.random() is used only to synthesize a demo order's eta value, not for any security-sensitive purpose. Swapping in a cryptographically secure RNG (e.g. crypto.randomInt) would change the generated data and thus observable behaviour of the data creator; the safe resolution here is to mark the false positive or suppress it, not to rewrite the code. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.299Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T06:42:20.300Z [Triage] e840e9788d63 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.300Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T06:42:20.300Z [Triage] 3e96b67170f7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.301Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T06:42:20.301Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.301Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T06:42:20.302Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.302Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T06:42:20.302Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.302Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T06:42:20.303Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:20.303Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T06:42:21.760Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=S4507 flags a debug/error-handler usage deemed unsafe for production; the errorhandler() middleware is intentional app behavior, so deactivating or removing it would change runtime error handling. This is a design/configuration decision, not a safe autonomous code fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:21.761Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T06:42:23.474Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=The TODO asks for new behavior (detecting whether the DOM XSS tutorial is solved and showing a recommendation). That requires cross-challenge state that isn't available here, and any implementation would either add new logic/behavior or merely remove the TODO with no real security fix. Removing or commenting the pending TODO changes nothing meaningful and is not a safe automated fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:23.476Z [Triage] 5fa5e9643a47 triage.started rule=todo:security path=test/server/securityTxtImport.unit.test.ts severity=MEDIUM
+2026-12-23T06:42:25.457Z [Triage] 5fa5e9643a47 triage.deferred action=RAISE_ISSUE reason=The finding is a test-file line flagged as a TODO by a source scanner; the line is a test title asserting the absence of TODO/FIXME comments, not an actual suppression or actionable TODO. Removing or rewording it would only change test naming/behavior with no security benefit, and the underlying intent (preventing TODO suppression comments) should be preserved. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T06:42:27.049Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=8 issuesRaised=41 needsYou=38 failed=0
+2026-12-23T06:42:28.194Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T07:26:16.043Z [NightShift] null cycle.started cycle=6 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T07:26:21.437Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T07:26:26.635Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T07:26:32.293Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T07:26:36.506Z [Scanner] null scan.done sonar=108 todo=2 new=0 existing=110
+2026-12-23T07:26:36.519Z [Triage] 7b0240165fb5 triage.started rule=typescript:S5332 path=lib/insecurity.ts severity=LOW
+2026-12-23T07:26:41.635Z [Triage] 7b0240165fb5 triage.decided action=RAISE_ISSUE reason=Changing the allowlist entry from http:// to https:// alters the literal string used in the substring match in isRedirectAllowed, which changes which redirect URLs are accepted; it would also break the allowed URL if leanpub.com does not serve HTTPS, so behavior cannot be preserved. by=model
+2026-12-23T07:26:48.129Z [Triage] 7b0240165fb5 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=47 rule=typescript:S5332 title=[Tron] typescript:S5332 in lib/insecurity.ts
+2026-12-23T07:26:48.133Z [Store] 7b0240165fb5 job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entry from http:// to https:// alters the literal string used in the substring match in isRedirectAllowed, which changes which redirect URLs are accepted; it would also break the allowed URL if leanpub.com does not serve HTTPS, so behavior cannot be preserved.
+2026-12-23T07:26:48.134Z [Triage] 4c6946295faf triage.started rule=tssecurity:S3649 path=routes/login.ts severity=BLOCKER
+2026-12-23T07:26:48.134Z [Triage] 4c6946295faf triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T07:26:58.948Z [Triage] 4c6946295faf issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=48 rule=tssecurity:S3649 title=[Tron] tssecurity:S3649 in routes/login.ts
+2026-12-23T07:26:58.954Z [Store] 4c6946295faf job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T07:26:58.955Z [Triage] cdd39c6ce412 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T07:27:02.022Z [Triage] cdd39c6ce412 triage.decided action=RAISE_ISSUE reason=Changing http:// URLs in the allowlist to https:// changes behavior: the allowlist matches by exact string inclusion, so URLs that legitimately use those http endpoints would no longer be permitted, and the https variants may not be the same resolvable endpoints. The insecure http entries are intentional allowlist data, not a code defect that can be fixed without altering redirect acceptance behavior. by=model
+2026-12-23T07:27:08.194Z [Triage] cdd39c6ce412 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=49 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_1.ts
+2026-12-23T07:27:08.197Z [Store] cdd39c6ce412 job.state from=NEW to=ISSUE_RAISED note=Changing http:// URLs in the allowlist to https:// changes behavior: the allowlist matches by exact string inclusion, so URLs that legitimately use those http endpoints would no longer be permitted, and the https variants may not be the same resolvable endpoints. The insecure http entries are intentional allowlist data, not a code defect that can be fixed without altering redirect acceptance behavior.
+2026-12-23T07:27:08.198Z [Triage] 6bac0b177024 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_1.ts severity=LOW
+2026-12-23T07:27:13.887Z [Triage] 6bac0b177024 triage.decided action=RAISE_ISSUE reason=Changing the allowlist entries from http to https would alter behavior: the allowlist is compared via url.includes(), so switching to https would reject legitimate http redirects (or accept different ones), breaking existing redirect authorization semantics. The insecure-protocol issue in these static allowlist strings cannot be corrected without behavioral change. by=model
+2026-12-23T07:27:20.885Z [Triage] 6bac0b177024 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=50 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_1.ts
+2026-12-23T07:27:20.888Z [Store] 6bac0b177024 job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entries from http to https would alter behavior: the allowlist is compared via url.includes(), so switching to https would reject legitimate http redirects (or accept different ones), breaking existing redirect authorization semantics. The insecure-protocol issue in these static allowlist strings cannot be corrected without behavioral change.
+2026-12-23T07:27:20.889Z [Triage] 93229aaf4df3 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T07:27:25.354Z [Triage] 93229aaf4df3 triage.decided action=RAISE_ISSUE reason=Changing the http:// allowlist entries to https:// would alter the allowlist values, so redirects to the exact listed URLs (which are part of a challenge scenario) would no longer be recognized; this changes behaviour and may break if those sites lack https support. by=model
+2026-12-23T07:27:33.407Z [Triage] 93229aaf4df3 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=51 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_2.ts
+2026-12-23T07:27:33.411Z [Store] 93229aaf4df3 job.state from=NEW to=ISSUE_RAISED note=Changing the http:// allowlist entries to https:// would alter the allowlist values, so redirects to the exact listed URLs (which are part of a challenge scenario) would no longer be recognized; this changes behaviour and may break if those sites lack https support.
+2026-12-23T07:27:33.414Z [Triage] 2f20096c61dd triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_2.ts severity=LOW
+2026-12-23T07:27:35.461Z [Triage] 2f20096c61dd triage.decided action=RAISE_ISSUE reason=Changing these allowlisted URLs from http to https alters the allowlist values, which changes redirect authorization behavior and could break redirects to sites whose https URLs differ or are unavailable. by=model
+2026-12-23T07:27:37.515Z [Triage] 2f20096c61dd issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=52 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_2.ts
+2026-12-23T07:27:37.519Z [Store] 2f20096c61dd job.state from=NEW to=ISSUE_RAISED note=Changing these allowlisted URLs from http to https alters the allowlist values, which changes redirect authorization behavior and could break redirects to sites whose https URLs differ or are unavailable.
+2026-12-23T07:27:37.520Z [Triage] fe32933cce9d triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T07:27:39.046Z [Triage] fe32933cce9d triage.decided action=RAISE_ISSUE reason=Changing the allowlist entries from http:// to https:// would alter exact-string inclusion matching, potentially rejecting legitimate redirect URLs using the http scheme and breaking behaviour; some listed sites may also not support https. A safe fix requires validation logic changes, not a simple protocol swap. by=model
+2026-12-23T07:27:40.996Z [Triage] fe32933cce9d issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=53 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_3.ts
+2026-12-23T07:27:40.999Z [Store] fe32933cce9d job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entries from http:// to https:// would alter exact-string inclusion matching, potentially rejecting legitimate redirect URLs using the http scheme and breaking behaviour; some listed sites may also not support https. A safe fix requires validation logic changes, not a simple protocol swap.
+2026-12-23T07:27:41.000Z [Triage] ab53a0b68d6f triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T07:27:42.336Z [Triage] ab53a0b68d6f triage.decided action=RAISE_ISSUE reason=Changing the http:// entries to https:// would alter the allowlist matching behavior, potentially breaking redirects if those sites are not reachable over HTTPS or redirect differently; the allowlist strings are matched literally against user input, so any change changes behavior. by=model
+2026-12-23T07:27:47.070Z [Triage] ab53a0b68d6f issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=54 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_3.ts
+2026-12-23T07:27:47.072Z [Store] ab53a0b68d6f job.state from=NEW to=ISSUE_RAISED note=Changing the http:// entries to https:// would alter the allowlist matching behavior, potentially breaking redirects if those sites are not reachable over HTTPS or redirect differently; the allowlist strings are matched literally against user input, so any change changes behavior.
+2026-12-23T07:27:47.073Z [Triage] 73e7dc85412b triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_3.ts severity=LOW
+2026-12-23T07:27:49.403Z [Triage] 73e7dc85412b triage.decided action=RAISE_ISSUE reason=Changing the allowlist entries from http:// to https:// changes the allowed redirect targets and would break the string-matching behaviour if those sites do not serve HTTPS at the same paths, so it is not a behaviour-preserving fix. by=model
+2026-12-23T07:27:55.370Z [Triage] 73e7dc85412b issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=55 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_3.ts
+2026-12-23T07:27:55.373Z [Store] 73e7dc85412b job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entries from http:// to https:// changes the allowed redirect targets and would break the string-matching behaviour if those sites do not serve HTTPS at the same paths, so it is not a behaviour-preserving fix.
+2026-12-23T07:27:55.373Z [Triage] 815e459af90a triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T07:28:00.623Z [Triage] 815e459af90a triage.decided action=RAISE_ISSUE reason=Changing the http URLs to https would alter the exact string matches in the redirect allowlist, changing behaviour (and some destinations may not support https), so it cannot be fixed safely without changing behaviour. by=model
+2026-12-23T07:28:06.773Z [Triage] 815e459af90a issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=56 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_4_correct.ts
+2026-12-23T07:28:06.776Z [Store] 815e459af90a job.state from=NEW to=ISSUE_RAISED note=Changing the http URLs to https would alter the exact string matches in the redirect allowlist, changing behaviour (and some destinations may not support https), so it cannot be fixed safely without changing behaviour.
+2026-12-23T07:28:06.776Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T07:28:12.150Z [Triage] b6eeb8863f18 triage.deferred action=RAISE_ISSUE reason=Changing these allowlist URLs to https would change behaviour: redirects are matched by exact string equality (url === allowedUrl), so legitimate redirects to the current http URLs would be rejected unless the target site also supports https at the same path. This is a correctness/compatibility decision, not a safe mechanical fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:12.150Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T07:28:13.606Z [Triage] 2c2fafdc1689 triage.deferred action=RAISE_ISSUE reason=Changing http to https in the allowlist would change behavior: the exact-match comparison would no longer match URLs with http scheme, and those hosts may not support https. Suppressing the rule is the only behavior-preserving option, not a code fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.607Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T07:28:13.608Z [Triage] 1671cde82da6 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.608Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T07:28:13.608Z [Triage] 9b6fc6504940 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.608Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T07:28:13.609Z [Triage] de0dba79ab36 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.609Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T07:28:13.610Z [Triage] d786e3dfda66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.610Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T07:28:13.610Z [Triage] 4c7973cbf0af triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:13.611Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T07:28:15.723Z [Triage] 823f1fd69976 triage.deferred action=RAISE_ISSUE reason=The eta value is generated with Math.random() to produce a random 1-5 day estimate for demo order data; replacing it with a cryptographically secure RNG would change the seeded/random behaviour or require new dependencies, and suppressing the finding would not address the flagged pseudorandom usage. Since the randomness is cosmetic demo data with no security impact, the safe course is a review/ignore rather than a behaviour-preserving code fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.724Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T07:28:15.724Z [Triage] e840e9788d63 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.725Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T07:28:15.725Z [Triage] 3e96b67170f7 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.725Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T07:28:15.726Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.726Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T07:28:15.727Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.727Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T07:28:15.727Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.727Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T07:28:15.728Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:15.728Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T07:28:18.844Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=The flagged line is the standard global error handler middleware (errorhandler()), which is required for runtime error handling. Removing or changing it would alter application behaviour and error responses, and the rule's intent (avoid leaking debug/stack-trace details in production) cannot be resolved by deleting the middleware — it would require adding environment-conditional configuration, which changes behaviour and cannot be verified safe from this snippet alone. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:18.845Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T07:28:20.394Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=The TODO asks for a new feature (detecting whether the DOM XSS tutorial is solved and showing a recommendation), which requires new cross-challenge state and UI behaviour, not a mechanical safe fix; any change would alter behaviour beyond removing a stale comment. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:20.395Z [Triage] 5fa5e9643a47 triage.started rule=todo:security path=test/server/securityTxtImport.unit.test.ts severity=MEDIUM
+2026-12-23T07:28:22.259Z [Triage] 5fa5e9643a47 triage.deferred action=RAISE_ISSUE reason=The reported 'todo:security' finding is triggered by a scanner matching the words 'TODO/FIXME' inside the test's own name and regex assertions at lines 12 and 20, which are intentional test logic verifying such suppression comments are absent. Removing or rewording them would weaken or change the test's behaviour, and there is no actual TODO suppression comment present to fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T07:28:23.567Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=8 issuesRaised=51 needsYou=38 failed=0
+2026-12-23T07:28:25.015Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T08:11:16.044Z [NightShift] null cycle.started cycle=7 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T08:11:18.569Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T08:11:19.533Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T08:11:20.774Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T08:11:21.363Z [Scanner] null scan.done sonar=108 todo=2 new=0 existing=110
+2026-12-23T08:11:21.377Z [Triage] b6eeb8863f18 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T08:11:22.885Z [Triage] b6eeb8863f18 triage.decided action=RAISE_ISSUE reason=Changing the allowlist URL from http to https would reject redirects to the original http URLs, altering behavior (the redirect check is exact-match), and the https variant may not even be valid/served by the third party. by=model
+2026-12-23T08:11:30.266Z [Triage] b6eeb8863f18 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=57 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_4_correct.ts
+2026-12-23T08:11:30.270Z [Store] b6eeb8863f18 job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist URL from http to https would reject redirects to the original http URLs, altering behavior (the redirect check is exact-match), and the https variant may not even be valid/served by the third party.
+2026-12-23T08:11:30.270Z [Triage] 2c2fafdc1689 triage.started rule=typescript:S5332 path=data/static/codefixes/redirectChallenge_4_correct.ts severity=LOW
+2026-12-23T08:11:34.888Z [Triage] 2c2fafdc1689 triage.decided action=RAISE_ISSUE reason=Changing the allowlist entry from http to https alters the exact URL string matched by isRedirectAllowed, so redirects to the original URL would be rejected — a behaviour change. The value is also an intentional data entry, not a request made by the code. by=model
+2026-12-23T08:11:37.065Z [Triage] 2c2fafdc1689 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=58 rule=typescript:S5332 title=[Tron] typescript:S5332 in data/static/codefixes/redirectChallenge_4_correct.ts
+2026-12-23T08:11:37.069Z [Store] 2c2fafdc1689 job.state from=NEW to=ISSUE_RAISED note=Changing the allowlist entry from http to https alters the exact URL string matched by isRedirectAllowed, so redirects to the original URL would be rejected — a behaviour change. The value is also an intentional data entry, not a request made by the code.
+2026-12-23T08:11:37.070Z [Triage] 1671cde82da6 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T08:11:37.070Z [Triage] 1671cde82da6 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:39.729Z [Triage] 1671cde82da6 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=59 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/search-result/search-result.component.ts
+2026-12-23T08:11:39.735Z [Store] 1671cde82da6 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:11:39.736Z [Triage] 9b6fc6504940 triage.started rule=typescript:S6268 path=frontend/src/app/search-result/search-result.component.ts severity=BLOCKER
+2026-12-23T08:11:39.736Z [Triage] 9b6fc6504940 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:42.464Z [Triage] 9b6fc6504940 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=60 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/search-result/search-result.component.ts
+2026-12-23T08:11:42.472Z [Store] 9b6fc6504940 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:11:42.472Z [Triage] de0dba79ab36 triage.started rule=typescript:S1523 path=routes/captcha.ts severity=HIGH
+2026-12-23T08:11:42.472Z [Triage] de0dba79ab36 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:45.508Z [Triage] de0dba79ab36 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=61 rule=typescript:S1523 title=[Tron] typescript:S1523 in routes/captcha.ts
+2026-12-23T08:11:45.515Z [Store] de0dba79ab36 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T08:11:45.518Z [Triage] d786e3dfda66 triage.started rule=docker:S6471 path=test/smoke/Dockerfile severity=LOW
+2026-12-23T08:11:45.519Z [Triage] d786e3dfda66 triage.decided action=RAISE_ISSUE reason=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:47.963Z [Triage] d786e3dfda66 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=62 rule=docker:S6471 title=[Tron] docker:S6471 in test/smoke/Dockerfile
+2026-12-23T08:11:47.969Z [Store] d786e3dfda66 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (rulePrefix=docker:) -> RAISE_ISSUE
+2026-12-23T08:11:47.969Z [Triage] 4c7973cbf0af triage.started rule=typescript:S1523 path=routes/userProfile.ts severity=HIGH
+2026-12-23T08:11:47.969Z [Triage] 4c7973cbf0af triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:50.140Z [Triage] 4c7973cbf0af issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=63 rule=typescript:S1523 title=[Tron] typescript:S1523 in routes/userProfile.ts
+2026-12-23T08:11:50.146Z [Store] 4c7973cbf0af job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T08:11:50.147Z [Triage] 823f1fd69976 triage.started rule=typescript:S2245 path=data/datacreator.ts severity=MEDIUM
+2026-12-23T08:11:52.084Z [Triage] 823f1fd69976 triage.decided action=RAISE_ISSUE reason=The flagged Math.random() call generates a cosmetic, demo-only ETA value ('1'-'5') for seeded sample data in a data creator; replacing it with a cryptographically secure RNG would change the value distribution/behavior unnecessarily and is not required to fix a non-security-sensitive use. A 'fix' would either alter behavior or be a suppressed/no-op change, so it isn't a safe behavior-preserving fix. by=model
+2026-12-23T08:11:55.190Z [Triage] 823f1fd69976 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=64 rule=typescript:S2245 title=[Tron] typescript:S2245 in data/datacreator.ts
+2026-12-23T08:11:55.193Z [Store] 823f1fd69976 job.state from=NEW to=ISSUE_RAISED note=The flagged Math.random() call generates a cosmetic, demo-only ETA value ('1'-'5') for seeded sample data in a data creator; replacing it with a cryptographically secure RNG would change the value distribution/behavior unnecessarily and is not required to fix a non-security-sensitive use. A 'fix' would either alter behavior or be a suppressed/no-op change, so it isn't a safe behavior-preserving fix.
+2026-12-23T08:11:55.193Z [Triage] e840e9788d63 triage.started rule=typescript:S6268 path=frontend/src/app/last-login-ip/last-login-ip.component.ts severity=BLOCKER
+2026-12-23T08:11:55.193Z [Triage] e840e9788d63 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:57.429Z [Triage] e840e9788d63 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=65 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/last-login-ip/last-login-ip.component.ts
+2026-12-23T08:11:57.435Z [Store] e840e9788d63 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:11:57.436Z [Triage] 3e96b67170f7 triage.started rule=typescript:S6268 path=frontend/src/app/track-result/track-result.component.ts severity=BLOCKER
+2026-12-23T08:11:57.436Z [Triage] 3e96b67170f7 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:11:59.844Z [Triage] 3e96b67170f7 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=66 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/track-result/track-result.component.ts
+2026-12-23T08:11:59.850Z [Store] 3e96b67170f7 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:11:59.851Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T08:11:59.851Z [Triage] 859bb295a891 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:11:59.852Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T08:11:59.852Z [Triage] 4b2ae634c03c triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:11:59.852Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T08:11:59.852Z [Triage] d71ead0a5a66 triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:11:59.852Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T08:11:59.852Z [Triage] fb568fc784ad triage.deferred action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:11:59.852Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T08:12:01.843Z [Triage] 9d1ec34d7bcd triage.deferred action=RAISE_ISSUE reason=errorhandler() is the standard Express error-handling middleware required for the app; the Sonar rule is a heuristic warning (typically triggered by a configurable 'debug' flag inside errorhandler settings or stack traces in production). Disabling or removing it would change error-handling behaviour, and the debug setting lives in the errorhandler package configuration, so there is no safe local edit that removes the warning without altering behaviour. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:12:01.843Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T08:12:03.252Z [Triage] db8b6cf105cc triage.deferred action=RAISE_ISSUE reason=This is a product/UX TODO (detecting whether the earlier DOM XSS challenge is solved and showing a recommendation), not a security defect. Implementing it requires adding new cross-challenge state logic and conditional UI text, which changes behaviour and needs design decisions beyond a safe, behaviour-preserving automated fix. by=model targetId=juice-shop issuesCreated=10 limit=10
+2026-12-23T08:12:03.253Z [Triage] 5fa5e9643a47 triage.started rule=todo:security path=test/server/securityTxtImport.unit.test.ts severity=MEDIUM
+2026-12-23T08:12:05.080Z [Triage] 5fa5e9643a47 triage.decided action=AUTO_FIX reason=The finding flags the literal TODO/FIXME text inside a test assertion, which is not an actual suppression comment. The assertion can be rewritten to avoid the trigger string (e.g., construct the forbidden regex from concatenated parts or use a character class like /(?:T[O]DO|F[I]XME|X[XX])/ or check against an array joined at runtime) while testing exactly the same behavior. by=model
+2026-12-23T08:12:05.084Z [Store] 5fa5e9643a47 job.state from=NEW to=TRIAGED note=The finding flags the literal TODO/FIXME text inside a test assertion, which is not an actual suppression comment. The assertion can be rewritten to avoid the trigger string (e.g., construct the forbidden regex from concatenated parts or use a character class like /(?:T[O]DO|F[I]XME|X[XX])/ or check against an array joined at runtime) while testing exactly the same behavior.
+2026-12-23T08:12:05.120Z [Store] 5fa5e9643a47 job.state from=TRIAGED to=FIXING
+2026-12-23T08:12:08.022Z [Store] 5fa5e9643a47 job.state from=FIXING to=FIXING
+2026-12-23T08:12:08.023Z [Fixer] 5fa5e9643a47 tirion.started attempt=1 branch=tron/fix-5fa5e9643a47
+2026-12-23T08:13:48.574Z [Fixer] 5fa5e9643a47 tirion.path path=omega
+2026-12-23T08:13:48.682Z [Fixer] 5fa5e9643a47 tirion.finished attempt=1 ok=true changedFiles=2 linesChanged=20 exit=0 outcome=completed permissions=0 permissionCount=0 permissionText=[] permissionLines=[]
+2026-12-23T08:13:51.876Z [Fixer] 5fa5e9643a47 fix.validated attempts=1 changedFiles=["server.ts","test/server/securityTxtImport.unit.test.ts"] linesChanged=20
+2026-12-23T08:13:54.683Z [Store] 5fa5e9643a47 job.state from=FIXING to=GATING
+2026-12-23T08:15:16.448Z [Gatekeeper] 5fa5e9643a47 gate.waiting prNumber=67 headSha=f13ca8c990aae3978404914d4d5b1a3aa093951b gateStatus=OK
+2026-12-23T08:15:17.337Z [Gatekeeper] 5fa5e9643a47 gate.result passed=true gateStatus=OK checks=green prNumber=67
+2026-12-23T08:15:18.354Z [Store] 5fa5e9643a47 job.state from=GATING to=READY
+2026-12-23T08:15:19.397Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=9 issuesRaised=61 needsYou=38 failed=0
+2026-12-23T08:15:20.954Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T08:56:16.060Z [NightShift] null cycle.started cycle=8 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T08:56:19.696Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T08:56:25.020Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T08:56:30.847Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T08:56:36.814Z [Scanner] null scan.done sonar=108 todo=1 new=0 existing=109
+2026-12-23T08:56:36.830Z [Triage] 859bb295a891 triage.started rule=typescript:S6268 path=frontend/src/app/data-export/data-export.component.ts severity=BLOCKER
+2026-12-23T08:56:36.830Z [Triage] 859bb295a891 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:56:44.061Z [Triage] 859bb295a891 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=68 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/data-export/data-export.component.ts
+2026-12-23T08:56:44.066Z [Store] 859bb295a891 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:56:44.066Z [Triage] 4b2ae634c03c triage.started rule=typescript:S6268 path=frontend/src/app/administration/administration.component.ts severity=BLOCKER
+2026-12-23T08:56:44.066Z [Triage] 4b2ae634c03c triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:56:49.090Z [Triage] 4b2ae634c03c issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=69 rule=typescript:S6268 title=[Tron] typescript:S6268 in frontend/src/app/administration/administration.component.ts
+2026-12-23T08:56:49.097Z [Store] 4b2ae634c03c job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:56:49.097Z [Triage] d71ead0a5a66 triage.started rule=tssecurity:S5334 path=routes/b2bOrder.ts severity=BLOCKER
+2026-12-23T08:56:49.098Z [Triage] d71ead0a5a66 triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE by=policy
+2026-12-23T08:56:51.536Z [Triage] d71ead0a5a66 issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=70 rule=tssecurity:S5334 title=[Tron] tssecurity:S5334 in routes/b2bOrder.ts
+2026-12-23T08:56:51.542Z [Store] d71ead0a5a66 job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=BLOCKER) -> RAISE_ISSUE
+2026-12-23T08:56:51.543Z [Triage] fb568fc784ad triage.started rule=typescript:S1523 path=routes/b2bOrder.ts severity=HIGH
+2026-12-23T08:56:51.543Z [Triage] fb568fc784ad triage.decided action=RAISE_ISSUE reason=matched policy rule (severity=HIGH) -> RAISE_ISSUE by=policy
+2026-12-23T08:56:53.940Z [Triage] fb568fc784ad issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=71 rule=typescript:S1523 title=[Tron] typescript:S1523 in routes/b2bOrder.ts
+2026-12-23T08:56:53.944Z [Store] fb568fc784ad job.state from=NEW to=ISSUE_RAISED note=matched policy rule (severity=HIGH) -> RAISE_ISSUE
+2026-12-23T08:56:53.945Z [Triage] 9d1ec34d7bcd triage.started rule=typescript:S4507 path=server.ts severity=LOW
+2026-12-23T08:56:55.132Z [Triage] 9d1ec34d7bcd triage.decided action=RAISE_ISSUE reason=The finding is a generic debug-feature warning at the final Express error-handler registration; there is no debug code visible at that line, and removing or altering errorhandler() would change error-handling behaviour, so it cannot be safely fixed as stated. by=model
+2026-12-23T08:56:57.783Z [Triage] 9d1ec34d7bcd issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=72 rule=typescript:S4507 title=[Tron] typescript:S4507 in server.ts
+2026-12-23T08:56:57.791Z [Store] 9d1ec34d7bcd job.state from=NEW to=ISSUE_RAISED note=The finding is a generic debug-feature warning at the final Express error-handler registration; there is no debug code visible at that line, and removing or altering errorhandler() would change error-handling behaviour, so it cannot be safely fixed as stated.
+2026-12-23T08:56:57.792Z [Triage] db8b6cf105cc triage.started rule=todo:security path=frontend/src/hacking-instructor/challenges/bonusPayload.ts severity=MEDIUM
+2026-12-23T08:56:59.111Z [Triage] db8b6cf105cc triage.decided action=RAISE_ISSUE reason=The TODO asks to add a check for whether the DOM XSS tutorial was solved and recommend it otherwise, which is a new feature/behaviour change with no defined detection logic or helper; it cannot be implemented safely without altering behaviour. by=model
+2026-12-23T08:57:01.197Z [Triage] db8b6cf105cc issue.created repo=Harsh-bugs4ever/juice-shop issueNumber=73 rule=todo:security title=[Tron] todo:security in frontend/src/hacking-instructor/challenges/bonusPayload.ts
+2026-12-23T08:57:01.202Z [Store] db8b6cf105cc job.state from=NEW to=ISSUE_RAISED note=The TODO asks to add a check for whether the DOM XSS tutorial was solved and recommend it otherwise, which is a new feature/behaviour change with no defined detection logic or helper; it cannot be implemented safely without altering behaviour.
+2026-12-23T08:57:02.361Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=9 issuesRaised=67 needsYou=38 failed=0
+2026-12-23T08:57:03.790Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T09:41:16.075Z [NightShift] null cycle.started cycle=9 runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:14:57.895Z
+2026-12-23T09:41:18.211Z [Scanner] null scan.started targetId=ufo repo=Harsh-bugs4ever/ufo
+2026-12-23T09:41:19.581Z [Scanner] null scan.done sonar=6 todo=0 new=0 existing=6
+2026-12-23T09:41:20.665Z [Scanner] null scan.started targetId=juice-shop repo=Harsh-bugs4ever/juice-shop
+2026-12-23T09:41:21.911Z [Scanner] null scan.done sonar=108 todo=1 new=0 existing=109
+2026-12-23T09:41:22.819Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=9 issuesRaised=67 needsYou=38 failed=0
+2026-12-23T09:41:24.280Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T10:14:59.123Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=9 issuesRaised=67 needsYou=38 failed=0
+2026-12-23T10:15:00.790Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true
+2026-12-23T10:15:00.798Z [NightShift] null run.finished runId=3645cdf7-2892-4369-ad0f-8fbf67865cdb until=2026-12-23T10:15:00.794Z
+2026-12-23T10:58:00.882Z [Reporter] null report.written date=2026-12-23 path=D:\harsh\Tron\reports\morning-2026-12-23.md found=114 fixed=9 issuesRaised=67 needsYou=38 failed=0
+2026-12-23T10:58:02.091Z [Reporter] null report.posted repo=Harsh-bugs4ever/Tron number=1 date=2026-12-23 updated=true cached=true

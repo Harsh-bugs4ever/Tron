@@ -10,6 +10,7 @@ import {
   loadPolicy as defaultLoadPolicy,
 } from "../agents/guardrails.js";
 import {
+  fetchReadyPrStates as defaultFetchReadyPrStates,
   postReport as defaultPostReport,
   writeReport as defaultWriteReport,
   type ReportLogLine,
@@ -74,6 +75,7 @@ export interface NightShiftOptions {
   runJob?: typeof defaultRunJob;
   writeReport?: typeof defaultWriteReport;
   postReport?: typeof defaultPostReport;
+  fetchReadyPrStates?: typeof defaultFetchReadyPrStates;
   ensureWorkspace?: typeof defaultEnsureWorkspace;
   resetWorkspace?: typeof resetToDefault;
   loadProfile?: typeof defaultLoadProfile;
@@ -171,6 +173,7 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
   const runJobFn = opts.runJob ?? defaultRunJob;
   const writeReportFn = opts.writeReport ?? defaultWriteReport;
   const postReportFn = opts.postReport ?? defaultPostReport;
+  const fetchReadyPrStatesFn = opts.fetchReadyPrStates ?? defaultFetchReadyPrStates;
   const ensureWorkspaceFn = opts.ensureWorkspace ?? defaultEnsureWorkspace;
   const resetWorkspaceFn = opts.resetWorkspace ?? resetToDefault;
   const loadProfileFn = opts.loadProfile ?? defaultLoadProfile;
@@ -238,12 +241,22 @@ export async function runNightShift(opts: NightShiftOptions): Promise<NightShift
             ? await opts.readLogLines(root)
             : readNightLogLines(root);
         const state = store.load();
+        let prStates: Record<number, { state: string; merged: boolean }> | undefined;
+        try {
+          prStates = await fetchReadyPrStatesFn(state, github, { targets: config.targets });
+        } catch (error) {
+          log("NightShift", null, "error", {
+            phase: "report",
+            message: errorMessage(error),
+          });
+        }
         const written = await writeReportFn(state, logLines, {
           dir: root,
           targets: config.targets,
           log,
           model: config.model,
           now: now(),
+          ...(prStates !== undefined ? { prStates } : {}),
         });
         await postReportFn(
           { date: written.date, content: written.content },

@@ -8,7 +8,7 @@ Scanners find the problem and leave. Tron stays until the SonarQube quality gate
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=Harsh-bugs4ever_Tron&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Harsh-bugs4ever_Tron)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Harsh-bugs4ever_Tron&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Harsh-bugs4ever_Tron)
 
-> **Night-run results:** <!-- FILL IN: duration, findings, fixed and gated, issues raised, restarts survived, link to the Morning Report issue -->
+> **The 6-hour run** (Dec 23, 09:44 → 15:45 IST, 9 cycles, unattended): 114 findings handled across 2 repos, **7 fixes written by Tirion, 7 of 7 passed the SonarQube gate**, 66 issues raised for a human, 33 held back as protected paths, **0 failed**, and **1 restart survived** (killed on purpose, resumed the same run). Full log: [`runs/six-hour-run.log`](runs/six-hour-run.log) · Morning Report: [Tron issue #1](https://github.com/Harsh-bugs4ever/Tron/issues/1)
 
 ---
 
@@ -111,7 +111,27 @@ Every step is checkpointed with Omega. Kill the process mid-fix, run the same co
 - **No unlimited retries.** The attempt count is saved *before* Tirion starts, so a crash can't reset it.
 - **The original stop time survives restarts.** `--until +6h` is fixed when the run first starts.
 
-<!-- FILL IN after the plug test: what was killed, and what happened on restart -->
+### What happened when we pulled the plug
+
+At 09:55 IST, eleven minutes into the real 6-hour run, Tron's Node process was force-killed (`taskkill /F /T`). This is what the log shows ([`runs/six-hour-run.log`](runs/six-hour-run.log), [`runs/watchdog.txt`](runs/watchdog.txt)):
+
+- `09:55:40` the watchdog records `exit 1`, waits 30 seconds and starts the same command again.
+- `09:56:15` Tron logs `run.resumed` with the **same run id** (`3645cdf7`), `restarts: 1`, and the **same stop time** (15:44 IST). It didn't start a new 6 hours.
+- The next scan found **0 new** findings for ufo: everything finished before the kill (its merged PRs, its issue, its needs-human list) was recognised from the saved state and markers, not done again.
+- The run carried on and finished on time at 15:45. The restart didn't create any PR or issue twice.
+
+![The watchdog restarting Tron after the kill](runs/screens/100000-watchdog-restart-after-kill.png)
+
+### Pull the plug yourself
+
+1. Start a short run with the watchdog:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/night.ps1 -Targets ufo -Until +30m
+   ```
+2. Watch the log in a second window: `Get-Content runs\tron-night.log -Wait -Tail 20`.
+3. When a `tirion.started` or `gate.waiting` line appears, kill it any way you like: close the window, end the `node` process, or cut the power.
+4. If the watchdog survived, it restarts Tron after 30 seconds. If you killed everything, run the command from step 1 again.
+5. Check: the log shows `run.resumed` with the same `runId` and `until`, `pnpm tron status` shows `restarts: 1`, and the job carries on from its last saved step. Finished work (an opened PR, a raised issue, a merge) is never done twice. A Tirion attempt that was cut off counts as one attempt and is retried, up to the limit.
 
 ## Where each sponsor tool is used
 
@@ -144,6 +164,8 @@ Tirion wrote the product code. Every change was reviewed before commit: the code
 | [dac99e7](https://github.com/Harsh-bugs4ever/Tron/commit/dac99e7) | Config, state, Guardrails, Scanner, Triage | A live dry run on real SonarQube data showed the policy sending **91 of 108** findings to a human (see below) |
 | [d03e152](https://github.com/Harsh-bugs4ever/Tron/commit/d03e152) | Fixer, Gatekeeper, job workflow | A resumed gate crashed on an illegal state change; a resumed gate would time out and fail a good fix; a retry inherited the failed attempt's changes; a job could get stuck mid-gate forever; a crash didn't count toward the attempt limit |
 | [1d12f73](https://github.com/Harsh-bugs4ever/Tron/commit/1d12f73) | Surveyor, Cartographer, Reporter | ufo's `build` runs `automd`, which rewrites the README, and `git add -A` would have put that into the onboarding PR; the report issue could stop refreshing |
+| [5079fb0](https://github.com/Harsh-bugs4ever/Tron/commit/5079fb0) → [eaacd4e](https://github.com/Harsh-bugs4ever/Tron/commit/eaacd4e) | Night-shift loop, CLI, watchdog | Three dry runs on real repos: CRLF line endings broke lint, Tirion's permission mode blocked unattended runs, target repos picked up Tron's own test config, and SonarQube's 404 before it registers a PR crashed the gate wait |
+| [1ed7b49](https://github.com/Harsh-bugs4ever/Tron/commit/1ed7b49) | Fixes from the 6-hour run | The three problems in "What the 6-hour run taught us" below |
 
 ### What the review actually caught
 
@@ -152,6 +174,18 @@ Almost every bug was the same kind: **a way for Tron to do the wrong thing quiet
 ### The policy that was wrong on real data
 
 The first policy sent SonarQube's former security hotspots to a human. On paper that's cautious. On Juice Shop's live data it meant **84 of 108 findings were former hotspots**, so Tron would have auto-fixed 3 findings and asked a human about 91. The policy now routes by severity instead: BLOCKER and HIGH go to an issue, MEDIUM and LOW go to the Fixer. Re-run on live data, that gives 24 auto-fix, 47 issues and 37 for a human, out of 108. The change and the reason are recorded in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+### What the 6-hour run taught us
+
+The run itself was reviewed like code. Every PR was read before anything was merged, and three things were wrong:
+
+- **Tirion "fixed" Juice Shop's teaching material.** Two of the seven PRs ([#13](https://github.com/Harsh-bugs4ever/juice-shop/pull/13), [#24](https://github.com/Harsh-bugs4ever/juice-shop/pull/24)) changed `http` to `https` in `data/static/codefixes/`. Those files are the deliberately insecure answer options for Juice Shop's coding challenges. Both passed the gate, because nothing was technically broken. A human closed them, and the folder is now on Juice Shop's no-go list through a new per-target `extraNoGoPaths` setting.
+- **Tron found a problem in its own unmerged code.** After a fix, the workspace stayed on the fix branch, so the next scan read Tron's own new test file and opened a near-duplicate PR ([#67](https://github.com/Harsh-bugs4ever/juice-shop/pull/67), closed). The workspace is now reset to the default branch before every scan.
+- **The first Juice Shop clone timed out.** Every git call had a 2-minute limit, and cloning Juice Shop takes about 2m45s. Clones now get 15 minutes.
+
+The fixes are in [1ed7b49](https://github.com/Harsh-bugs4ever/Tron/commit/1ed7b49). One more PR ([#26](https://github.com/Harsh-bugs4ever/juice-shop/pull/26)) only reworded a `FIXME` comment, so it was closed as not worth merging. The other three ([#11](https://github.com/Harsh-bugs4ever/juice-shop/pull/11), [#12](https://github.com/Harsh-bugs4ever/juice-shop/pull/12), [#25](https://github.com/Harsh-bugs4ever/juice-shop/pull/25)) are real fixes. This is why Juice Shop is a human-merge repo: **the gate proves a fix is safe, a human decides whether it's wanted.**
+
+The model also said no where a careless fixer would have said yes. It refused to change `http` to `https` in `lib/insecurity.ts`, because the redirect allowlist matches those exact strings, and it refused to replace `Math.random()` in `denyAll`, which is meant to be a throwaway secret. Both became issues instead.
 
 ## Quick start
 
@@ -189,9 +223,13 @@ pnpm tron report                                     # write and post the report
 
 ## Evidence from the run
 
-- **Morning Report:** [`reports/`](reports/), and the issue labelled `morning-report` <!-- FILL IN link -->
-- **Full run log:** [`runs/tron-night.txt`](runs/tron-night.txt) (one line per event, secrets redacted)
+- **Morning Report:** [Tron issue #1](https://github.com/Harsh-bugs4ever/Tron/issues/1), refreshed after every cycle, and the copy in [`reports/`](reports/)
+- **The 6-hour run log:** [`runs/six-hour-run.log`](runs/six-hour-run.log), 904 events from `run.started` to `run.finished` (one JSON line per event, secrets redacted)
+- **Every log line ever written**, dry runs included: [`runs/tron-night.log`](runs/tron-night.log)
+- **The restart:** [`runs/watchdog.txt`](runs/watchdog.txt) and the screenshot in [`runs/screens/`](runs/screens/), with status snapshots and time-lapse frames taken during the run
 - **Every Tirion run:** [`runs/tirion/`](runs/tirion/) (the prompt, the result and the output for each fix)
+- **The PRs:** [Juice Shop](https://github.com/Harsh-bugs4ever/juice-shop/pulls?q=is%3Apr) and [ufo](https://github.com/Harsh-bugs4ever/ufo/pulls?q=is%3Apr), each with SonarQube's own gate comment
+- **The dry runs** before the real run: [`runs/dry-run-1/`](runs/dry-run-1/) and `runs/dry-run-*-console.txt`. ufo's merged PRs [#6](https://github.com/Harsh-bugs4ever/ufo/pull/6) and [#7](https://github.com/Harsh-bugs4ever/ufo/pull/7) came from these: Tron merged them after the gate passed. In the 6-hour run ufo had nothing new to fix.
 
 ## Repository layout
 
@@ -214,6 +252,7 @@ Stated plainly, because they affect anyone who runs this.
 - **One job at a time, on purpose.** That keeps the workspace simple and stays well inside GitHub and SonarQube rate limits. It's slow on a repo with hundreds of findings.
 - **Tirion's built-in SonarQube check (Vortex) isn't used**, because it needs a paid SonarQube subscription. Tron checks the gate through the SonarQube Web API instead.
 - **The model can be wrong about "safe to fix".** That's why it only ever narrows the policy (fix becomes issue) and never widens it.
+- **A passing gate doesn't mean a fix is wanted.** On a deliberately vulnerable repo, some "insecure" code is the point. Tron can't always tell, so such repos are human-merge and get their teaching folders on the no-go list (`extraNoGoPaths`).
 - **Single user.** Tokens belong to whoever runs it. There are no accounts and no hosted mode.
 
 ## Built with

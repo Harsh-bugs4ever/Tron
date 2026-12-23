@@ -8,6 +8,7 @@ import {
   FALLBACK_HANDOVER,
   buildReport,
   countJobs,
+  fetchReadyPrStates,
   formatDuration,
   formatLocalDate,
   postReport,
@@ -39,6 +40,14 @@ const ufoTarget: Target = {
   defaultBranch: "main",
   sonarProjectKey: "Harsh-bugs4ever_ufo",
   autoMerge: true,
+};
+
+const juiceTarget: Target = {
+  id: "juice-shop",
+  repo: "Harsh-bugs4ever/juice-shop",
+  defaultBranch: "master",
+  sonarProjectKey: "Harsh-bugs4ever_juice-shop",
+  autoMerge: false,
 };
 
 function makeJob(
@@ -98,10 +107,10 @@ describe("reporter", () => {
         event: "error",
         detail: { reason: "gate timeout" },
       },
-      { event: "tirion.started", detail: {} },
-      { event: "error", detail: { error: "bare error" } },
-      { event: "error", detail: { other: 1 } },
-      { event: "error" },
+      { ts: "2026-12-21T22:05:00.000Z", event: "tirion.started", detail: {} },
+      { ts: "2026-12-21T22:06:00.000Z", event: "error", detail: { error: "bare error" } },
+      { ts: "2026-12-21T22:07:00.000Z", event: "error", detail: { other: 1 } },
+      { ts: "2026-12-21T22:08:00.000Z", event: "error" },
       "{bad json",
       "[1,2]",
       "   ",
@@ -121,6 +130,27 @@ describe("reporter", () => {
     expect(report).toContain("**Needs you:** 1");
     expect(report).toContain("**Failed:** 1");
     expect(report).toContain("Everything looks safe today.");
+    const sectionOrder = [
+      "## Needs you this morning",
+      "## Fixed while you slept",
+      "## What went wrong",
+      "## The night in numbers",
+      "## All findings",
+    ].map((heading) => report.indexOf(heading));
+    for (let index = 1; index < sectionOrder.length; index += 1) {
+      expect(sectionOrder[index]).toBeGreaterThan(sectionOrder[index - 1]!);
+    }
+    expect(report).toContain(
+      "- [PR #6](https://github.com/Harsh-bugs4ever/ufo/pull/6) — ufo: typescript:S5332 in src/app.ts:10 — review and merge if you agree",
+    );
+    expect(report).toContain(
+      "- [PR #5](https://github.com/Harsh-bugs4ever/ufo/pull/5) — ufo: typescript:S5332 in src/app.ts:10",
+    );
+    expect(report).toContain("ufo: 0 issues raised, 0 marked needs-human (protected paths)");
+    expect(report).toContain("juice-shop: 1 issues raised, 1 marked needs-human (protected paths)");
+    expect(report).toContain("other: 0 issues raised, 0 marked needs-human (protected paths)");
+    expect(report).toContain("<details><summary>All 6 findings</summary>");
+    expect(report.trimEnd().endsWith("<!-- tron-report:2026-12-21 -->")).toBe(true);
     expect(report).toContain(
       "| ufo | typescript:S5332 | src/app.ts:10 | MERGED | [PR #5](https://github.com/Harsh-bugs4ever/ufo/pull/5) |",
     );
@@ -138,6 +168,240 @@ describe("reporter", () => {
     expect(report).toContain("- Restarts survived: 2");
     expect(report).toContain("- Cycles run: 5");
     expect(report).toContain("<!-- tron-report:2026-12-21 -->");
+  });
+
+  it("lists READY jobs with PR link and review prompt", () => {
+    const report = buildReport(
+      {
+        run,
+        jobs: [
+          makeJob("ready", "READY", { prNumber: 8 }, { path: "src/ready.ts", line: 42 }),
+        ],
+      },
+      [],
+      { date: "2026-12-21", targets: [ufoTarget] },
+    );
+    expect(report).toContain("## Needs you this morning");
+    expect(report).toContain(
+      "- [PR #8](https://github.com/Harsh-bugs4ever/ufo/pull/8) — ufo: typescript:S5332 in src/ready.ts:42 — review and merge if you agree",
+    );
+    expect(report).toContain("ufo: 0 issues raised, 0 marked needs-human (protected paths)");
+    expect(report).not.toContain("- Nothing to review.");
+  });
+
+  it("lists MERGED jobs under Fixed while you slept", () => {
+    const report = buildReport(
+      {
+        run,
+        jobs: [
+          makeJob("merged", "MERGED", { prNumber: 7 }, { path: "src/fixed.ts", line: 9 }),
+        ],
+      },
+      [],
+      { date: "2026-12-21", targets: [ufoTarget] },
+    );
+    expect(report).toContain("## Fixed while you slept");
+    expect(report).toContain(
+      "- [PR #7](https://github.com/Harsh-bugs4ever/ufo/pull/7) — ufo: typescript:S5332 in src/fixed.ts:9",
+    );
+    expect(report).not.toContain("- Nothing merged tonight.");
+  });
+
+  it("writes empty-state lines when nothing needs review or was merged", () => {
+    const report = buildReport({ run, jobs: [] }, [], {
+      date: "2026-12-21",
+      handover: "Quiet night.",
+    });
+    expect(report).toContain("## Needs you this morning\n\n- Nothing to review.");
+    expect(report).toContain("## Fixed while you slept\n\n- Nothing merged tonight.");
+    expect(report).toContain("## What went wrong\n\n- None.");
+    expect(report).toContain("- Fix attempts by Tirion: 0");
+    expect(report).toContain("- Quality gate passes: 0");
+  });
+
+  it("counts fix attempts and passing quality gates in the night numbers", () => {
+    const ts = "2026-12-21T22:05:00.000Z";
+    const logLines = [
+      { ts, event: "tirion.finished", detail: {} },
+      { ts, event: "tirion.finished", detail: {} },
+      { ts, event: "tirion.finished", detail: {} },
+      { ts, event: "gate.result", detail: { passed: true } },
+      { ts, event: "gate.result", detail: { passed: true } },
+      { ts, event: "gate.result", detail: { passed: false } },
+      { ts, event: "gate.result", detail: { passed: "true" } },
+      { ts, event: "gate.result" },
+    ];
+    const report = buildReport({ run, jobs: [] }, logLines, {
+      date: "2026-12-21",
+      now: Date.parse(run.startedAt) + 60_000,
+    });
+    expect(report).toContain("## The night in numbers");
+    expect(report).toContain("- Time taken: 1m 0s");
+    expect(report).toContain("- Restarts survived: 2");
+    expect(report).toContain("- Cycles run: 5");
+    expect(report).toContain("- Fix attempts by Tirion: 3");
+    expect(report).toContain("- Quality gate passes: 2");
+  });
+
+  it("ignores log records from before the run started", () => {
+    const logLines = [
+      {
+        ts: "2026-12-21T21:59:59.000Z",
+        event: "error",
+        detail: { message: "old error" },
+      },
+      { ts: "2026-12-21T21:59:59.000Z", event: "tirion.finished", detail: {} },
+      {
+        ts: "2026-12-21T21:59:59.000Z",
+        event: "gate.result",
+        detail: { passed: true },
+      },
+      { event: "error", detail: { message: "missing ts error" } },
+      { ts: "bad-ts", event: "tirion.finished", detail: {} },
+      { ts: "bad-ts", event: "gate.result", detail: { passed: true } },
+      {
+        ts: "2026-12-21T22:00:00.000Z",
+        event: "error",
+        detail: { message: "at start error" },
+      },
+      { ts: "2026-12-21T22:05:00.000Z", event: "tirion.finished", detail: {} },
+      {
+        ts: "2026-12-21T22:06:00.000Z",
+        event: "gate.result",
+        detail: { passed: true },
+      },
+    ];
+    const report = buildReport({ run, jobs: [] }, logLines, {
+      date: "2026-12-21",
+      now: Date.parse(run.startedAt) + 60_000,
+    });
+    expect(report).toContain("at start error");
+    expect(report).not.toContain("old error");
+    expect(report).not.toContain("missing ts error");
+    expect(report).toContain("- Fix attempts by Tirion: 1");
+    expect(report).toContain("- Quality gate passes: 1");
+  });
+
+  it("caps Time taken at the run until when rebuilt later", () => {
+    const report = buildReport({ run, jobs: [] }, [], {
+      date: "2026-12-22",
+      now: Date.parse(run.until) + 2 * 3_600_000,
+    });
+    expect(report).toContain("- Time taken: 7h 0m");
+  });
+
+  it("moves READY jobs with closed PRs to Reviewed and closed by you", () => {
+    const report = buildReport(
+      {
+        run,
+        jobs: [
+          makeJob("ready", "READY", { prNumber: 11 }, { path: "src/closed.ts", line: 4 }),
+        ],
+      },
+      [],
+      {
+        date: "2026-12-21",
+        targets: [ufoTarget],
+        prStates: { 11: { state: "closed", merged: false } },
+      },
+    );
+    const needsSection = report.slice(
+      report.indexOf("## Needs you this morning"),
+      report.indexOf("## Fixed while you slept"),
+    );
+    expect(needsSection).not.toContain("review and merge if you agree");
+    expect(needsSection).toContain("Reviewed and closed by you:");
+    expect(needsSection).toContain(
+      "- [PR #11](https://github.com/Harsh-bugs4ever/ufo/pull/11) — ufo: typescript:S5332 in src/closed.ts:4",
+    );
+  });
+
+  it("lists READY jobs with merged PRs under Fixed while you slept", () => {
+    const report = buildReport(
+      {
+        run,
+        jobs: [
+          makeJob("ready", "READY", { prNumber: 12 }, { path: "src/merged.ts", line: 8 }),
+        ],
+      },
+      [],
+      {
+        date: "2026-12-21",
+        targets: [ufoTarget],
+        prStates: { 12: { state: "closed", merged: true } },
+      },
+    );
+    const fixedSection = report.slice(
+      report.indexOf("## Fixed while you slept"),
+      report.indexOf("## What went wrong"),
+    );
+    expect(report).not.toContain("review and merge if you agree");
+    expect(fixedSection).not.toContain("- Nothing merged tonight.");
+    expect(fixedSection).toContain(
+      "- [PR #12](https://github.com/Harsh-bugs4ever/ufo/pull/12) — ufo: typescript:S5332 in src/merged.ts:8 — merged by you",
+    );
+  });
+
+  it("keeps READY jobs with unknown PR state in Needs you", () => {
+    const report = buildReport(
+      { run, jobs: [makeJob("ready", "READY", { prNumber: 13 })] },
+      [],
+      {
+        date: "2026-12-21",
+        targets: [ufoTarget],
+        prStates: { 99: { state: "closed", merged: false } },
+      },
+    );
+    const needsSection = report.slice(
+      report.indexOf("## Needs you this morning"),
+      report.indexOf("## Fixed while you slept"),
+    );
+    expect(needsSection).toContain("review and merge if you agree");
+    expect(needsSection).not.toContain("Reviewed and closed by you:");
+  });
+
+  it("skips failed PR lookups when fetching READY PR states", async () => {
+    const jobs = [
+      makeJob("a", "READY", { prNumber: 1 }),
+      makeJob("b", "READY", { prNumber: 2 }),
+      makeJob("c", "READY", { prNumber: 3, targetId: "juice-shop" }),
+      makeJob("merged", "MERGED", { prNumber: 4 }),
+    ];
+    const getPr = vi.fn(async (_repo: string, number: number) => {
+      if (number === 2) {
+        throw new Error("not found");
+      }
+      return { state: "open", merged: false };
+    });
+    const states = await fetchReadyPrStates(
+      { run, jobs },
+      { getPr },
+      { targets: [ufoTarget, juiceTarget] },
+    );
+    expect(getPr).toHaveBeenCalledTimes(3);
+    expect(getPr).toHaveBeenCalledWith("Harsh-bugs4ever/ufo", 1);
+    expect(getPr).toHaveBeenCalledWith("Harsh-bugs4ever/ufo", 2);
+    expect(getPr).toHaveBeenCalledWith("Harsh-bugs4ever/juice-shop", 3);
+    expect(states).toEqual({
+      1: { state: "open", merged: false },
+      3: { state: "open", merged: false },
+    });
+  });
+
+  it("wraps the full findings table in a details block with blank lines", () => {
+    const report = buildReport(
+      { run, jobs: [makeJob("j1", "MERGED", { prNumber: 5 })] },
+      [],
+      { date: "2026-12-21", targets: [ufoTarget] },
+    );
+    expect(report).toContain("## All findings");
+    expect(report).toContain(
+      "<details><summary>All 1 findings</summary>\n\n| Target | Rule | File | State | Link |",
+    );
+    expect(report).toContain(
+      "| ufo | typescript:S5332 | src/app.ts:10 | MERGED | [PR #5](https://github.com/Harsh-bugs4ever/ufo/pull/5) |\n\n</details>",
+    );
+    expect(report.trimEnd().endsWith("<!-- tron-report:2026-12-21 -->")).toBe(true);
   });
 
   it("limits What went wrong to max problems and handles a missing run", () => {
